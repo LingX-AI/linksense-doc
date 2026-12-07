@@ -15,7 +15,7 @@ Full Coreに組み込みのナレッジ解析、インデックス作成、検�
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
-  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/install-full.sh &&
+  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-full.sh &&
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
@@ -27,7 +27,7 @@ Docker Desktopを起動し、`sudo`せずに現在のユーザーとして実行
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
-  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/install-full.sh &&
+  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-full.sh &&
 sh install-full.sh
 ```
 

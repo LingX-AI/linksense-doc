@@ -93,13 +93,13 @@ Dockerのデプロイは、既存のWorkerイメージをネットワーク接�
 Linux:
 
 ```bash
-curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/upgrade.sh | sudo sh
+curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/upgrade.sh | sudo sh
 ```
 
 macOS(`sudo`は使用しないでください):
 
 ```bash
-curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/upgrade.sh | sh
+curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/upgrade.sh | sh
 ```
 
 スクリプトはCoreまたは Fullを検出し、実行中のタスクを待ち、データベース移行前にPostgreSQLのバックアップを作成・検証します。 スクリプトで印刷されたバックアップの場所を保存してください。 移行開始後に失敗しても自動的にデータベースがロールバックされるわけではありません。

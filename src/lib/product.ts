@@ -34,6 +34,6 @@ export function manualInstallCommand(edition: Edition, platform: Platform) {
       : `sh ${script}`
 
   return `curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \\
-  -o ${script} https://linksense.org/raw/LingX-AI/linksense/main/${script} &&
+  -o ${script} https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/${script} &&
 ${execute}`
 }

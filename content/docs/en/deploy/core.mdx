@@ -15,7 +15,7 @@ Run the script only after the download succeeds. Run the steps separately if you
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
-  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/install-core.sh &&
+  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-core.sh &&
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
@@ -27,7 +27,7 @@ If you have not used Docker before, follow [Prepare Docker and networking](./pre
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
-  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/install-core.sh &&
+  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-core.sh &&
 sh install-core.sh
 ```
 

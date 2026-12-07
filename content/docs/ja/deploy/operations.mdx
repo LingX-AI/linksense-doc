@@ -36,7 +36,7 @@ description: "Dockerホストを確認し、既存のデプロイメントを管
 
 Repairはインストールされたリリースを使用します。 アップグレードは実行中のタスクを削減し、移行前にデータベースバックアップを`volume://linksense-backups/postgres/`保存します。 バックアップの場所は保持しつつ、オフホストのバックアップは別に管理してください。 移行開始後の失敗は自動的にデータベースのロールバックではありません。ログやバックアップを確認し、[宿主適応ガイド](https://github.com/LingX-AI/linksense/blob/main/deploy/release/HOST-ADAPTATION.md)に従ってください。
 
-他のエディションのインストーラーを既存のデプロイと照らして動かさないでください。 管理コマンドが使えない場合は、インストール済みエディションの修復エントリーポイント:[Core](https://linksense.org/raw/LingX-AI/linksense/main/repair-core.sh)または[Full](https://linksense.org/raw/LingX-AI/linksense/main/repair-full.sh)を使いましょう。 古いインストールからの初次アップグレードについては、ターゲットリリースの注意事項に従ってください。
+他のエディションのインストーラーを既存のデプロイと照らして動かさないでください。 管理コマンドが使えない場合は、インストール済みエディションの修復エントリーポイント:[Core](https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/repair-core.sh)または[Full](https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/repair-full.sh)を使いましょう。 古いインストールからの初次アップグレードについては、ターゲットリリースの注意事項に従ってください。
 
 ## 仮想マシンと知識 [#virtual-machines-and-knowledge]
 

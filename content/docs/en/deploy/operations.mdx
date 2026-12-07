@@ -36,7 +36,7 @@ Run `linksense` without arguments for the interactive menu. If the command is mi
 
 Repair uses the installed release. Upgrade drains running tasks and saves a database backup to `volume://linksense-backups/postgres/` before migration. Keep the backup location and maintain a separate off-host backup. A failure after migration starts does not automatically roll back the database; inspect logs and backups and follow the [host adaptation guide](https://github.com/LingX-AI/linksense/blob/main/deploy/release/HOST-ADAPTATION.md).
 
-Do not run the other edition's installer against an existing deployment. If the management command is unavailable, use the repair entry point for your installed edition: [Core](https://linksense.org/raw/LingX-AI/linksense/main/repair-core.sh) or [Full](https://linksense.org/raw/LingX-AI/linksense/main/repair-full.sh). Follow the target release's notes for first-time upgrades from older installations.
+Do not run the other edition's installer against an existing deployment. If the management command is unavailable, use the repair entry point for your installed edition: [Core](https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/repair-core.sh) or [Full](https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/repair-full.sh). Follow the target release's notes for first-time upgrades from older installations.
 
 ## Virtual machines and Knowledge
 

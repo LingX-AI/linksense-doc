@@ -1,0 +1,5 @@
+Contact: mailto:security@linksense.org
+Expires: 2027-12-31T00:00:00.000Z
+Canonical: https://linksense.org/.well-known/security.txt
+Policy: https://github.com/LingX-AI/LinkSense/security/policy
+Preferred-Languages: en, zh-CN

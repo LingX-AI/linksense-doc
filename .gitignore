@@ -7,6 +7,7 @@ out/
 !.env.example
 *.local
 .DS_Store
+.claude/
 coverage/
 playwright-report/
 test-results/

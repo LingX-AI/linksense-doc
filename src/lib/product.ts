@@ -4,7 +4,7 @@ import { locales } from '@/content/messages'
 export const repository = 'https://github.com/LingX-AI/linksense'
 export const demoUrl = 'https://explore.linksense.org/'
 export const agentInstallUrl =
-  'https://raw.githubusercontent.com/LingX-AI/linksense/main/Install.md'
+  'https://linksense.org/raw/LingX-AI/linksense/main/Install.md'
 
 export function docsUrl(language: string | undefined, path = '') {
   const locale = locales.find((item) => item === language)
@@ -34,6 +34,6 @@ export function manualInstallCommand(edition: Edition, platform: Platform) {
       : `sh ${script}`
 
   return `curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \\
-  -o ${script} https://raw.githubusercontent.com/LingX-AI/linksense/main/${script} &&
+  -o ${script} https://linksense.org/raw/LingX-AI/linksense/main/${script} &&
 ${execute}`
 }

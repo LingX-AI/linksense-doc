@@ -36,7 +36,7 @@ description: 核对 Docker 主机、管理现有部署并安全处理升级。
 
 修复使用已安装的发行版。升级等待运行中的任务结束，迁移前在 `volume://linksense-backups/postgres/` 保存数据库备份。保留备份位置，另做异机备份。迁移开始后出错不会自动回滚数据库；先核对日志和备份，再按[主机适配说明](https://github.com/LingX-AI/linksense/blob/main/deploy/release/HOST-ADAPTATION.md)恢复。
 
-已有安装不要直接运行另一种部署方案的安装器。若现有管理命令不可用，使用与已安装方案对应的 [Core 修复脚本](https://github.com/LingX-AI/linksense/blob/main/repair-core.sh)或 [Full 修复脚本](https://github.com/LingX-AI/linksense/blob/main/repair-full.sh)。旧安装首次升级以目标发行版说明为准。
+已有安装不要直接运行另一种部署方案的安装器。若现有管理命令不可用，使用与已安装方案对应的 [Core 修复脚本](https://linksense.org/raw/LingX-AI/linksense/main/repair-core.sh)或 [Full 修复脚本](https://linksense.org/raw/LingX-AI/linksense/main/repair-full.sh)。旧安装首次升级以目标发行版说明为准。
 
 ## 虚拟机与知识库
 

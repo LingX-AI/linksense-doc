@@ -93,13 +93,13 @@ Los administradores ven un aviso de producto cuando hay una actualización dispo
 Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LingX-AI/linksense/main/upgrade.sh | sudo sh
+curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/upgrade.sh | sudo sh
 ```
 
 macOS (no usar `sudo`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LingX-AI/linksense/main/upgrade.sh | sh
+curl -fsSL https://linksense.org/raw/LingX-AI/linksense/main/upgrade.sh | sh
 ```
 
 El script detecta Core o Full, espera tareas en ejecución y crea y verifica una copia de seguridad de PostgreSQL antes de la migración de la base de datos. Guarda la ubicación de la copia de seguridad impresa por el script. Un fallo tras el inicio de la migración no reverte automáticamente la base de datos.

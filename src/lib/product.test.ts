@@ -51,13 +51,13 @@ describe('manual installation commands', () => {
     assert.equal(
       manualInstallCommand('core', 'linux'),
       `curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \\
-  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/install-core.sh &&
+  -o install-core.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-core.sh &&
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh`,
     )
     assert.equal(
       manualInstallCommand('full', 'macos'),
       `curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \\
-  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/install-full.sh &&
+  -o install-full.sh https://linksense.org/raw/LingX-AI/linksense/main/deploy/install/install-full.sh &&
 sh install-full.sh`,
     )
   })

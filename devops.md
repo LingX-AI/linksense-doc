@@ -69,6 +69,27 @@ ssh c-ciss-prod-server 'rm -rf /root/devops/linksense-site/site.old'
 - `nginx/redirects.conf`：由 `sync.sh` 从 `site/_redirects` 生成，不要手改。
 - `sync.sh`：生成重定向规则，`docker compose up -d`，再 `docker compose restart web`。
 
+## 静态镜像与反向代理
+
+### GitHub raw 代理 `/raw/`
+
+安装入口脚本通过 `https://linksense.org/raw/LingX-AI/linksense/<commit>/...` 获取 bootstrap 和网络诊断文件。该路径由宿主 Nginx vhost `/www/server/panel/vhost/nginx/linksense.org.conf` 中的 `location ^~ /raw/` 反向代理 `raw.githubusercontent.com`（上游名 `linksense_raw_github`），使用宝塔共享缓存 `cache_one`，`200` 缓存 5 分钟。`linksense.org` 不可达时，客户端回退 GitHub raw。
+
+修改该 location 前先备份 vhost 文件，`nginx -t` 通过后执行 `/www/server/nginx/sbin/nginx -s reload`。历史备份形如 `linksense.org.conf.bak-<timestamp>`。
+
+### HuggingFace tokenizer 静态镜像 `/hf/`
+
+Full 安装使用的 5 个 tokenizer 文件（`Qwen/Qwen3-Embedding-4B`，约 16 MB，按发布清单中的 revision 固定）静态存放在 `/www/wwwroot/linksense-static/hf/<repo>/resolve/<revision>/`，由 vhost 中的 `location ^~ /hf/` 直接提供，响应带 `Cache-Control: public, max-age=31536000, immutable`。安装器默认按 `linksense.org/hf` → `hf-mirror.com` → `huggingface.co` 顺序下载，并按发布清单 SHA-256 校验，换源不影响完整性。
+
+镜像由 `/www/wwwroot/linksense-static/sync-tokenizer.sh` 维护：
+
+- 每次运行先从 `https://linksense.org/raw/LingX-AI/linksense/main/deploy/release/tokenizer.lock.json` 读取主分支的 tokenizer lock（失败时回退 GitHub raw），再按其中的 repository/revision/files 从 HuggingFace 下载到对应目录；只新增，不删除旧 revision。
+- 定时任务：systemd timer `linksense-tokenizer-sync.timer` 每天 04:17（±5 分钟）运行 `linksense-tokenizer-sync.service`，日志追加到 `/www/wwwroot/linksense-static/sync.log`。
+- 手动更新（例如发版前立即同步）：`ssh c-ciss-prod-server 'sh /www/wwwroot/linksense-static/sync-tokenizer.sh'`。
+- 某个 revision 尚未同步时，安装器会自动回退 HuggingFace / hf-mirror，不会安装失败。
+
+查看状态：`systemctl list-timers linksense-tokenizer-sync.timer`、`systemctl status linksense-tokenizer-sync.service`、`tail /www/wwwroot/linksense-static/sync.log`。
+
 ## 域名与证书
 
 - GoDaddy DNS：`linksense.org` 和 `www.linksense.org` 的 A 记录指向 `47.239.171.167`。

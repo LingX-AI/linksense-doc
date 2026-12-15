@@ -9,9 +9,21 @@ Full adiciona análise sintica, indexação e recuperação de conhecimento inte
 
 Verifique a [Requisitos do docker](./operations.mdx#environment-and-network) e deixe espaço para OCR, documentos grandes e concorrência usando a [Orientação de dimensionamento](./index.mdx#plan-resources). Um host `x86_64` ou VM deve expor `x86-64-v2` ao Elasticsearch e ao Docling. Esse requisito x86 não se aplica ao ARM64 nativo. Veja [Compatibilidade de host](./operations.mdx#virtual-machines-and-knowledge) para diagnósticos.
 
-Use um novo diretório de implantação. Não sobrescreva uma instalação Core ou Full existente, nem execute o instalador de outra edição por cima. Execute o script somente após o sucesso do download; Separe as etapas se quiser inspecionar primeiro.
+Use um novo diretório de implantação. Se você já tem uma instalação do Core ou Full, preserve o diretório e siga o procedimento de manutenção para trocar de edição.
 
-## Linux [#linux]
+## Instalação interativa no terminal (TUI) [#terminal-installer]
+
+Execute este comando em um terminal interativo. No macOS, inicie o Docker Desktop e execute o comando com seu usuário atual. No Linux, talvez seja necessário digitar a senha do `sudo`.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Selecione **Instalar · Full** e pressione Enter para iniciar as verificações prévias. Revise os resultados e confirme para iniciar a instalação.
+
+## Instalação por script no Linux [#linux]
+
+Baixe o script antes de executá-lo. Se quiser revisá-lo primeiro, realize as duas etapas separadamente.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +31,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
-## macOS [#macos]
+## Instalação por script no macOS [#macos]
 
 Inicie o Docker Desktop e execute como seu usuário atual, sem `sudo`.
 

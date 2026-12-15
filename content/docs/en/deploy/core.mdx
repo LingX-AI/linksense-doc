@@ -9,9 +9,19 @@ Core provides task execution and organizational sharing. Choose [Full](./full.md
 
 Check the [sizing guidance](./index.mdx#plan-resources) and [Docker requirements](./operations.mdx#environment-and-network). The commands below are for fresh installations. For an existing deployment, run `linksense status` first and follow [repair and upgrades](./operations.mdx#repair-and-upgrades).
 
-Run the script only after the download succeeds. Run the steps separately if you want to inspect the script before execution.
+## Interactive terminal install (TUI) [#terminal-installer]
 
-## Linux
+Run this command in an interactive terminal. On macOS, start Docker Desktop and run the command as your current user. On Linux, you may be prompted for your `sudo` password.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Select **Install · Core** and press Enter to run the preflight checks. Review the results and confirm to start installation.
+
+## Linux script [#linux]
+
+Download the script before running it. You can run the two steps separately to inspect the script first.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +29,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
-## macOS
+## macOS script [#macos]
 
 Start Docker Desktop and run as your current user, without `sudo`.
 
@@ -33,4 +43,4 @@ sh install-core.sh
 
 ## Initialize
 
-After startup the installer prints the actual address and a one-time credential. Follow [first-time setup](./first-setup.mdx) to create an administrator, configure a model, and verify your first task.
+Follow [first-time setup](./first-setup.mdx) to create an administrator, configure a model, and verify your first task.

@@ -9,9 +9,21 @@ Full ajoute l’analyse syntaxique, l’indexation et la récupération des conn
 
 Vérifiez le [Exigences Docker](./operations.mdx#environment-and-network) et laissez la marge pour l’OCR, les documents volumineux et la concurrence en utilisant le [Guidage de taille](./index.mdx#plan-resources). Un hôte `x86_64` ou une VM doit exposer `x86-64-v2` à Elasticsearch et Docling. Cette exigence x86 ne s’applique pas à l’ARM64 natif. Voir [Compatibilité hôte](./operations.mdx#virtual-machines-and-knowledge) pour les diagnostics.
 
-Utilisez un nouveau répertoire de déploiement. Ne réécrasez pas une installation existante de Core ou Full, ni ne faites passer l’installateur d’une autre édition par-dessus. Exécutez le script seulement après le succès du téléchargement ; Séparez les étapes si vous souhaitez l’inspecter d’abord.
+Utilisez un nouveau répertoire de déploiement. Si Core ou Full est déjà installé, conservez son répertoire et suivez la procédure de maintenance pour changer d’édition.
 
-## Linux [#linux]
+## Installation interactive dans le terminal (TUI) [#terminal-installer]
+
+Exécutez cette commande dans un terminal interactif. Sous macOS, démarrez Docker Desktop et exécutez la commande avec votre compte utilisateur. Sous Linux, `sudo` peut vous demander votre mot de passe.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Sélectionnez **Installer · Full**, puis appuyez sur Entrée pour lancer les vérifications préalables. Consultez les résultats et confirmez pour démarrer l’installation.
+
+## Installation par script sous Linux [#linux]
+
+Téléchargez le script avant de l’exécuter. Pour le consulter au préalable, effectuez ces deux étapes séparément.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +31,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
-## macOS [#macos]
+## Installation par script sous macOS [#macos]
 
 Lance Docker Desktop et lance-le en tant qu’utilisateur actuel, sans `sudo`.
 

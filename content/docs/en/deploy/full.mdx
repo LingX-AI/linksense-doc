@@ -9,9 +9,21 @@ Full adds built-in Knowledge parsing, indexing, and retrieval to Core.
 
 Check the [Docker requirements](./operations.mdx#environment-and-network) and leave headroom for OCR, large documents, and concurrency using the [sizing guidance](./index.mdx#plan-resources). An `x86_64` host or VM must expose `x86-64-v2` to Elasticsearch and Docling. This x86 requirement does not apply to native ARM64. See [host compatibility](./operations.mdx#virtual-machines-and-knowledge) for diagnostics.
 
-Use a new deployment directory. Do not overwrite an existing Core or Full installation or run another edition's installer over it. Run the script only after the download succeeds; separate the steps if you want to inspect it first.
+Use a new deployment directory. Do not overwrite an existing Core or Full installation or run another edition's installer over it.
 
-## Linux
+## Interactive terminal install (TUI) [#terminal-installer]
+
+Run this command in an interactive terminal. On macOS, start Docker Desktop and run the command as your current user. On Linux, you may be prompted for your `sudo` password.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Select **Install · Full** and press Enter to run the preflight checks. Review the results and confirm to start installation.
+
+## Linux script [#linux]
+
+Download the script before running it. You can run the two steps separately to inspect the script first.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +31,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
-## macOS
+## macOS script [#macos]
 
 Start Docker Desktop and run as your current user, without `sudo`.
 

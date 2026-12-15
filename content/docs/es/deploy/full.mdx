@@ -9,9 +9,21 @@ Full añade análisis sintáctico, indexado y recuperación de conocimientos int
 
 Revisa el [Requisitos de Docker](./operations.mdx#environment-and-network) y deja espacio para OCR, documentos grandes y concurrencia usando el [Guía de talla](./index.mdx#plan-resources). Un host `x86_64` o VM debe exponer `x86-64-v2` a Elasticsearch y Docling. Este requisito x86 no se aplica al ARM64 nativo. Consulta [Compatibilidad de host](./operations.mdx#virtual-machines-and-knowledge) para diagnósticos.
 
-Utiliza un nuevo directorio de despliegue. No sobrescribas una instalación Core existente ni Full ni ejecutes el instalador de otra edición sobre él. Ejecuta el script solo después de que la descarga tenga éxito; Separa los pasos si quieres inspeccionarlo primero.
+Usa un directorio de despliegue nuevo. Si ya tienes una instalación de Core o Full, conserva su directorio y usa el procedimiento de mantenimiento para cambiar de edición.
 
-## Linux [#linux]
+## Instalación interactiva en la terminal (TUI) [#terminal-installer]
+
+Ejecuta este comando en una terminal interactiva. En macOS, inicia Docker Desktop y ejecuta el comando con tu usuario. En Linux, es posible que se te pida la contraseña para `sudo`.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Selecciona **Instalar · Full** y pulsa Intro para iniciar las comprobaciones previas. Revisa los resultados y confirma para iniciar la instalación.
+
+## Instalación con script en Linux [#linux]
+
+Descarga el script antes de ejecutarlo. Si quieres revisarlo primero, realiza los dos pasos por separado.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +31,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
-## macOS [#macos]
+## Instalación con script en macOS [#macos]
 
 Inicia Docker Desktop y ejecuta como tu usuario actual, sin `sudo`.
 

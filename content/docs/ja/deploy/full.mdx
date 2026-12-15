@@ -9,9 +9,21 @@ Full Coreに組み込みのナレッジ解析、インデックス作成、検�
 
 [Dockerの要件](./operations.mdx#environment-and-network)を確認し、OCRや大きな文書、[サイズ調整の指針](./index.mdx#plan-resources)を使った並行処理のための余裕を残してください。 `x86_64`ホストやVMは、`x86-64-v2`をElasticsearchやDoclingに公開しなければなりません。 このx86要件はネイティブのARM64には適用されません。 診断については[ホスト互換性](./operations.mdx#virtual-machines-and-knowledge)を参照してください。
 
-新しいデプロイメントディレクトリを使いましょう。 既存のCoreやFullインストールを上書きしたり、別のエディションのインストーラーを実行したりしないでください。 ダウンロードが成功した後にのみスクリプトを実行してください。まず点検したいなら、工程を分けて確認してください。
+新しいデプロイ先のディレクトリを使います。Core または Full をすでに利用している場合は、既存のディレクトリを残し、メンテナンス手順に従ってエディションを切り替えてください。
 
-## Linux [#linux]
+## 対話式インストーラー（TUI）を使う [#terminal-installer]
+
+対話式のターミナルで次のコマンドを実行します。macOS では Docker Desktop を起動してから、現在のユーザーで実行します。Linux では `sudo` のパスワード入力を求められる場合があります。
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+**インストール · Full** を選択して Enter キーを押すと、事前チェックが始まります。結果を確認し、承認してインストールを開始します。
+
+## Linux でスクリプトを使う [#linux]
+
+スクリプトをダウンロードしてから実行します。内容を確認する場合は、ダウンロードと実行を分けて行ってください。
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +31,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-full.sh
 ```
 
-## macOS [#macos]
+## macOS でスクリプトを使う [#macos]
 
 Docker Desktopを起動し、`sudo`せずに現在のユーザーとして実行してください。
 

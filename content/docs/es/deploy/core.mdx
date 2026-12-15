@@ -9,9 +9,19 @@ Core proporciona la ejecución de tareas y el intercambio organizativo. Elige [F
 
 Revisa el [Guía de talla](./index.mdx#plan-resources) y [Requisitos de Docker](./operations.mdx#environment-and-network). Los comandos que aparecen a continuación son para instalaciones nuevas. Para un despliegue existente, ejecuta primero `linksense status` y sigue [Reparación y mejoras](./operations.mdx#repair-and-upgrades).
 
-Ejecuta el script solo después de que la descarga tenga éxito. Ejecuta los pasos por separado si quieres inspeccionar el script antes de ejecutarlo.
+## Instalación interactiva en la terminal (TUI) [#terminal-installer]
 
-## Linux [#linux]
+Ejecuta este comando en una terminal interactiva. En macOS, inicia Docker Desktop y ejecuta el comando con tu usuario. En Linux, es posible que se te pida la contraseña para `sudo`.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Selecciona **Instalar · Core** y pulsa Intro para iniciar las comprobaciones previas. Revisa los resultados y confirma para iniciar la instalación.
+
+## Instalación con script en Linux [#linux]
+
+Descarga el script antes de ejecutarlo. Si quieres revisarlo primero, realiza los dos pasos por separado.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +29,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
-## macOS [#macos]
+## Instalación con script en macOS [#macos]
 
 Inicia Docker Desktop y ejecuta como tu usuario actual, sin `sudo`.
 
@@ -33,4 +43,4 @@ sh install-core.sh
 
 ## Inicializar [#initialize]
 
-Tras el inicio, el instalador imprime la dirección real y una credencial única. Sigue [Primera montada](./first-setup.mdx) para crear un administrador, configurar un modelo y verificar tu primera tarea.
+Sigue la [configuración inicial](./first-setup.mdx) para crear un administrador, configurar un modelo y verificar tu primera tarea.

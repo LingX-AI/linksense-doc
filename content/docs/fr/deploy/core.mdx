@@ -9,9 +9,19 @@ Core assure l’exécution des tâches et le partage organisationnel. Choisissez
 
 Vérifiez les [Guidage de taille](./index.mdx#plan-resources) et [Exigences Docker](./operations.mdx#environment-and-network). Les commandes ci-dessous concernent les installations fraîches. Pour un déploiement existant, exécutez `linksense status` d’abord et suivez [Réparations et améliorations](./operations.mdx#repair-and-upgrades).
 
-Exécutez le script seulement après que le téléchargement ait réussi. Exécutez les étapes séparément si vous souhaitez inspecter le script avant l’exécution.
+## Installation interactive dans le terminal (TUI) [#terminal-installer]
 
-## Linux [#linux]
+Exécutez cette commande dans un terminal interactif. Sous macOS, démarrez Docker Desktop et exécutez la commande avec votre compte utilisateur. Sous Linux, `sudo` peut vous demander votre mot de passe.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Sélectionnez **Installer · Core**, puis appuyez sur Entrée pour lancer les vérifications préalables. Consultez les résultats et confirmez pour démarrer l’installation.
+
+## Installation par script sous Linux [#linux]
+
+Téléchargez le script avant de l’exécuter. Pour le consulter au préalable, effectuez ces deux étapes séparément.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +29,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
-## macOS [#macos]
+## Installation par script sous macOS [#macos]
 
 Lance Docker Desktop et lance-le en tant qu’utilisateur actuel, sans `sudo`.
 
@@ -33,4 +43,4 @@ sh install-core.sh
 
 ## Initialisation [#initialize]
 
-Après le démarrage, l’installateur affiche l’adresse réelle et un identifiant à usage unique. Suivez-[Première installation](./first-setup.mdx) pour créer un administrateur, configurer un modèle et vérifier votre première tâche.
+Suivez la [configuration initiale](./first-setup.mdx) pour créer un compte administrateur, configurer un modèle et vérifier votre première tâche.

@@ -9,9 +9,19 @@ Coreタスクの実行と組織共有を提供します。 組み込みの知識
 
 [サイズ調整の指針](./index.mdx#plan-resources)と[Dockerの要件](./operations.mdx#environment-and-network)を確認してください。 以下のコマンドは新規インストール時のものだ。 既存の展開の場合は、まず`linksense status`を実行して、その後[修理とアップグレード](./operations.mdx#repair-and-upgrades)に従うようにしてください。
 
-ダウンロードが成功した後にのみスクリプトを実行してください。 実行前にスクリプトを確認したい場合は、手順を別途実行してください。
+## 対話式インストーラー（TUI）を使う [#terminal-installer]
 
-## Linux [#linux]
+対話式のターミナルで次のコマンドを実行します。macOS では Docker Desktop を起動してから、現在のユーザーで実行します。Linux では `sudo` のパスワード入力を求められる場合があります。
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+**インストール · Core** を選択して Enter キーを押すと、事前チェックが始まります。結果を確認し、承認してインストールを開始します。
+
+## Linux でスクリプトを使う [#linux]
+
+スクリプトをダウンロードしてから実行します。内容を確認する場合は、ダウンロードと実行を分けて行ってください。
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +29,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
-## macOS [#macos]
+## macOS でスクリプトを使う [#macos]
 
 Docker Desktopを起動し、`sudo`せずに現在のユーザーとして実行してください。
 
@@ -33,4 +43,4 @@ sh install-core.sh
 
 ## 初期化 [#initialize]
 
-起動後、インストーラーは実際の住所と一度きりの認証情報を印刷します。 [初のセットアップ](./first-setup.mdx)に従って管理者を作成し、モデルを設定し、最初のタスクを検証してください。
+[初回セットアップ](./first-setup.mdx)に従って管理者の作成、モデルの設定、最初のタスクの動作確認を行います。

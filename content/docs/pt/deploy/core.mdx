@@ -9,9 +9,19 @@ Core fornece execução de tarefas e compartilhamento organizacional. Escolha [F
 
 Verifique o [Orientação de dimensionamento](./index.mdx#plan-resources) e [Requisitos do docker](./operations.mdx#environment-and-network). Os comandos abaixo são para instalações novas. Para uma implantação existente, execute `linksense status` primeiro e siga [Reparos e melhorias](./operations.mdx#repair-and-upgrades).
 
-Execute o script somente depois que o download for bem-sucedido. Execute os passos separadamente se quiser inspecionar o script antes da execução.
+## Instalação interativa no terminal (TUI) [#terminal-installer]
 
-## Linux [#linux]
+Execute este comando em um terminal interativo. No macOS, inicie o Docker Desktop e execute o comando com seu usuário atual. No Linux, talvez seja necessário digitar a senha do `sudo`.
+
+```bash
+curl -fsSL https://linksense.org/manager/install.sh | sh
+```
+
+Selecione **Instalar · Core** e pressione Enter para iniciar as verificações prévias. Revise os resultados e confirme para iniciar a instalação.
+
+## Instalação por script no Linux [#linux]
+
+Baixe o script antes de executá-lo. Se quiser revisá-lo primeiro, realize as duas etapas separadamente.
 
 ```bash
 curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fsSL \
@@ -19,7 +29,7 @@ curl --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 300 -fs
 sudo --preserve-env=http_proxy,https_proxy,HTTP_PROXY,HTTPS_PROXY,ALL_PROXY,all_proxy,NO_PROXY,no_proxy sh install-core.sh
 ```
 
-## macOS [#macos]
+## Instalação por script no macOS [#macos]
 
 Inicie o Docker Desktop e execute como seu usuário atual, sem `sudo`.
 
@@ -33,4 +43,4 @@ sh install-core.sh
 
 ## Inicializar [#initialize]
 
-Após a inicialização, o instalador imprime o endereço real e uma credencial única. Siga [Primeira configuração](./first-setup.mdx) para criar um administrador, configurar um modelo e verificar sua primeira tarefa.
+Siga a [configuração inicial](./first-setup.mdx) para criar um administrador, configurar um modelo e verificar sua primeira tarefa.

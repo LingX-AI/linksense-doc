@@ -15,6 +15,8 @@
 
 站点是 Next.js 静态导出（`output: 'export'`）。服务器不拉代码、不构建镜像；镜像直接使用 Docker Hub 官方 `nginx:1.27-alpine`，只读挂载静态产物和 Nginx 配置。
 
+生产宿主 Nginx 只把 `/doc/`、`/_next/`、`/api/`、`/markdown/`、`/llms.txt`、`/help/`、`/favicon.svg` 和 `/doc-sitemap.xml` 代理到 `127.0.0.1:39031`；`/` 及其它官网路由代理到 `127.0.0.1:39032` 的官网容器。`/brand/` 和 `/media/` 由官网容器提供，因此官网与文档共用同一份 Logo 和社交预览资源。
+
 ## 发布流程
 
 使用 Node 24.22.1 和 pnpm 10.34.6，固定生产域名为 `https://linksense.org`。

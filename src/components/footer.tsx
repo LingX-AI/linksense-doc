@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { ExternalLink, Github } from 'lucide-react'
+import { Brand } from './brand'
 import { docsPath, getMessages, homePath, installPath } from '@/lib/i18n'
 import { repository } from '@/lib/product'
 
@@ -16,17 +16,9 @@ export function Footer({ lang }: { lang: string }) {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <Link
           href={homePath(lang)}
-          className="me-auto inline-flex min-h-11 items-center gap-2 font-semibold text-fd-foreground"
+          className="me-auto inline-flex min-h-11 items-center"
         >
-          <Image
-            src="/favicon.svg"
-            alt=""
-            width={20}
-            height={20}
-            className="size-5"
-            unoptimized
-          />
-          LinkSense
+          <Brand />
         </Link>
         {links.map((link) => (
           <Link

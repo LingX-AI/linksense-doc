@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { Brand } from './brand'
 
 const capabilities = [
   { label: 'Tools', Icon: Puzzle, className: 'left-[2.5%] top-[4%]' },
@@ -67,17 +68,7 @@ export function Hero() {
       {/* A workspace at work: one task moving through tools, knowledge and docs. */}
       <div className="absolute inset-x-[11%] top-[13%] bottom-[13%] flex flex-col overflow-hidden rounded-[14px] border border-white/70 bg-white/85 shadow-[0_24px_60px_-24px_rgb(31_38_36/0.35)] backdrop-blur-md dark:border-white/10 dark:bg-[#12121b]/90 dark:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
         <div className="flex h-9 shrink-0 items-center gap-2 border-b border-fd-border/70 px-3">
-          <Image
-            src="/favicon.svg"
-            alt=""
-            width={14}
-            height={14}
-            className="size-3.5 shrink-0"
-            unoptimized
-          />
-          <span className="text-[10.5px] font-semibold tracking-[-0.01em] text-fd-foreground">
-            LinkSense
-          </span>
+          <Brand className="w-20 px-1" />
           <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-fd-border bg-fd-background/70 px-1.5 py-0.5 text-[8.5px] font-medium text-fd-muted-foreground">
             <span className="size-1 rounded-full bg-emerald-500" />
             Self-hosted

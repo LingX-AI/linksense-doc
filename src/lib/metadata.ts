@@ -32,14 +32,14 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical: path },
-    icons: { icon: '/favicon.svg' },
+    icons: { icon: '/brand/linksense-icon.png' },
     openGraph: {
       title,
       description,
       siteName: 'LinkSense',
       url: path,
       type: 'website',
-      images: ['/media/product-poster.jpg'],
+      images: [{ url: '/media/social.jpg', width: 1200, height: 630 }],
     },
   }
 }

@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ExternalLink, Github } from 'lucide-react'
+import { Brand } from './brand'
 import { ThemeToggle } from './theme-toggle'
 import { docsPath, getMessages, homePath, installPath } from '@/lib/i18n'
 import { getDocsUI } from '@/content/docs-ui'
@@ -14,18 +14,9 @@ export function DocsHeader({ lang }: { lang: string }) {
       <div className="grid h-full grid-cols-[268px_minmax(0,1fr)_auto] items-center">
         <Link
           href={homePath(lang)}
-          className="inline-flex items-center gap-2.5 ps-5.5 text-[15px] font-semibold tracking-tight"
+          className="inline-flex items-center ps-5.5"
         >
-          <Image
-            src="/favicon.svg"
-            alt=""
-            width={20}
-            height={20}
-            className="size-5"
-            priority
-            unoptimized
-          />
-          LinkSense
+          <Brand />
         </Link>
         <nav className="flex min-w-0 items-center gap-1 ps-5 text-sm">
           <Link

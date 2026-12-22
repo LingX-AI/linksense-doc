@@ -466,3 +466,17 @@
 /help/* /doc/:splat 301
 /doc/en-US /doc/ 301
 /doc/en-US/* /doc/:splat 301
+/install /self-hosted/ 301
+/install/ /self-hosted/ 301
+/en/install /self-hosted/ 301
+/en/install/ /self-hosted/ 301
+/zh/install /zh/self-hosted/ 301
+/zh/install/ /zh/self-hosted/ 301
+/es/install /es/self-hosted/ 301
+/es/install/ /es/self-hosted/ 301
+/pt/install /pt/self-hosted/ 301
+/pt/install/ /pt/self-hosted/ 301
+/fr/install /fr/self-hosted/ 301
+/fr/install/ /fr/self-hosted/ 301
+/ja/install /ja/self-hosted/ 301
+/ja/install/ /ja/self-hosted/ 301

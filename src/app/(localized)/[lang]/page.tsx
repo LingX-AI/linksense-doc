@@ -1,9 +1,5 @@
-import { HomePage } from '@/components/home-page'
+import { HomePage } from '@/components/marketing/home-page'
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ lang: string }>
-}) {
-  return <HomePage lang={(await params).lang} />
+export default function Page() {
+  return <HomePage />
 }

@@ -41,8 +41,8 @@ export function homePath(lang: string) {
   return lang === 'en' ? '/' : `/${lang}/`
 }
 
-export function installPath(lang: string) {
-  return lang === 'en' ? '/install/' : `/${lang}/install/`
+export function selfHostedPath(lang: string) {
+  return lang === 'en' ? '/self-hosted/' : `/${lang}/self-hosted/`
 }
 
 export function docsPath(lang: string, path = '') {

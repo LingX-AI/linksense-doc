@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ExternalLink, Github } from 'lucide-react'
 import { Brand } from './brand'
 import { ThemeToggle } from './theme-toggle'
-import { docsPath, getMessages, homePath, installPath } from '@/lib/i18n'
+import { docsPath, getMessages, homePath, selfHostedPath } from '@/lib/i18n'
 import { getDocsUI } from '@/content/docs-ui'
 import { repository } from '@/lib/product'
 
@@ -26,7 +26,7 @@ export function DocsHeader({ lang }: { lang: string }) {
             {docs.gettingStarted}
           </Link>
           <Link
-            href={installPath(lang)}
+            href={selfHostedPath(lang)}
             className="rounded-md p-2 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
           >
             {t.install}

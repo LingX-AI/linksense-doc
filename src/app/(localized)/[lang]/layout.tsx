@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { SiteRoot } from '@/components/site-root'
-import { WebsiteLayout } from '@/components/home-layout'
+import { MarketingShell } from '@/components/marketing/site-shell'
 import { i18n } from '@/lib/i18n'
-import { homeMetadata } from '@/lib/metadata'
+import { marketingMetadata } from '@/lib/marketing/metadata'
+import { isSiteLocale } from '@/lib/marketing/site'
 
 export const dynamicParams = false
 
@@ -16,7 +17,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ lang: string }>
 }) {
-  return homeMetadata((await params).lang)
+  const lang = (await params).lang
+  return marketingMetadata(isSiteLocale(lang) ? lang : 'en', 'home')
 }
 
 export default async function Layout({
@@ -30,7 +32,7 @@ export default async function Layout({
   if (!i18n.languages.includes(lang)) notFound()
   return (
     <SiteRoot lang={lang}>
-      <WebsiteLayout lang={lang}>{children}</WebsiteLayout>
+      <MarketingShell>{children}</MarketingShell>
     </SiteRoot>
   )
 }

@@ -22,7 +22,6 @@ const settings = InputSettingsSchema.parse(parsed.data)
 assert(worker, 'The existing Cloudflare Worker must be configured')
 for (const page of [
   'index.html',
-  'install/index.html',
   'doc/index.html',
   'doc/zh-CN/index.html',
   'doc/en-US/index.html',

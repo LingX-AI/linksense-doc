@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { SiteRoot } from '@/components/site-root'
-import { WebsiteLayout } from '@/components/home-layout'
-import { homeMetadata } from '@/lib/metadata'
+import { MarketingShell } from '@/components/marketing/site-shell'
+import { marketingMetadata } from '@/lib/marketing/metadata'
 
-export const metadata = homeMetadata('en')
+export const metadata = marketingMetadata('en', 'home')
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <SiteRoot lang="en">
-      <WebsiteLayout lang="en">{children}</WebsiteLayout>
+      <MarketingShell>{children}</MarketingShell>
     </SiteRoot>
   )
 }

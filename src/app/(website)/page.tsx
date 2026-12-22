@@ -1,5 +1,5 @@
-import { HomePage } from '@/components/home-page'
+import { HomePage } from '@/components/marketing/home-page'
 
 export default function Page() {
-  return <HomePage lang="en" />
+  return <HomePage />
 }

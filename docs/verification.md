@@ -1,5 +1,28 @@
 # Verification
 
+## Unified Next.js marketing migration — local verification
+
+The unified export now includes the six marketing locales (`en`, `zh`, `es`,
+`pt`, `fr`, `ja`) for home, use-cases, and self-hosted routes. The retired
+`/install` paths redirect to the corresponding self-hosted page. The
+static-output check also verifies copied `_redirects` and `_headers`, all 301
+redirect destinations and anchors, local HTML/resource references, search
+indexes, Markdown indexes, and the main media assets.
+
+Validated locally with `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`,
+and `pnpm verify:static`. The Codex browser visually checked the desktop English
+home, desktop Spanish use-cases, mobile Chinese home and menu, mobile Japanese
+self-hosted page, Chinese documentation home, and English Full deployment page.
+At 390×844, the checked pages stayed within the viewport and visible images
+loaded. No browser console errors or warnings were recorded. Production Nginx
+and deployment were not changed. Reduced-motion emulation showed static title
+and content with no scroll animation, and normal motion was restored.
+
+| Effect | Owner and trigger | Motion and fallback | Status |
+| --- | --- | --- | --- |
+| Marketing page entry and scroll | Existing Hero and content blocks | Static layout with readable content on first paint and no page-entry or scroll-triggered reveal | removed |
+| Existing media and controls | Existing `MediaLink`, `Poster`, buttons and cards | Existing hover, preview, dialog and pause rules retained | retained |
+
 ## November 9, 2026 — Task-first documentation home
 
 The documentation home is now a short route selector for deployment, first-task,

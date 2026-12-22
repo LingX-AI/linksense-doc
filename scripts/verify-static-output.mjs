@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+
+const root = process.cwd()
+const output = resolve(root, 'out')
+const locales = {
+  en: 'en-US',
+  zh: 'zh-CN',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  fr: 'fr-FR',
+  ja: 'ja-JP',
+}
+
+function outputPath(pathname) {
+  const path = decodeURIComponent(pathname).replace(/^\/+/, '')
+  const candidates = path
+    ? [join(output, path), join(output, path, 'index.html'), join(output, path, 'index.txt')]
+    : [join(output, 'index.html')]
+  return candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile())
+}
+
+function htmlPath(pathname) {
+  const candidate = outputPath(pathname)
+  assert(candidate && candidate.endsWith('.html'), `Missing HTML page: ${pathname}`)
+  return candidate
+}
+
+function readHtml(pathname) {
+  return readFileSync(htmlPath(pathname), 'utf8')
+}
+
+function assertLocalPath(pathname, source) {
+  if (pathname === '/' || pathname === '') return htmlPath('/')
+  assert(outputPath(pathname), `Missing local destination ${pathname} referenced by ${source}`)
+}
+
+const requiredRoutes = [
+  '/',
+  '/use-cases/',
+  '/self-hosted/',
+  '/doc/',
+  '/doc/deploy/full/',
+  '/api/search',
+  '/llms.txt',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/favicon.svg',
+]
+for (const locale of Object.keys(locales)) {
+  const prefix = locale === 'en' ? '' : `/${locale}`
+  requiredRoutes.push(
+    `${prefix || ''}/`.replace('//', '/'),
+    `${prefix}/use-cases/`,
+    `${prefix}/self-hosted/`,
+    locale === 'en' ? '/doc/' : `/doc/${locales[locale]}/`,
+    `/api/search-index/${locale}`,
+    `/markdown/${locale}/index.txt`,
+  )
+}
+for (const route of requiredRoutes) assertLocalPath(route, 'required route')
+
+for (const route of [
+  '/install',
+  '/install/',
+  '/en/install',
+  '/en/install/',
+  '/zh/install',
+  '/zh/install/',
+  '/es/install',
+  '/es/install/',
+  '/pt/install',
+  '/pt/install/',
+  '/fr/install',
+  '/fr/install/',
+  '/ja/install',
+  '/ja/install/',
+]) {
+  assert(!outputPath(route), `Retired install route still exists: ${route}`)
+}
+
+for (const [locale, code] of Object.entries(locales)) {
+  const prefix = locale === 'en' ? '' : `/${locale}`
+  for (const route of [
+    `${prefix || ''}/`.replace('//', '/'),
+    `${prefix}/use-cases/`,
+    `${prefix}/self-hosted/`,
+  ]) {
+    const html = readHtml(route)
+    assert.equal(
+      html.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1],
+      code,
+      `Incorrect language marker in ${route}`,
+    )
+    assert.match(html, /<title>[^<]+<\/title>/, `Missing title in ${route}`)
+    assert.match(html, /LinkSense/, `Missing LinkSense content in ${route}`)
+  }
+}
+
+for (const entry of [
+  'public/_redirects',
+  'public/_headers',
+]) {
+  assert.equal(
+    readFileSync(join(root, entry), 'utf8'),
+    readFileSync(join(output, entry.slice('public/'.length)), 'utf8'),
+    `${entry} was not copied to out/`,
+  )
+}
+
+const redirectLines = readFileSync(join(output, '_redirects'), 'utf8')
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean)
+for (const line of redirectLines) {
+  const [source, destination, status, ...extra] = line.split(/\s+/)
+  assert.equal(extra.length, 0, `Unsupported redirect fields: ${line}`)
+  assert.equal(status, '301', `Nginx sync.sh only supports 301 redirects: ${line}`)
+  if (source.includes('*')) {
+    assert(source.endsWith('*'), `Unsupported wildcard source for Nginx sync.sh: ${line}`)
+    assert.equal(source.indexOf('*'), source.length - 1, `Wildcard must be a trailing splat: ${line}`)
+  }
+  const target = destination.replace(/:splat/g, '')
+  const url = new URL(target, 'https://linksense.org')
+  if (url.origin !== 'https://linksense.org') continue
+  const page = outputPath(url.pathname)
+  assert(page, `Missing redirect destination: ${line}`)
+  if (url.hash) {
+    assert(page.endsWith('.html'), `Redirect anchor must target HTML: ${line}`)
+    assert(
+      readFileSync(page, 'utf8').includes(`id="${decodeURIComponent(url.hash.slice(1))}"`),
+      `Missing redirect anchor: ${line}`,
+    )
+  }
+}
+
+const htmlFiles = requiredRoutes
+  .filter((route) => route.endsWith('/'))
+  .map((route) => ({ route, file: htmlPath(route) }))
+for (const { route, file } of htmlFiles) {
+  const html = readFileSync(file, 'utf8')
+  for (const [, href] of html.matchAll(/\b(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
+    const url = new URL(href, `https://linksense.org${route}`)
+    if (url.origin === 'https://linksense.org') assertLocalPath(url.pathname, `${file}: ${href}`)
+  }
+}
+
+for (const media of [
+  'media/product-demo.mp4',
+  'media/product-demo-poster.webp',
+  'brand/linksense-icon.png',
+]) {
+  const file = join(output, media)
+  assert(existsSync(file) && statSync(file).isFile(), `Missing unified static asset: /${media}`)
+}
+
+console.log(`Verified ${Object.keys(locales).length} locales, ${redirectLines.length} Nginx-compatible redirects, and unified static assets.`)

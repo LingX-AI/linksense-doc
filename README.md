@@ -2,12 +2,12 @@
 
 English | [简体中文](README.zh-CN.md)
 
-The LinkSense website and documentation use the [QuantumNous/new-api-docs-v1](https://github.com/QuantumNous/new-api-docs-v1) Next.js/Fumadocs project, including its home hero, navigation, and theme, in place of the previous Vite and Docusaurus implementation. The site retains LinkSense content in six languages, brand assets, product videos, connector logos, and 27 documentation topics.
+The LinkSense website and documentation use one Next.js/Fumadocs project. The current LinkSense marketing pages, interactions, six language content, brand assets, product videos, connector logos, and 27 documentation topics are built together into one static output.
 
 ## Technology and sources
 
-- Next.js 16.4.1, React 19.2.9, Fumadocs UI/Core 16.0.10, Fumadocs MDX 13.0.7, and Tailwind CSS v4.
-- A home page and documentation shell restyled after the public [CopilotKit documentation](https://docs.copilotkit.ai/) design language, in light and dark modes, with a static hero illustration. The upstream GrainGradient animation is no longer used.
+- Next.js 16.4.6, React 19.2.9, Fumadocs UI/Core 16.0.10, Fumadocs MDX 13.0.7, and Tailwind CSS v4.
+- Marketing pages use the latest LinkSense website interface, including localized home, use-case, and self-hosting pages, theme switching, media dialogs, and the interactive hero background.
 - One root project, one pnpm lockfile, and one Next.js build, with static output in `out/`.
 - Upstream commit: `d254f1842dc3d08d60f2269e2c9d4c9876a3dfbc`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [original license](licenses/new-api-docs-v1.LICENSE) for the MIT notice. LinkSense's own text and branding are not relicensed under MIT or CC0.
 
@@ -37,7 +37,8 @@ pnpm preview
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `/`                                                        | English website                                                                         |
 | `/zh/`, `/es/`, `/pt/`, `/fr/`, `/ja/`                     | Website in the other five languages                                                     |
-| `/install/` or `/:lang/install/`                           | Deployment selection and AI installation prompt, preserving `edition` and `platform`    |
+| `/use-cases/` and `/:lang/use-cases/`                      | Marketing use-case pages                                                               |
+| `/self-hosted/` and `/:lang/self-hosted/`                  | Marketing self-hosting pages                                                           |
 | `/doc/`                                                    | English documentation (default)                                                         |
 | `/doc/zh-CN/`                                              | Chinese documentation                                                                   |
 | `/doc/es-ES/`, `/doc/pt-BR/`, `/doc/fr-FR/`, `/doc/ja-JP/` | Spanish, Brazilian Portuguese, French, and Japanese documentation                       |
@@ -45,11 +46,11 @@ pnpm preview
 
 The website and documentation share one domain. Documentation links and language switching retain the `/doc/` prefix. Existing `/doc/en-US/` links remain supported.
 
-- Website text: `src/content/messages.ts` and `src/content/other-locales.ts`.
+- Website text: `src/content/marketing/`.
 - Documentation: `content/docs/{en,zh,es,pt,fr,ja}/`. The four newly added translations were generated automatically.
 - The documentation home directs readers to deployment, the first task, administration, and development. The Fumadocs sidebar has four fixed, collapsible sections: Deployment and Getting Started, User Guide, Administrator Guide, and Developer Guide. It has at most two levels and does not change with the current guide.
 - Related short articles are combined into continuous topic pages. The left sidebar lists topics, while the right table of contents shows the full heading hierarchy. Legacy article URLs redirect to the corresponding sections through `public/_redirects`.
-- Shared theme: `src/app/global.css`, based on the upstream theme without the previous site's CSS.
+- Shared theme: `src/app/global.css` and `src/app/marketing.css`.
 - Documentation search: Fumadocs and Orama, with language-specific tokenization. Indexes are exported at build time, and the browser loads only the selected language for local search. The legacy `/api/search` index retains English and Chinese for older clients; there is no search service or model API.
 - Product-embedded help is maintained in the product repository. This repository maintains the public documentation.
 
@@ -64,3 +65,5 @@ The existing Cloudflare Worker, domain, and observability configuration are reta
 Cloudflare's `public/_redirects` permanently redirects legacy `/help/…` URLs to their corresponding `/doc/…` pages. `public/_headers` declares the JSON content type for the static search database. The exported `404.html` handles missing pages.
 
 This project does not include login, a database, an AI search backend, or New API's plugin marketplace, user feedback API, or analytics accounts.
+
+This migration is currently local only. Production still uses the existing Nginx split and has not been switched to this build.

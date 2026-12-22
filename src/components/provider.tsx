@@ -4,7 +4,7 @@ import { RootProvider } from 'fumadocs-ui/provider/next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname, useRouter } from 'next/navigation'
-import { docsPath, homePath, installPath, resolveDocRoute } from '@/lib/i18n'
+import { docsPath, homePath, resolveDocRoute } from '@/lib/i18n'
 
 const SearchDialog = dynamic(() => import('./search-dialog'), { ssr: false })
 
@@ -32,11 +32,7 @@ export function Provider({
                 docsPath(locale, slugs.length ? `${slugs.join('/')}/` : ''),
               )
             } else {
-              router.push(
-                pathname.endsWith('/install/') || pathname.endsWith('/install')
-                  ? `${installPath(locale)}${window.location.search}`
-                  : homePath(locale),
-              )
+              router.push(homePath(locale))
             }
           },
         }

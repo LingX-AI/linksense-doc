@@ -147,9 +147,10 @@ for (const { route, file } of htmlFiles) {
 }
 
 for (const media of [
-  'media/product-demo.mp4',
-  'media/product-demo-poster.webp',
   'brand/linksense-icon.png',
+  'brand/linksense-lockup-light.png',
+  'brand/linksense-lockup-dark.png',
+  'media/social.jpg',
 ]) {
   const file = join(output, media)
   assert(existsSync(file) && statSync(file).isFile(), `Missing unified static asset: /${media}`)

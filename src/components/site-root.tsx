@@ -38,6 +38,23 @@ const mono = localFont({
   display: 'swap',
 })
 
+const serif = localFont({
+  src: [
+    {
+      path: '../fonts/newsreader-latin.woff2',
+      weight: '200 800',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/newsreader-latin-italic.woff2',
+      weight: '200 800',
+      style: 'italic',
+    },
+  ],
+  variable: '--font-newsreader',
+  display: 'swap',
+})
+
 export function SiteRoot({
   lang: siteLang = 'en',
   docs = false,
@@ -53,7 +70,7 @@ export function SiteRoot({
   return (
     <html
       lang={homeLocales[lang as keyof typeof homeLocales] ?? 'en-US'}
-      className={`${sans.variable} ${mono.variable} dark`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} dark`}
       suppressHydrationWarning
     >
       <head>

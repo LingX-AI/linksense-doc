@@ -4,9 +4,14 @@ import { Check, Copy, Terminal } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { SiteCopy } from '@/content/marketing/en'
 
-export function InstallCommand({ hosting }: { hosting: SiteCopy['hosting'] }) {
+export const INSTALL_COMMAND =
+  'curl -fsSL https://linksense.org/manager/install.sh | sh'
+
+type CopyStatus = 'idle' | 'copying' | 'copied' | 'manual'
+
+export function useInstallCopy() {
   const code = useRef<HTMLElement>(null)
-  const [status, setStatus] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
+  const [status, setStatus] = useState<CopyStatus>('idle')
 
   useEffect(() => {
     if (status !== 'copied') return
@@ -15,11 +20,10 @@ export function InstallCommand({ hosting }: { hosting: SiteCopy['hosting'] }) {
   }, [status])
 
   async function copyCommand() {
-    const command = code.current?.textContent
-    if (!command || status === 'copying') return
+    if (status === 'copying') return
     setStatus('copying')
     try {
-      await navigator.clipboard.writeText(command)
+      await navigator.clipboard.writeText(INSTALL_COMMAND)
       setStatus('copied')
     } catch {
       setStatus('manual')
@@ -27,28 +31,60 @@ export function InstallCommand({ hosting }: { hosting: SiteCopy['hosting'] }) {
     }
   }
 
+  return { code, status, copyCommand }
+}
+
+export function CopyButton({
+  hosting,
+  status,
+  onCopy,
+}: {
+  hosting: SiteCopy['hosting']
+  status: CopyStatus
+  onCopy: () => void
+}) {
   const copied = status === 'copied'
   return (
-    <section aria-labelledby="install-title"
-      className="mt-7 min-w-0 rounded border border-white/10 bg-night px-5 py-5 text-white sm:px-7 sm:py-6">
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="install-title" className="flex items-center gap-2 text-lg leading-tight font-semibold">
-          <Terminal className="shrink-0 text-night-accent max-[23rem]:hidden" size={20} aria-hidden="true" />
+    <button
+      type="button"
+      className="m-copy-btn"
+      onClick={onCopy}
+      aria-disabled={status === 'copying'}
+    >
+      {copied ? (
+        <Check size={14} aria-hidden="true" />
+      ) : (
+        <Copy size={14} aria-hidden="true" />
+      )}
+      <span aria-live="polite">
+        {copied ? hosting.copied : hosting.copyCommand}
+      </span>
+    </button>
+  )
+}
+
+export function InstallCommand({ hosting }: { hosting: SiteCopy['hosting'] }) {
+  const { code, status, copyCommand } = useInstallCopy()
+  return (
+    <section className="m-terminal m-install" aria-labelledby="install-title">
+      <div className="m-terminal-top">
+        <h2 id="install-title" className="m-terminal-title">
+          <Terminal size={14} aria-hidden="true" />
           {hosting.install}
         </h2>
-        <button type="button" onClick={copyCommand} aria-disabled={status === 'copying'}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded bg-white/10 px-3 transition-[background-color,scale] hover:bg-white/20 focus-visible:outline-night-accent motion-safe:active:scale-[0.96] sm:px-4">
-          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-          <span className="text-sm font-semibold" aria-live="polite">{copied ? hosting.copied : hosting.copyCommand}</span>
-        </button>
+        <CopyButton hosting={hosting} status={status} onCopy={copyCommand} />
       </div>
-      <div className="my-4 flex items-baseline gap-3 border-y border-white/15 py-5 font-mono text-[0.8125rem] leading-6 sm:text-sm">
-        <span aria-hidden="true" className="text-night-accent select-none">$</span>
-        <code ref={code} dir="ltr" translate="no" className="min-w-0 [overflow-wrap:anywhere] select-all">
-          curl -fsSL https://linksense.org/<wbr />manager/install.sh | sh
-        </code>
+      <div className="m-terminal-body">
+        <p className="m-term-line">
+          <span className="m-prompt" aria-hidden="true">
+            $
+          </span>
+          <code ref={code} dir="ltr" translate="no" className="m-install-code">
+            {INSTALL_COMMAND}
+          </code>
+        </p>
       </div>
-      <p className="text-sm leading-relaxed text-pretty text-night-muted" role="status">
+      <p className="m-terminal-foot m-install-hint" role="status">
         {status === 'manual' ? hosting.manualCopy : hosting.installHint}
       </p>
     </section>

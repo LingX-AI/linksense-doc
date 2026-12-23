@@ -1,180 +1,287 @@
 'use client'
 
-import { ArrowRight, ArrowUpRight, Globe2, Play, Star } from 'lucide-react'
-import { useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
-import { productLinks } from '@/lib/marketing/site'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Github,
+  MessageCircle,
+  Terminal,
+} from 'lucide-react'
+import Link from 'next/link'
+import { getUseCases } from '@/content/marketing'
+import { docsPath, productLinks } from '@/lib/marketing/site'
 import { useMarketing } from '@/lib/marketing/use-marketing'
-import { MediaLink } from './media'
+import { Artifact } from './artifacts'
+import { RuntimeSection, SkillsSection, WorkspacePanel } from './panels'
 import { SiteLink } from './site-shell'
-import { GovernanceDetails, Hero, SectionHead } from './visuals'
+import { SectionHead } from './visuals'
 
 function HomeHero() {
-  const { copy } = useMarketing()
-  const { home, nav } = copy
-
+  const { copy, locale } = useMarketing()
+  const { hero, home, nav, footer } = copy
   return (
-    <Hero kind="home" intro={[home.introOne, home.introTwo]} title={[home.titleOne, home.titleTwo]}
-      beforeTitle={
-        <a className="hero-source" href={productLinks.github}>
-          <Star size={15} fill="currentColor" aria-hidden="true" />{copy.footer.source}<ArrowUpRight size={13} aria-hidden="true" />
-        </a>
-      }>
-      <div className="hero-action">
-        <a className="btn" href={productLinks.demo}>
-          <Globe2 size={17} aria-hidden="true" />{nav.demo}<ArrowUpRight className="btn-end" size={15} aria-hidden="true" />
-        </a>
-        <a className="hero-action-note" href="#workspace">{home.scroll}</a>
+    <section className="m-hero">
+      <div className="m-container m-hero-grid">
+        <div className="m-hero-copy">
+          <p className="m-pill">
+            <span className="m-dot" aria-hidden="true" />
+            {hero.eyebrow}
+          </p>
+          <h1 className="m-hero-title">
+            <span className="m-hero-line">
+              {hero.titleLead} <em>{hero.titleAccent}</em>
+            </span>
+            <span className="m-hero-line">{home.titleTwo}</span>
+          </h1>
+          <p className="m-lead m-hero-lead">
+            {home.introOne} {home.introTwo}
+          </p>
+          <div className="m-hero-actions">
+            <a className="m-btn m-btn--accent" href={productLinks.demo}>
+              {nav.demo}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <SiteLink page="hosting" className="m-btn">
+              <Terminal size={15} aria-hidden="true" />
+              {nav.hosting}
+            </SiteLink>
+            <Link className="m-btn" href={docsPath(locale)}>
+              <BookOpen size={15} aria-hidden="true" />
+              {nav.docs}
+            </Link>
+          </div>
+          <div className="m-hero-badges">
+            <span className="m-badge">
+              <Github size={14} aria-hidden="true" />
+              {footer.source}
+            </span>
+            <span className="m-badge">{hero.badgeProfiles}</span>
+            <a className="m-badge m-badge--link" href={productLinks.github}>
+              {nav.github}
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <WorkspacePanel />
       </div>
-      <div className="hero-action">
-        <SiteLink page="hosting" className="btn btn--accent">{home.hostingLink}<ArrowRight className="btn-end" size={16} aria-hidden="true" /></SiteLink>
-        <span className="hero-action-note">{copy.hosting.linux}</span>
-      </div>
-    </Hero>
+    </section>
   )
 }
 
-type ShowcaseTab = 'workspace' | 'automations' | 'knowledge' | 'connections'
+function UseCasesSection() {
+  const { copy } = useMarketing()
+  const { cases, sections, home } = copy
+  return (
+    <section
+      className="m-section"
+      id="use-cases"
+      aria-labelledby="use-cases-title"
+    >
+      <div className="m-container">
+        <SectionHead
+          id="use-cases-title"
+          eyebrow={sections.useCases}
+          title={[cases.titleOne, cases.titleTwo]}
+          body={`${cases.introOne} ${cases.introTwo}`}
+        />
+        <div className="m-case-grid">
+          {getUseCases(cases).map((example, index) => (
+            <article className="m-case-card" key={example.id}>
+              <Artifact id={example.id} copy={copy} />
+              <div className="m-case-meta">
+                <span className="m-chip m-chip--accent">
+                  {example.audience}
+                </span>
+                <span className="m-index">0{index + 1}</span>
+              </div>
+              <h3 className="m-case-title">{example.title}</h3>
+              <p className="m-case-body">{example.body}</p>
+              <SiteLink
+                page="cases"
+                hash={example.id}
+                className="m-arrow-link m-case-link"
+              >
+                {home.workflowLink}
+                <ArrowRight size={14} aria-hidden="true" />
+              </SiteLink>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
-function ProductShowcase() {
+function CapabilitiesSection() {
   const { copy, locale } = useMarketing()
-  const { home, cases } = copy
-  const [active, setActive] = useState<ShowcaseTab>('workspace')
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const tabs: Array<{
-    id: ShowcaseTab
-    label: string
+  const { caps, home, cases, sections } = copy
+  const cards: Array<{
+    index: string
+    tag: string
     title: string
     body: string
-    light: string
-    dark: string
+    chips?: string
+    path: string
+    large?: boolean
   }> = [
     {
-      id: 'workspace',
-      label: home.showcaseWorkspace,
-      title: home.work,
-      body: home.workBody,
-      light: '/media/workspace-result-light.webp',
-      dark: '/media/workspace-result-dark.webp',
+      index: '01',
+      tag: caps.c1Tag,
+      title: home.teamTitle,
+      body: home.teamBody,
+      chips: caps.c1Chips,
+      path: 'user-guide/plugin-center/',
+      large: true,
     },
     {
-      id: 'automations',
-      label: home.showcaseAutomations,
-      title: cases.brief,
+      index: '02',
+      tag: caps.c2Tag,
+      title: caps.c2Title,
+      body: home.overviewBody,
+      chips: caps.c2Chips,
+      path: 'user-guide/tasks/',
+      large: true,
+    },
+    {
+      index: '03',
+      tag: caps.c3Tag,
+      title: caps.c3Title,
       body: cases.briefBody,
-      light: '/media/case-reporting.webp',
-      dark: '/media/case-reporting-dark.webp',
+      path: 'user-guide/automations/create-and-manage/',
     },
     {
-      id: 'knowledge',
-      label: home.showcaseKnowledge,
-      title: cases.knowledge,
+      index: '04',
+      tag: caps.c4Tag,
+      title: caps.c4Title,
       body: cases.knowledgeBody,
-      light: '/media/case-knowledge.webp',
-      dark: '/media/case-knowledge-dark.webp',
+      path: 'user-guide/knowledge-bases/',
     },
     {
-      id: 'connections',
-      label: home.showcaseConnections,
-      title: home.connect,
+      index: '05',
+      tag: caps.c5Tag,
+      title: caps.c5Title,
       body: home.connectBody,
-      light: '/media/connections.webp',
-      dark: '/media/connections-dark.webp',
+      path: 'user-guide/mcp/connect-and-manage/',
+    },
+    {
+      index: '06',
+      tag: caps.c6Tag,
+      title: caps.c6Title,
+      body: home.ownershipBody,
+      path: 'deploy/',
     },
   ]
-  const current = tabs.find((tab) => tab.id === active) ?? tabs[0]
-  const filmSource = locale === 'zh' ? '/media/linksense-intro-zh-CN.mp4' : '/media/linksense-intro-en-US.mp4'
-
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length
-    else if (event.key === 'Home') next = 0
-    else if (event.key === 'End') next = tabs.length - 1
-    else return
-    event.preventDefault()
-    setActive(tabs[next].id)
-    tabRefs.current[next]?.focus()
-  }
-
   return (
-    <section className="section" id="workspace" aria-labelledby="workspace-title">
-      <div className="container">
-        <SectionHead id="workspace-title" title={[home.overview, home.overviewResult]} body={home.overviewBody} />
-        <div className="product-showcase">
-          <div className="showcase-tabbar">
-            <div className="showcase-tabs" role="tablist" aria-label={home.showcaseLabel}>
-              {tabs.map((tab, index) =>
-                <button
-                  key={tab.id}
-                  ref={(node) => { tabRefs.current[index] = node }}
-                  id={`showcase-tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={active === tab.id}
-                  aria-controls="showcase-panel"
-                  tabIndex={active === tab.id ? 0 : -1}
-                  onClick={() => setActive(tab.id)}
-                  onKeyDown={(event) => moveTab(event, index)}
-                >
-                  {tab.label}
-                </button>,
-              )}
-            </div>
-          </div>
-          <div className="showcase-panel" id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${active}`}>
-            <figure className="showcase-stage" role="img" aria-label={current.title} data-showcase={active}>
-              <img className="showcase-image only-light" src={current.light} alt="" width="2048" height="1152"
-                loading={active === 'workspace' ? 'eager' : 'lazy'} decoding="async" />
-              <img className="showcase-image only-dark" src={current.dark} alt="" width="2048" height="1152"
-                loading={active === 'workspace' ? 'eager' : 'lazy'} decoding="async" />
-            </figure>
-            <div className="showcase-footer">
-              <p>{current.body}</p>
-              <div className="showcase-videos">
-                <MediaLink source="/media/product-demo.mp4" poster="/media/product-demo-poster.webp"
-                  title={home.recording} className="showcase-video">
-                  <Play size={15} aria-hidden="true" />{home.recording}
-                </MediaLink>
-                <MediaLink source={filmSource} poster="/media/reel.webp" title={home.film} label={home.play}
-                  subtitle={home.filmNote} className="showcase-video">
-                  <Play size={15} aria-hidden="true" />{home.play}
-                </MediaLink>
+    <section
+      className="m-section m-section--soft"
+      id="capabilities"
+      aria-labelledby="capabilities-title"
+    >
+      <div className="m-container">
+        <SectionHead
+          id="capabilities-title"
+          eyebrow={sections.capabilities}
+          title={caps.title}
+          body={caps.body}
+        />
+        <div className="m-bento">
+          {cards.map((card) => (
+            <article
+              className={`m-bento-card${card.large ? 'm-bento-card--large' : ''}`}
+              key={card.index}
+            >
+              <div className="m-bento-top">
+                <span className="m-chip m-chip--accent">{card.tag}</span>
+                <span className="m-index">{card.index}</span>
               </div>
+              <h3 className="m-bento-title">{card.title}</h3>
+              <p className="m-bento-body">{card.body}</p>
+              {card.chips && (
+                <div className="m-chip-row">
+                  {card.chips.split(' · ').map((chip) => (
+                    <span className="m-chip" key={chip}>
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="m-bento-link">
+                <Link
+                  className="m-arrow-link"
+                  href={docsPath(locale, card.path)}
+                >
+                  {caps.docsLink}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CommunitySection() {
+  const { copy, locale } = useMarketing()
+  const { community, footer, nav, sections, hosting } = copy
+  return (
+    <section
+      className="m-section"
+      id="community"
+      aria-labelledby="community-title"
+    >
+      <div className="m-container">
+        <div className="m-community">
+          <div>
+            <p className="m-eyebrow">{sections.community}</p>
+            <h2 className="m-h2" id="community-title">
+              {footer.titleOne} <em>{footer.titleTwo}</em>
+            </h2>
+            <p className="m-lead m-community-lead">{community.body}</p>
+            <div className="m-community-actions">
+              <a className="m-btn m-btn--accent" href={productLinks.github}>
+                <Github size={16} aria-hidden="true" />
+                {community.join}
+              </a>
+              <a className="m-btn" href={productLinks.community}>
+                <MessageCircle size={16} aria-hidden="true" />
+                {community.discussions}
+              </a>
+              <Link className="m-btn" href={docsPath(locale)}>
+                <BookOpen size={16} aria-hidden="true" />
+                {nav.docs}
+              </Link>
+              <a className="m-btn" href={productLinks.demo}>
+                {nav.demo}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function OwnershipSection() {
-  const { copy } = useMarketing()
-  const home = copy.home
-  return (
-    <section className="section section--soft" aria-labelledby="ownership-title">
-      <div className="container">
-        <SectionHead id="ownership-title" title={home.ownership} body={home.ownershipBody} />
-        <GovernanceDetails />
-        <div className="section-action">
-          <SiteLink page="hosting" className="btn btn--secondary">{home.hostingLink}<ArrowRight size={16} aria-hidden="true" /></SiteLink>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ClosingCta() {
-  const { copy } = useMarketing()
-  return (
-    <section className="closing" aria-labelledby="closing-title">
-      <div className="container closing-inner">
-        <img src="/brand/linksense-icon.png" alt="" className="closing-icon" width="64" height="64" loading="lazy" />
-        <h2 className="h2" id="closing-title">{copy.footer.titleOne}<br /><span className="text-accent">{copy.footer.titleTwo}</span></h2>
-        <div className="hero-actions">
-          <a className="btn" href={productLinks.demo}>{copy.nav.demo}<ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a className="btn btn--secondary" href={productLinks.github}>{copy.nav.github}<ArrowUpRight size={15} aria-hidden="true" /></a>
+          <dl className="m-community-info">
+            <div className="m-info-row">
+              <dt>{footer.license}</dt>
+              <dd>
+                <strong>CPAL-1.0</strong>
+                <span>{footer.source}</span>
+              </dd>
+            </div>
+            <div className="m-info-row">
+              <dt>{hosting.deployment}</dt>
+              <dd>
+                <strong>Core · Full · Docker</strong>
+                <span>{hosting.linux}</span>
+              </dd>
+            </div>
+            <div className="m-info-row">
+              <dt>{footer.community}</dt>
+              <dd>
+                <strong>{community.channelsTitle}</strong>
+                <span>{community.channelsBody}</span>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -185,9 +292,11 @@ export function HomePage() {
   return (
     <>
       <HomeHero />
-      <ProductShowcase />
-      <OwnershipSection />
-      <ClosingCta />
+      <UseCasesSection />
+      <SkillsSection />
+      <RuntimeSection />
+      <CapabilitiesSection />
+      <CommunitySection />
     </>
   )
 }

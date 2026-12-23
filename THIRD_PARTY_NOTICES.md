@@ -14,6 +14,10 @@ The interface palette and typography follow the public [CopilotKit documentation
 
 Plus Jakarta Sans (Copyright 2020 The Plus Jakarta Sans Project Authors) and Spline Sans Mono (Copyright 2022 The Spline Sans Mono Project Authors) are bundled in `src/fonts/` under the SIL Open Font License 1.1. The license texts are retained in [licenses/plus-jakarta-sans.OFL.txt](licenses/plus-jakarta-sans.OFL.txt) and [licenses/spline-sans-mono.OFL.txt](licenses/spline-sans-mono.OFL.txt).
 
+Newsreader (Copyright 2020 The Newsreader Project Authors) is bundled in `src/fonts/` under the SIL Open Font License 1.1 for the marketing site’s display headings. The license text is retained in [licenses/newsreader.OFL.txt](licenses/newsreader.OFL.txt).
+
+The marketing site layout references the public design patterns of [deerflow.tech](https://deerflow.tech/) (numbered sections, serif display headings, diagram panels). No DeerFlow text, logos, imagery, or code were copied.
+
 LinkSense text, documentation, logos, screenshots, connectors, and video assets remain the property of their respective rights holders. Their inclusion does not relicense them under the upstream MIT or CC0 licenses. No New API logos, partner logos, adoption statistics, documentation prose, or product recordings were imported.
 
 The public `new-api-docs-v1` home page uses a grain-gradient hero; this implementation no longer includes that animation. It is a different source project from the black-hole marketing site at `www.newapi.ai`; this implementation does not claim access to that marketing site's original source.

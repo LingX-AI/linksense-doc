@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkSense 官网 · 第二轮首页样稿</title>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../src/fonts/plus-jakarta-sans-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url('../../src/fonts/spline-sans-mono-latin.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--bg:#0b0c10;--panel:#111319;--line:#22252e;--ink:#f2f3f6;--muted:#8d919c;--accent:#6f9bff;--sans:'Plus Jakarta Sans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--mono:'Spline Sans Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 34px}
+.eyebrow{margin:0 0 14px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font:600 clamp(1.9rem,1.4rem + 1.8vw,2.7rem)/1.12 var(--sans);letter-spacing:-.035em}
+.sub{margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:66ch}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.formula span{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:500 11.5px var(--mono);color:#b9bdc8}
+.formula b{color:#fff;font-weight:600}
+main{padding:16px 0 72px}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:60rem){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;text-decoration:none;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#3a3f4d}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h2{margin:0;font:600 1.25rem/1.25 var(--sans);letter-spacing:-.02em}
+.ref{margin:6px 0 0;font:500 11px var(--mono);letter-spacing:.04em;color:var(--accent)}
+.card p{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.68}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.card li{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:#b9bdc8}
+.card li::before{content:"";flex:none;width:5px;height:5px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.open{margin-top:20px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:9px 14px;border-radius:9px;background:#1c2030;border:1px solid #2c3348;font:600 13px var(--sans);color:#fff}
+.card:hover .open{background:#2a3560;border-color:#4a5f9e}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:#666a76;font:500 11.5px var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">LinkSense · Homepage samples · Round 2</p>
+    <h1>三份首页设计样稿，重点对比 Hero 的视觉质感。</h1>
+    <p class="sub">先用 REA 抓取并分析了 Cua、Paperclip、Trigger.dev 的实际页面与配色，再分别制作；C 在 B 的版式上融合了 A 的软陶键帽。每份都是独立完整的首页 HTML（含导航、Hero、内容区、“We love open source.” 板块与页脚），点击卡片打开即可对比；未改动现有官网。</p>
+    <div class="formula">
+      <span><b>Cua</b> 立体材质与光影</span>
+      <span><b>Paperclip</b> 色彩与艺术表达</span>
+      <span><b>Trigger.dev</b> 开源板块表达</span>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <a class="card" href="./a-clay.html">
+        <div class="thumb"><img src="./shots/a-clay-hero.png" alt="Sample A hero preview"></div>
+        <div class="card-body">
+          <h2>A · Clay Keys</h2>
+          <p class="ref">CUA 向 · 软陶键帽材质</p>
+          <p>纯黑星点背景上悬浮一组软陶质感的立体按键（蓝、赤陶、奶油、深蓝），带挤压侧壁、真实受光与前景景深虚化；文案左对齐，尾词渐变。</p>
+          <ul>
+            <li>立体按键 + 前景 DOF 虚化</li>
+            <li>白底胶囊 CTA + 底部悬浮 Dock</li>
+            <li>开源板块：红色心形 + 大标题 + 小字说明</li>
+          </ul>
+          <span class="open">打开样稿 A →</span>
+        </div>
+      </a>
+      <a class="card" href="./b-capsule.html">
+        <div class="thumb"><img src="./shots/b-capsule-hero.png" alt="Sample B hero preview"></div>
+        <div class="card-body">
+          <h2>B · Prism Capsules</h2>
+          <p class="ref">PAPERCLIP 向 · 彩色渐变胶囊</p>
+          <p>纯黑底、居中构图：十一根高饱和渐变胶囊柱带颗粒质感，标题压在胶囊底部，白色胶囊按钮，顶部白色公告条。</p>
+          <ul>
+            <li>彩虹渐变胶囊 + 颗粒叠加</li>
+            <li>渐变标签 + 大字粗体标题</li>
+            <li>渐变文字 “We love open source.” 开源板块</li>
+          </ul>
+          <span class="open">打开样稿 B →</span>
+        </div>
+      </a>
+      <a class="card" href="./c-prism-clay.html">
+        <div class="thumb"><img src="./shots/c-prism-clay-hero.png" alt="Sample C hero preview"></div>
+        <div class="card-body">
+          <h2>C · Prism Clay</h2>
+          <p class="ref">A × B 融合 · 软陶键帽 + 渐变胶囊</p>
+          <p>沿用 B 的居中版式：彩虹渐变胶囊拱形 + 粗体大标题，第二行改用彩虹渐变；两侧与前景加入 A 的 3D 软陶键帽，带景深虚化。</p>
+          <ul>
+            <li>渐变胶囊 + 立体软陶键帽同框</li>
+            <li>键帽贯穿用例卡、特性卡与开源板块</li>
+            <li>开源板块：三枚键帽 + 彩虹渐变标题</li>
+          </ul>
+          <span class="open">打开样稿 C →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+</div>
+<footer><div class="wrap">design-samples/v2 · 静态样稿，未接入现有官网代码</div></footer>
+</body>
+</html>

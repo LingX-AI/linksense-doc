@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkSense — Sample C · Prism Clay</title>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('../../src/fonts/plus-jakarta-sans-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url('../../src/fonts/spline-sans-mono-latin.woff2') format('woff2');font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#0a0a0a;
+  --panel:#0d0d0e;
+  --ink:#f5f4f2;
+  --soft:#c9c8c5;
+  --muted:#8f8e8b;
+  --faint:#5f5e5c;
+  --line:#1c1c1d;
+  --line-2:#2a2a2c;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --mono:'Spline Sans Mono',ui-monospace,monospace;
+  --gutter:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* announce */
+.announce{position:relative;background:#fff;color:#0a0a0a;text-align:center;font:600 12px/1 var(--mono);letter-spacing:.02em;padding:11px 44px}
+.announce a{text-decoration:underline;text-underline-offset:2px}
+.announce .x{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 16px/1 var(--sans);color:#555;text-decoration:none}
+@media(min-width:40rem){.announce .x{display:block}}
+
+/* nav */
+.nav{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid #151516}
+.nav-in{display:flex;align-items:center;gap:28px;height:68px}
+.nav-logo img{height:22px;width:auto}
+.nav-links{display:none;gap:30px;margin-left:10px}
+.nav-links a{font-size:14px;font-weight:500;color:#a3a29f;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-ic{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;color:#b5b4b1;transition:.2s}
+.nav-ic:hover{color:#fff;background:#161617}
+.nav-ic svg{width:17px;height:17px}
+.nav-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 17px;border-radius:999px;background:#f4f3f1;color:#0a0a0a;font:600 13.5px var(--sans);text-decoration:none;transition:.2s}
+.nav-pill:hover{background:#fff;transform:translateY(-1px)}
+.nav-pill svg{width:13px;height:13px}
+@media(min-width:56rem){.nav-links{display:flex}.nav-ic{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;padding:clamp(2.6rem,4.5vw,3.8rem) 0 clamp(3rem,6vw,4.6rem);text-align:center;overflow:hidden;background:radial-gradient(60% 46% at 50% 0%,#101010,transparent 70%)}
+.caps{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:clamp(280px,31vw,430px);width:min(560px,88vw);margin:0 auto;position:relative}
+.caps .cap{position:relative;flex:1 1 0;max-width:46px;height:var(--h);border-radius:999px;overflow:hidden;transform:translateY(var(--dy,0));
+  background:linear-gradient(180deg,var(--a) 0%,var(--b) 46%,var(--c) 100%);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.32),inset 5px 0 10px rgba(255,255,255,.15),inset -6px 0 12px rgba(0,0,0,.3),0 24px 40px -18px rgba(0,0,0,.8)}
+.caps .cap::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:
+    radial-gradient(70% 16% at 50% 0%,rgba(255,255,255,.35),transparent 70%),
+    radial-gradient(90% 9% at 50% 14%,rgba(255,255,255,.22),transparent 72%),
+    radial-gradient(90% 9% at 50% 38%,rgba(255,255,255,.16),rgba(0,0,0,.1) 50%,transparent 72%),
+    radial-gradient(90% 9% at 50% 63%,rgba(255,255,255,.16),rgba(0,0,0,.1) 50%,transparent 72%),
+    radial-gradient(90% 9% at 50% 86%,rgba(255,255,255,.14),transparent 72%);
+  mix-blend-mode:overlay}
+.caps .cap::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.45;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero h1{position:relative;z-index:2;margin:calc(clamp(-7.2rem,-6vw,-4.2rem)) auto 0;max-width:14ch;font:700 clamp(2.7rem,1.75rem + 3.4vw,4.5rem)/1.02 var(--sans);letter-spacing:-.05em;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.45)}
+.hero .lead{position:relative;z-index:2;margin:1.35rem auto 0;max-width:44ch;font-size:1.02rem;line-height:1.62;color:#9d9c99}
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:1.9rem}
+.btn-white{white-space:nowrap;display:inline-flex;align-items:center;gap:.55rem;height:46px;padding:0 24px;border-radius:999px;background:#f6f5f3;color:#0a0a0a;font:600 14.5px var(--sans);text-decoration:none;box-shadow:0 16px 40px -14px rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.15);transition:.22s}
+.btn-white:hover{background:#fff;transform:translateY(-1px)}
+.btn-white svg{width:15px;height:15px}
+.caption{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:500 12.5px var(--sans);color:#7d7c79}
+.caption a{white-space:nowrap;color:#a8a7a4;text-decoration:none;border-bottom:1px solid #2e2e30;padding-bottom:1px;transition:.2s}
+.caption a:hover{color:#fff;border-bottom-color:#777}
+
+/* fused hero: clay keys around rainbow capsules */
+.hero .wrap{position:relative;z-index:4}
+.hero h1 .prism{background:linear-gradient(90deg,#7cdcff 0%,#8f9bff 22%,#ff78d6 48%,#ff9a55 72%,#ffe066 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(0,0,0,.55))}
+.hero-keys{position:absolute;inset:0;pointer-events:none}
+.keyimg{position:absolute;left:calc(50% + var(--dx));top:var(--y);width:var(--s);filter:blur(var(--b,0px));mix-blend-mode:screen;transform:rotate(var(--r,0deg));animation:floatK var(--dur,9s) ease-in-out infinite var(--delay,0s);will-change:transform}
+.keyimg img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+@keyframes floatK{0%,100%{transform:rotate(var(--r,0deg)) translateY(-7px)}50%{transform:rotate(var(--r,0deg)) translateY(9px)}}
+.mobile-keys{display:flex;justify-content:center;align-items:center;gap:0;margin-top:1.4rem}
+.mobile-keys img{width:74px;height:74px;display:block;mix-blend-mode:screen}
+.mobile-keys img:nth-child(1){transform:rotate(-6deg)}
+.mobile-keys img:nth-child(2){transform:rotate(4deg) translateY(5px)}
+.mobile-keys img:nth-child(3){transform:rotate(-3deg)}
+@media(min-width:64rem){.mobile-keys{display:none}}
+@media(max-width:63.99rem){.hero-keys{display:none}}
+
+/* section shared */
+.sec{position:relative;padding:clamp(4rem,7vw,6.5rem) 0}
+.pill-label{white-space:nowrap;display:inline-block;padding:5px 10px;border-radius:6px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#111;
+  background:linear-gradient(90deg,#7cdcff 0%,#b596ff 50%,#ff85cf 100%)}
+.sec h2{margin:1rem 0 0;font:700 clamp(2.1rem,1.5rem + 2.2vw,3.2rem)/1.05 var(--sans);letter-spacing:-.045em;color:#fff}
+.sec .sub{margin:1rem 0 0;color:#8f8e8b;font-size:1rem;line-height:1.65;max-width:44ch}
+
+.cases{display:grid;grid-template-columns:1fr;gap:12px;margin-top:2.4rem}
+@media(min-width:44rem){.cases{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:68rem){.cases{grid-template-columns:repeat(4,1fr)}}
+.case{position:relative;border-radius:12px;border:1px solid #1d1d1e;background:linear-gradient(180deg,#0e0e0f,#0b0b0c);padding:20px 20px 22px;transition:border-color .3s,transform .3s}
+.case:hover{border-color:#333336;transform:translateY(-3px)}
+.case .tag{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tc);background:var(--tb);border:1px solid var(--tl)}
+.case .tag i{width:5px;height:5px;border-radius:50%;background:var(--td);box-shadow:0 0 8px var(--td)}
+.case h3{margin:1.15rem 0 0;font:600 1.02rem/1.3 var(--sans);letter-spacing:-.015em;color:#fff}
+.case p{margin:.5rem 0 0;color:#90908d;font-size:.86rem;line-height:1.62}
+
+/* features */
+.feat-sec{border-top:1px solid #161617}
+.feats{display:grid;gap:14px;margin-top:2.4rem}
+@media(min-width:48rem){.feats{grid-template-columns:repeat(3,1fr)}}
+.feat{position:relative;overflow:hidden;border-radius:18px;border:1px solid #1d1d1e;background:#0d0d0e;padding:26px 26px 28px;transition:border-color .3s}
+.feat::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.9}
+.feat::after{content:"";position:absolute;right:-80px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent 72%);opacity:.2;filter:blur(12px);pointer-events:none}
+.feat .orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#0a0a0a;
+  background:radial-gradient(circle at 32% 28%,#fff 0%,var(--g1) 26%,var(--g2) 68%,var(--g3) 100%);
+  box-shadow:inset -6px -8px 12px rgba(0,0,0,.35),0 12px 24px -8px var(--g2)}
+.feat .orb svg{width:19px;height:19px}
+.feat h3{margin:1.7rem 0 0;font:600 1.22rem/1.25 var(--sans);letter-spacing:-.02em;color:#fff}
+.feat p{margin:.55rem 0 0;color:#8f8e8b;font-size:.93rem;line-height:1.65;max-width:34ch}
+
+/* open source */
+.oss-sec{position:relative;padding:clamp(4.5rem,8vw,7rem) 0;border-top:1px solid #161617;text-align:center;overflow:hidden}
+.oss-sec::before{content:"";position:absolute;left:50%;top:46%;width:820px;height:520px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(124,220,255,.12),rgba(181,150,255,.1) 40%,rgba(255,133,207,.08) 62%,transparent 80%);filter:blur(30px)}
+.mini-caps{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:62px;margin-bottom:2.2rem}
+.mini-caps i{display:block;width:15px;height:var(--h);border-radius:999px;background:linear-gradient(180deg,var(--a),var(--b) 48%,var(--c));box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset -2px 0 3px rgba(0,0,0,.25)}
+.oss-sec h2{position:relative;z-index:1;margin:0 auto;font:700 clamp(2.5rem,1.7rem + 3.2vw,4.2rem)/1.04 var(--sans);letter-spacing:-.05em;color:#fff}
+.oss-sec h2 .rainbow{background:linear-gradient(90deg,#7cdcff 0%,#8f9bff 26%,#ff78d6 52%,#ff9a55 76%,#ffe066 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oss-sec p{position:relative;z-index:1;margin:1.4rem auto 0;max-width:54ch;color:#9d9c99;font-size:1.04rem;line-height:1.68}
+.oss-sec .actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.1rem}
+.btn-outline{white-space:nowrap;display:inline-flex;align-items:center;gap:.55rem;height:46px;padding:0 22px;border-radius:999px;border:1px solid #2c2c2e;color:#f2f1ef;font:600 14.5px var(--sans);text-decoration:none;transition:.22s}
+.btn-outline:hover{border-color:#5a5a5d;background:#131314}
+.btn-outline svg{width:15px;height:15px}
+.oss-meta{position:relative;z-index:1;margin-top:2.2rem;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#63625f}
+
+.case .kicon{position:absolute;right:4px;top:0;width:70px;height:70px;mix-blend-mode:screen;pointer-events:none}
+.feat .keyart{display:block;width:80px;height:80px;margin:-10px 0 0 -10px;mix-blend-mode:screen}
+.oss-keys{position:relative;display:flex;justify-content:center;align-items:center;gap:0;margin-bottom:1.6rem}
+.oss-keys img{width:92px;height:92px;display:block;mix-blend-mode:screen;transform:rotate(var(--r,0deg));animation:floatK 9s ease-in-out infinite var(--delay,0s)}
+.oss-keys img:nth-child(1){--r:-6deg}
+.oss-keys img:nth-child(2){--r:4deg;--delay:-2s}
+.oss-keys img:nth-child(3){--r:-3deg;--delay:-4s}
+
+/* footer */
+.foot{border-top:1px solid #161617;padding:2.6rem 0 2.8rem}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.foot-in img{height:19px;width:auto;opacity:.85}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px 24px;font:500 12px var(--mono);color:#777674}
+.foot-links a{text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:#fff}
+.foot-copy{font:500 12px var(--mono);color:#5c5b59}
+
+.sample-tag{position:fixed;left:16px;bottom:18px;z-index:200;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid #2a2a2c;background:rgba(14,14,15,.8);backdrop-filter:blur(14px);font:500 10.5px var(--mono);letter-spacing:.05em;color:#c9c8c5;text-decoration:none}
+.sample-tag i{width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,#7cdcff,#ff85cf)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="announce">Open-source agent workspace · CPAL-1.0 · <a href="#">Docs →</a><a class="x" href="#" aria-label="Dismiss">×</a></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="#" aria-label="LinkSense home"><img src="../../public/brand/linksense-lockup-dark.png" alt="LinkSense"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#cases">Use cases</a>
+      <a href="#open-source">Self-hosted</a>
+      <a href="#">Docs</a>
+      <a href="https://github.com/LingX-AI/LinkSense">GitHub</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-ic" href="#open-source" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <a class="nav-ic" href="https://github.com/LingX-AI/LinkSense" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.06.77 2.13v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a class="nav-pill" href="#">Try LinkSense
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="caps" aria-hidden="true">
+      <span class="cap" style="--h:84%;--a:#7f2cf5;--b:#d32bff;--c:#ff6a3d"></span>
+      <span class="cap" style="--h:94%;--a:#4d2bd6;--b:#7a3cff;--c:#ff4fd8"></span>
+      <span class="cap" style="--h:100%;--a:#5a2ae0;--b:#c13cff;--c:#ff8a3d"></span>
+      <span class="cap" style="--h:97%;--a:#2f5bff;--b:#7a4dff;--c:#ff6ec7"></span>
+      <span class="cap" style="--h:88%;--a:#8a2be2;--b:#ff3d9a;--c:#ffb14d"></span>
+      <span class="cap" style="--h:93%;--a:#ff5a36;--b:#ff8a3d;--c:#ffe04d"></span>
+      <span class="cap" style="--h:100%;--a:#2e1f9e;--b:#d12be0;--c:#ff5a8a"></span>
+      <span class="cap" style="--h:95%;--a:#a12bf0;--b:#ff3dcb;--c:#ff9a4d"></span>
+      <span class="cap" style="--h:92%;--a:#1fa2ff;--b:#2fe0c8;--c:#b6ff4d"></span>
+      <span class="cap" style="--h:86%;--a:#ff2d55;--b:#ff7a3d;--c:#ffd23d"></span>
+      <span class="cap" style="--h:83%;--a:#6a2cf5;--b:#ff4ecd;--c:#ff9a3d"></span>
+    </div>
+    <div class="hero-keys" aria-hidden="true">
+      <div class="keyimg" style="--dx:-620px;--y:575px;--s:300px;--b:7px;--r:-10deg;--dur:12s"><img src="./assets/key-arrow-cream.png" alt=""></div>
+      <div class="keyimg" style="--dx:560px;--y:570px;--s:320px;--b:8px;--r:8deg;--dur:13s"><img src="./assets/key-doc-cream.png" alt=""></div>
+      <div class="keyimg" style="--dx:-485px;--y:150px;--s:230px;--r:-4deg;--dur:9.5s"><img src="./assets/key-doc-cream.png" alt=""></div>
+      <div class="keyimg" style="--dx:445px;--y:60px;--s:180px;--r:6deg;--dur:9s;--delay:-4.5s"><img src="./assets/key-link-navy.png" alt=""></div>
+      <div class="keyimg" style="--dx:435px;--y:310px;--s:220px;--r:5deg;--dur:8.6s;--delay:-2s"><img src="./assets/key-sparkle-blue.png" alt=""></div>
+      <div class="keyimg" style="--dx:-480px;--y:440px;--s:210px;--r:-5deg;--dur:10s;--delay:-1s"><img src="./assets/key-chart-terracotta.png" alt=""></div>
+    </div>
+    <div class="wrap">
+      <h1>AI agents for<br><span class="prism">every team.</span></h1>
+      <p class="lead">The open-source alternative to WorkBuddy and ChatGPT Enterprise. Run tasks, share skills, connect your tools.</p>
+      <div class="hero-cta">
+        <a class="btn-white" href="#">Try LinkSense
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <div class="caption">
+          <span>or <a href="#">self-host LinkSense</a></span>
+          <span><a href="https://github.com/LingX-AI/LinkSense">open source on GitHub (CPAL-1.0)</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-keys" aria-hidden="true">
+      <img src="./assets/key-doc-cream.png" alt="">
+      <img src="./assets/key-sparkle-blue.png" alt="">
+      <img src="./assets/key-chart-terracotta.png" alt="">
+    </div>
+  </section>
+
+  <section class="sec" id="cases">
+    <div class="wrap">
+      <span class="pill-label">How teams use it</span>
+      <h2>Built for real work.</h2>
+      <div class="cases">
+        <article class="case" style="--tc:#ff8fb8;--tb:rgba(255,61,154,.1);--tl:rgba(255,61,154,.26);--td:#ff4fd8">
+          <span class="tag"><i></i>Procurement</span>
+          <img class="kicon" src="./assets/key-doc-cream.png" alt="">
+          <h3>Supplier quotes</h3>
+          <p>Normalize line items, flag gaps and draft a recommendation for review. An amount a quote leaves out stays unresolved, never zero.</p>
+        </article>
+        <article class="case" style="--tc:#a9b4ff;--tb:rgba(122,77,255,.12);--tl:rgba(122,77,255,.3);--td:#7a4dff">
+          <span class="tag"><i></i>Reporting</span>
+          <img class="kicon" src="./assets/key-chart-terracotta.png" alt="">
+          <h3>Weekly brief</h3>
+          <p>Pull approved inputs, compare with last week and draft the brief. An owner checks changes and open decisions before it goes out.</p>
+        </article>
+        <article class="case" style="--tc:#8fe9d8;--tb:rgba(47,224,200,.1);--tl:rgba(47,224,200,.26);--td:#2fe0c8">
+          <span class="tag"><i></i>Knowledge</span>
+          <img class="kicon" src="./assets/key-sparkle-blue.png" alt="">
+          <h3>Policy answers</h3>
+          <p>Ask a policy question against an authorized knowledge base, then follow the citation to its source.</p>
+        </article>
+        <article class="case" style="--tc:#ffc27a;--tb:rgba(255,138,61,.1);--tl:rgba(255,138,61,.28);--td:#ff8a3d">
+          <span class="tag"><i></i>Systems</span>
+          <img class="kicon" src="./assets/key-link-navy.png" alt="">
+          <h3>Business records</h3>
+          <p>Query authorized records through read-only MCP. Compare two dates without exporting a report.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec feat-sec">
+    <div class="wrap">
+      <span class="pill-label">What’s inside</span>
+      <h2>From first task to shared method.</h2>
+      <div class="feats">
+        <article class="feat" style="--g:#7a4dff;--g1:#8fd0ff;--g2:#7a4dff;--g3:#3b1ed6">
+          <img class="keyart" src="./assets/key-arrow-cream.png" alt="">
+          <h3>Run the task</h3>
+          <p>Research, run code and work through files while you follow along.</p>
+        </article>
+        <article class="feat" style="--g:#ff7a3d;--g1:#ffd06b;--g2:#ff7a3d;--g3:#e0376f">
+          <img class="keyart" src="./assets/key-doc-cream.png" alt="">
+          <h3>Take the deliverables</h3>
+          <p>Download documents, spreadsheets, slides or a working web page.</p>
+        </article>
+        <article class="feat" style="--g:#2fe0c8;--g1:#b6ff4d;--g2:#2fe0c8;--g3:#1fa2ff">
+          <img class="keyart" src="./assets/key-sparkle-blue.png" alt="">
+          <h3>Share what works</h3>
+          <p>Package a proven method as a Skill others can reuse.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="oss-sec" id="open-source">
+    <div class="oss-keys" aria-hidden="true">
+      <img src="./assets/key-doc-cream.png" alt="">
+      <img src="./assets/key-sparkle-blue.png" alt="">
+      <img src="./assets/key-chart-terracotta.png" alt="">
+    </div>
+    <div class="wrap">
+      <h2>We love <span class="rainbow">open source.</span></h2>
+      <p>LinkSense is open source under the CPAL-1.0 license. Explore the source code, contribute to the project, and self-host it on your own infrastructure.</p>
+      <div class="actions">
+        <a class="btn-white" href="https://github.com/LingX-AI/LinkSense">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="btn-outline" href="#">Self-host LinkSense
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="oss-meta">CPAL-1.0 · Core &amp; Full · Built in the open</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="../../public/brand/linksense-lockup-dark.png" alt="LinkSense">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#cases">Use cases</a>
+      <a href="#open-source">Self-hosted</a>
+      <a href="#">Docs</a>
+      <a href="https://github.com/LingX-AI/LinkSense">GitHub</a>
+      <a href="#">License</a>
+    </nav>
+    <span class="foot-copy">© 2026 LinkSense · CPAL-1.0</span>
+  </div>
+</footer>
+
+<a class="sample-tag" href="./index.html"><i></i>C · Prism Clay</a>
+</body>
+</html>

@@ -9,17 +9,17 @@
   --fd-page-width: 1160px;
 
   /* Reference surfaces: https://docs.copilotkit.ai */
-  --color-ck-frame: #ededf5;
-  --color-ck-gradient-start: #1966e2;
-  --color-ck-gradient-end: #5a9cff;
-  --color-ck-cta: #1966e2;
+  --color-ck-frame: #f4f3ef;
+  --color-ck-gradient-start: #2f6bff;
+  --color-ck-gradient-end: #7c5cff;
+  --color-ck-cta: #2f6bff;
 
   /* LinkSense brand */
-  --color-brand: #1966e2;
+  --color-brand: #2f6bff;
   --color-brand-foreground: #ffffff;
-  --color-brand-secondary: #4f8fea;
+  --color-brand-secondary: #5b8cff;
   --color-brand-secondary-foreground: #0b2c66;
-  --color-brand-200: #1250b7;
+  --color-brand-200: #2456d9;
 
   /* Fumadocs UI theme color (for navigation, TOC, etc.) */
   --color-fd-primary: var(--color-brand);
@@ -36,59 +36,59 @@
 
 :root {
   --color-fd-background: #ffffff;
-  --color-fd-foreground: #141021;
-  --color-fd-muted: #f4f4f8;
-  --color-fd-muted-foreground: #57575b;
+  --color-fd-foreground: #141413;
+  --color-fd-muted: #f4f3ef;
+  --color-fd-muted-foreground: #5f5e5a;
   --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #141021;
+  --color-fd-popover-foreground: #141413;
   --color-fd-card: #ffffff;
-  --color-fd-card-foreground: #141021;
-  --color-fd-border: #e9e9ef;
-  --color-fd-primary: #1966e2;
+  --color-fd-card-foreground: #141413;
+  --color-fd-border: #e3e1db;
+  --color-fd-primary: #1e56d9;
   --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #f4f4f8;
-  --color-fd-secondary-foreground: #141021;
-  --color-fd-accent: #f0f0f4;
-  --color-fd-accent-foreground: #141021;
-  --color-fd-ring: #4f8fea;
-  --color-fd-overlay: rgba(20, 16, 33, 0.2);
+  --color-fd-secondary: #f4f3ef;
+  --color-fd-secondary-foreground: #141413;
+  --color-fd-accent: #efeee9;
+  --color-fd-accent-foreground: #141413;
+  --color-fd-ring: #5b8cff;
+  --color-fd-overlay: rgba(20, 20, 19, 0.2);
 }
 
 .dark {
-  --color-fd-background: #0b0b10;
-  --color-fd-foreground: #f4f4f7;
-  --color-fd-muted: #1b1b25;
-  --color-fd-muted-foreground: #a3a3b0;
-  --color-fd-popover: #15151d;
-  --color-fd-popover-foreground: #f4f4f7;
-  --color-fd-card: #13131b;
-  --color-fd-card-foreground: #f4f4f7;
+  --color-fd-background: #000100;
+  --color-fd-foreground: #f6f6f5;
+  --color-fd-muted: #151516;
+  --color-fd-muted-foreground: #9a9a97;
+  --color-fd-popover: #101011;
+  --color-fd-popover-foreground: #f6f6f5;
+  --color-fd-card: #0c0c0d;
+  --color-fd-card-foreground: #f6f6f5;
   --color-fd-border: #ffffff17;
-  --color-fd-primary: #82b0ff;
+  --color-fd-primary: #5b8cff;
   --color-fd-primary-foreground: #071a34;
-  --color-fd-secondary: #1b1b25;
-  --color-fd-secondary-foreground: #f4f4f7;
+  --color-fd-secondary: #151516;
+  --color-fd-secondary-foreground: #f6f6f5;
   --color-fd-accent: #ffffff12;
   --color-fd-accent-foreground: #ffffff;
-  --color-fd-ring: #82b0ff;
+  --color-fd-ring: #5b8cff;
   --color-fd-overlay: rgba(0, 0, 0, 0.5);
 
-  --color-ck-frame: #16161f;
-  --color-ck-gradient-start: #82b0ff;
-  --color-ck-gradient-end: #b8d8ff;
-  --color-ck-cta: #82b0ff;
+  --color-ck-frame: #0f0f10;
+  --color-ck-gradient-start: #82b6ff;
+  --color-ck-gradient-end: #a98cff;
+  --color-ck-cta: #5b8cff;
 
-  --color-brand: #82b0ff;
+  --color-brand: #5b8cff;
   --color-brand-foreground: #071a34;
-  --color-brand-secondary: #a6c8ff;
+  --color-brand-secondary: #82b6ff;
   --color-brand-secondary-foreground: #071a34;
-  --color-brand-200: #b3d0ff;
+  --color-brand-200: #9dbcff;
 }
 
 .dark #nd-sidebar {
   --color-fd-muted: #ffffff10;
   --color-fd-secondary: #ffffff14;
-  --color-fd-muted-foreground: #a3a3b0;
+  --color-fd-muted-foreground: #9a9a97;
 }
 
 @theme inline {

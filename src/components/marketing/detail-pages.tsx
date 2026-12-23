@@ -9,7 +9,6 @@ import {
   UserCheck,
 } from 'lucide-react'
 import Link from 'next/link'
-import { Fragment } from 'react'
 import { getUseCases } from '@/content/marketing'
 import { docsPath, productLinks } from '@/lib/marketing/site'
 import { useMarketing } from '@/lib/marketing/use-marketing'
@@ -89,43 +88,6 @@ export function CasesPage() {
               </div>
             </article>
           ))}
-        </div>
-      </section>
-      <section
-        className="m-section m-section--soft"
-        id="capability-sharing"
-        aria-labelledby="handoff-title"
-      >
-        <div className="m-container">
-          <div className="m-handoff">
-            <div>
-              <h2 className="m-h2" id="handoff-title">
-                {cases.handoff}
-              </h2>
-              <p className="m-lead m-handoff-lead">{cases.handoffBody}</p>
-              <a className="m-btn m-btn--accent" href={productLinks.demo}>
-                {copy.nav.demo}
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-            <div className="m-flow" aria-hidden="true">
-              {cases.handoffFlow.split(' · ').map((step, index) => (
-                <Fragment key={step}>
-                  {index > 0 && (
-                    <ArrowRight
-                      className="m-flow-arrow"
-                      size={15}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="m-flow-step">
-                    <span className="m-index">0{index + 1}</span>
-                    {step}
-                  </span>
-                </Fragment>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
     </>

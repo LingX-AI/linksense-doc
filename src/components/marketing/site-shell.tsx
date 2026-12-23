@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Github,
   Languages,
   Menu,
   Moon,
@@ -14,7 +15,7 @@ import {
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import {
   docsPath,
   locales,
@@ -24,7 +25,6 @@ import {
 } from '@/lib/marketing/site'
 import type { SiteLocale, SitePage } from '@/lib/marketing/site'
 import { useMarketing } from '@/lib/marketing/use-marketing'
-import { CopyButton, INSTALL_COMMAND, useInstallCopy } from './install-command'
 
 type SiteLinkProps = {
   page: SitePage
@@ -60,23 +60,23 @@ export function SiteLink({
 
 function Brand() {
   return (
-    <span className="m-brand-lockup">
+    <span className="brand-lockup">
       <img
-        className="only-light m-brand-wide"
+        className="only-light brand-wide"
         src="/brand/linksense-lockup-light.png"
         alt=""
         width="960"
         height="180"
       />
       <img
-        className="only-dark m-brand-wide"
+        className="only-dark brand-wide"
         src="/brand/linksense-lockup-dark.png"
         alt=""
         width="960"
         height="180"
       />
       <img
-        className="m-brand-icon"
+        className="brand-icon"
         src="/brand/linksense-icon.png"
         alt=""
         width="32"
@@ -96,13 +96,13 @@ function ThemeToggle() {
   }
 
   return (
-    <button className="m-icon-btn" type="button" onClick={toggle}>
-      <span className="m-theme-icon only-light">
-        <Moon size={17} strokeWidth={1.7} aria-hidden="true" />
+    <button className="theme-btn" type="button" onClick={toggle}>
+      <span className="only-light">
+        <Moon size={16} strokeWidth={1.8} aria-hidden="true" />
         <span className="m-sr-only">{copy.nav.darkMode}</span>
       </span>
-      <span className="m-theme-icon only-dark">
-        <Sun size={17} strokeWidth={1.7} aria-hidden="true" />
+      <span className="only-dark">
+        <Sun size={16} strokeWidth={1.8} aria-hidden="true" />
         <span className="m-sr-only">{copy.nav.lightMode}</span>
       </span>
     </button>
@@ -190,22 +190,22 @@ function LanguageSelect() {
 function AnnouncementBar({ onClose }: { onClose: () => void }) {
   const { copy, locale } = useMarketing()
   return (
-    <div className="m-announce">
+    <div className="announce">
       <p>
-        <span className="m-dot" aria-hidden="true" />
+        <i aria-hidden="true" />
         <span>{copy.announce.text}</span>
-        <Link className="m-announce-link" href={docsPath(locale)}>
+        <Link href={docsPath(locale)}>
           {copy.nav.docs}
-          <ArrowRight size={13} aria-hidden="true" />
+          <ArrowRight size={12} aria-hidden="true" />
         </Link>
       </p>
       <button
         type="button"
-        className="m-announce-close"
+        className="announce-close"
         aria-label={copy.nav.close}
         onClick={onClose}
       >
-        <X size={15} aria-hidden="true" />
+        <X size={13} aria-hidden="true" />
       </button>
     </div>
   )
@@ -219,50 +219,53 @@ function Header() {
 
   return (
     <>
-      <header className="m-header">
+      <header className="site-head">
         {announced && <AnnouncementBar onClose={() => setAnnounced(false)} />}
-        <div className="m-container m-header-row">
-          <SiteLink page="home" className="m-brand" aria-label="LinkSense">
-            <Brand />
-          </SiteLink>
-          <nav aria-label={copy.nav.primary} className="m-nav">
-            <SiteLink
-              page="cases"
-              aria-current={page === 'cases' ? 'page' : undefined}
-            >
-              {copy.nav.cases}
+        <div className="nav">
+          <div className="wrap nav-in">
+            <SiteLink page="home" className="brand" aria-label="LinkSense">
+              <Brand />
             </SiteLink>
-            <SiteLink
-              page="hosting"
-              aria-current={page === 'hosting' ? 'page' : undefined}
-            >
-              {copy.nav.hosting}
-            </SiteLink>
-            <Link href={docsPath(locale)}>{copy.nav.docs}</Link>
-            <a href={productLinks.github}>
-              {copy.nav.github}
-              <ArrowUpRight aria-hidden="true" size={12} />
-            </a>
-          </nav>
-          <div className="m-actions">
-            <LanguageSelect />
-            <ThemeToggle />
-            <a
-              href={productLinks.demo}
-              className="m-btn m-btn--accent m-btn--sm m-header-cta"
-            >
-              {copy.nav.demo}
-              <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-            <button
-              type="button"
-              className="m-icon-btn m-menu-button"
-              aria-haspopup="dialog"
-              aria-label={copy.nav.menu}
-              onClick={() => dialog.current?.showModal()}
-            >
-              <Menu size={20} strokeWidth={1.7} aria-hidden="true" />
-            </button>
+            <nav aria-label={copy.nav.primary} className="nav-links">
+              <SiteLink
+                page="cases"
+                aria-current={page === 'cases' ? 'page' : undefined}
+              >
+                {copy.nav.cases}
+              </SiteLink>
+              <SiteLink
+                page="hosting"
+                aria-current={page === 'hosting' ? 'page' : undefined}
+              >
+                {copy.nav.hosting}
+              </SiteLink>
+              <Link href={docsPath(locale)}>{copy.nav.docs}</Link>
+              <a href={productLinks.github}>
+                {copy.nav.github}
+                <ArrowUpRight aria-hidden="true" size={12} />
+              </a>
+            </nav>
+            <div className="nav-right">
+              <a className="nav-ghost" href={productLinks.github}>
+                <Github aria-hidden="true" size={14} />
+                {copy.nav.viewGithub}
+              </a>
+              <LanguageSelect />
+              <ThemeToggle />
+              <a className="nav-cta" href={productLinks.demo}>
+                {copy.nav.demo}
+                <ArrowUpRight aria-hidden="true" size={14} />
+              </a>
+              <button
+                type="button"
+                className="menu-btn"
+                aria-haspopup="dialog"
+                aria-label={copy.nav.menu}
+                onClick={() => dialog.current?.showModal()}
+              >
+                <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -278,7 +281,7 @@ function Header() {
           <div className="m-menu-top">
             <SiteLink
               page="home"
-              className="m-brand"
+              className="brand"
               aria-label="LinkSense"
               onClick={close}
             >
@@ -318,44 +321,9 @@ function Header() {
   )
 }
 
-function RunLocally() {
-  const { copy, locale } = useMarketing()
-  const { hosting, footer, nav } = copy
-  const { code, status, copyCommand } = useInstallCopy()
-  return (
-    <div className="m-run">
-      <div className="m-run-head">
-        <p className="m-micro">{footer.runLocally}</p>
-        <CopyButton hosting={hosting} status={status} onCopy={copyCommand} />
-      </div>
-      <div className="m-run-code">
-        <span className="m-prompt" aria-hidden="true">
-          $
-        </span>
-        <code ref={code} dir="ltr" translate="no">
-          {INSTALL_COMMAND}
-        </code>
-      </div>
-      {status === 'manual' && (
-        <p className="m-copy-note" role="status">
-          {hosting.manualCopy}
-        </p>
-      )}
-      <div className="m-run-links">
-        <Link href={docsPath(locale)}>{nav.docs}</Link>
-        <SiteLink page="hosting">{nav.hosting}</SiteLink>
-        <a href={productLinks.github}>
-          {nav.github}
-          <ArrowUpRight size={12} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-  )
-}
-
 function Footer() {
   const { copy, locale } = useMarketing()
-  const { footer, nav, community } = copy
+  const { footer, nav, community, oss, home } = copy
   const docLinks = [
     { label: footer.docGettingStarted, path: 'user-guide/getting-started/' },
     { label: footer.docCore, path: 'deploy/core/' },
@@ -368,75 +336,168 @@ function Footer() {
     { label: footer.docMcp, path: 'user-guide/mcp/connect-and-manage/' },
   ]
   return (
-    <footer className="m-footer">
-      <div className="m-container">
-        <div className="m-footer-top">
-          <div className="m-footer-brand">
-            <SiteLink page="home" className="m-brand" aria-label="LinkSense">
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-cta">
+          <div className="foot-cta-copy">
+            <p className="eyebrow">{footer.getStarted}</p>
+            <h2>
+              {footer.titleOne} <span className="grad">{footer.titleTwo}</span>
+            </h2>
+            <p className="fc-lead">{footer.ctaLead}</p>
+            <div className="fc-actions">
+              <a className="btn-white" href={productLinks.demo}>
+                {nav.demo}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <SiteLink page="hosting" className="btn-ghost">
+                {oss.selfHost}
+                <ArrowRight size={15} aria-hidden="true" />
+              </SiteLink>
+            </div>
+          </div>
+          <div className="foot-art" aria-hidden="true">
+            <img
+              className="fa1"
+              src="/marketing/keys/key-terminal-cream.webp"
+              alt=""
+              width="190"
+              height="190"
+            />
+            <img
+              className="fa2"
+              src="/marketing/keys/key-chat-blue.webp"
+              alt=""
+              width="160"
+              height="160"
+            />
+            <img
+              className="fa3"
+              src="/marketing/keys/key-bolt-terracotta.webp"
+              alt=""
+              width="172"
+              height="172"
+            />
+          </div>
+        </div>
+        <div className="foot-cols">
+          <div className="foot-brand">
+            <SiteLink page="home" className="brand" aria-label="LinkSense">
               <Brand />
             </SiteLink>
-            <p>{copy.home.description}</p>
+            <p>{home.description}</p>
+            <div className="foot-badges">
+              <span>{footer.badgeLicense}</span>
+              <span>{footer.badgeProfiles}</span>
+              <span>{footer.badgeHosted}</span>
+              <span>{footer.badgeMcp}</span>
+            </div>
           </div>
-          <RunLocally />
-        </div>
-        <div className="m-footer-cols">
-          <div>
-            <h3 className="m-col-title">{footer.product}</h3>
-            <ul className="m-col-list">
-              <li>
-                <SiteLink page="cases">{nav.cases}</SiteLink>
-              </li>
-              <li>
-                <SiteLink page="hosting">{nav.hosting}</SiteLink>
-              </li>
-              <li>
-                <a href={productLinks.demo}>{nav.demo}</a>
-              </li>
-              <li>
-                <Link href={docsPath(locale)}>{nav.docs}</Link>
-              </li>
-              <li>
-                <a href={productLinks.github}>{nav.github}</a>
-              </li>
-            </ul>
+          <div className="foot-col">
+            <h4>{footer.product}</h4>
+            <SiteLink page="cases">{nav.cases}</SiteLink>
+            <SiteLink page="hosting">{nav.hosting}</SiteLink>
+            <Link href={docsPath(locale)}>{nav.docs}</Link>
+            <a href={productLinks.demo}>{nav.demo}</a>
           </div>
-          <div>
-            <h3 className="m-col-title">{nav.docs}</h3>
-            <ul className="m-col-list">
-              {docLinks.map((item) => (
-                <li key={item.path}>
-                  <Link href={docsPath(locale, item.path)}>{item.label}</Link>
-                </li>
-              ))}
-            </ul>
+          <div className="foot-col">
+            <h4>{footer.community}</h4>
+            <a href={productLinks.github}>{nav.github}</a>
+            <a href={productLinks.community}>{community.discussions}</a>
+            <a href={productLinks.contact}>{nav.contact}</a>
+            <a href="/llms.txt">llms.txt</a>
           </div>
-          <div>
-            <h3 className="m-col-title">{footer.community}</h3>
-            <ul className="m-col-list">
-              <li>
-                <a href={productLinks.github}>{nav.github}</a>
-              </li>
-              <li>
-                <a href={productLinks.community}>{community.discussions}</a>
-              </li>
-              <li>
-                <a href={productLinks.contact}>{nav.contact}</a>
-              </li>
-              <li>
-                <a href={productLinks.license}>{footer.license}</a>
-              </li>
-              <li>
-                <a href="/llms.txt">llms.txt</a>
-              </li>
-            </ul>
+          <div className="foot-col">
+            <h4>{footer.runLocally}</h4>
+            {docLinks.map((item) => (
+              <Link key={item.path} href={docsPath(locale, item.path)}>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
-        <div className="m-footer-base">
-          <span>{footer.source}</span>
-          <span>© 2026 {footer.company}</span>
+        <div className="foot-mark" aria-hidden="true">
+          LinkSense
+        </div>
+        <div className="foot-bottom">
+          <span>
+            © 2026 {footer.company} · CPAL-1.0
+          </span>
+          <span className="fl">
+            <a href={productLinks.license}>{footer.license}</a>
+            <a href={productLinks.security}>{footer.security}</a>
+            <a href={productLinks.github}>{nav.github}</a>
+          </span>
         </div>
       </div>
     </footer>
+  )
+}
+
+function Dock() {
+  const { copy, locale, page } = useMarketing()
+  if (page !== 'home') return null
+  const { nav, home } = copy
+
+  function openWorkspaceTab(tab: string) {
+    return (event: MouseEvent<HTMLAnchorElement>) => {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      )
+        return
+      event.preventDefault()
+      window.history.replaceState(null, '', `#${tab}`)
+      window.dispatchEvent(
+        new CustomEvent('linksense:workspace-tab', { detail: tab }),
+      )
+    }
+  }
+
+  return (
+    <nav className="dock" aria-label={nav.primary}>
+      <img
+        src="/brand/linksense-icon.png"
+        alt=""
+        width="26"
+        height="26"
+        aria-hidden="true"
+      />
+      <a
+        className="d-link"
+        href="#workspace"
+        onClick={openWorkspaceTab('workspace')}
+      >
+        {home.showcaseWorkspace}
+      </a>
+      <a
+        className="d-link"
+        href="#automations"
+        onClick={openWorkspaceTab('automations')}
+      >
+        {home.showcaseAutomations}
+      </a>
+      <a
+        className="d-link"
+        href="#knowledge"
+        onClick={openWorkspaceTab('knowledge')}
+      >
+        {home.showcaseKnowledge}
+      </a>
+      <a className="d-link" href="#self-hosted">
+        {nav.hosting}
+      </a>
+      <Link className="d-link" href={docsPath(locale)}>
+        {nav.docs}
+      </Link>
+      <a className="d-cta" href={productLinks.demo}>
+        {nav.demo}
+        <ArrowRight size={13} aria-hidden="true" />
+      </a>
+    </nav>
   )
 }
 
@@ -455,6 +516,7 @@ export function MarketingShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <Dock />
     </div>
   )
 }

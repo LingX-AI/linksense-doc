@@ -40,7 +40,7 @@ export function Provider({
       search={{ SearchDialog }}
       theme={{
         defaultTheme: 'dark',
-        enableSystem: true,
+        enableSystem: false,
         enableColorScheme: true,
         // Let the theme switch animate its thumb instead of next-themes
         // killing every transition for a frame.

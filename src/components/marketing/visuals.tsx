@@ -173,7 +173,7 @@ export function GovernanceDiagram() {
             <div className="m-node">
               <div className="m-node-head">
                 <Bot size={15} aria-hidden="true" />
-                Codex app-server
+                Selected Agent
               </div>
             </div>
           </div>

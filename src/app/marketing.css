@@ -2341,6 +2341,12 @@ html.light .marketing-site .preloader {
    whole page swings in as one piece — scale 1.3, rotate 7deg, down half a
    viewport — while the curtain lifts. Origin is the viewport centre.
    Only runs while <html> carries .is-intro, i.e. on the initial load. */
+/* The intro transform must not trigger the browser's scroll anchoring,
+   which would leave a reloaded page scrolled by a few hundred pixels. */
+html.is-intro,
+html.is-intro body {
+  overflow-anchor: none;
+}
 html.is-intro .marketing-site .page-enter {
   transform-origin: 50% 50vh;
   animation: pageEnter 1s cubic-bezier(0.496, 0.004, 0, 1) 2s both;

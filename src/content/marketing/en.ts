@@ -31,7 +31,7 @@ export const en = {
     boundaries: '03 / Boundaries',
   },
   hero: {
-    eyebrow: 'Open-source agent workspace',
+    eyebrow: 'LinkSense · Open-source agent workspace',
     titleLead: 'AI agents for',
     titleAccent: 'teams.',
     badgeProfiles: 'Core & Full',
@@ -76,7 +76,7 @@ export const en = {
     titleOne: 'AI agents for teams.',
     titleTwo: 'On your infrastructure.',
     introOne:
-      'The open-source alternative to WorkBuddy and ChatGPT Enterprise.',
+      'LinkSense is the open-source alternative to WorkBuddy and ChatGPT Enterprise.',
     introTwo: 'Run tasks, share skills, connect your tools.',
     overviewBody:
       'Give LinkSense a task and what it needs. Review the result, take the deliverables.',

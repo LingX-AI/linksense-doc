@@ -797,13 +797,7 @@ html:lang(ja) .marketing-site .hero h1 {
   }
 }
 .marketing-site .hero h1 .grad {
-  background: linear-gradient(
-    94deg,
-    #82b6ff 0%,
-    #5b8cff 28%,
-    #a98cff 58%,
-    #ff9d8a 100%
-  );
+  background: linear-gradient(94deg, #9cc6ff 0%, #5b96ff 38%, #2f6bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1917,7 +1911,7 @@ html:lang(ja) .marketing-site .hero h1 {
   color: #fff;
 }
 .marketing-site .oss h2 .grad {
-  background: linear-gradient(94deg, #9cc2ff 0%, #5b8cff 46%, #b79bff 100%);
+  background: linear-gradient(94deg, #9cc6ff 0%, #5b92ff 48%, #3b78ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2041,7 +2035,7 @@ html:lang(ja) .marketing-site .hero h1 {
 }
 .marketing-site .foot-cta h2 .grad {
   display: block;
-  background: linear-gradient(94deg, #9cc2ff 0%, #5b8cff 46%, #b79bff 100%);
+  background: linear-gradient(94deg, #9cc6ff 0%, #5b92ff 48%, #3b78ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2389,7 +2383,7 @@ html.light .marketing-site .hero h1 {
   color: #141413;
 }
 html.light .marketing-site .hero h1 .grad {
-  background: linear-gradient(94deg, #2f6bff 0%, #4f6bff 40%, #8b5cf6 100%);
+  background: linear-gradient(94deg, #0a52ee 0%, #2f6bff 45%, #3f7dff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2685,7 +2679,7 @@ html.light .marketing-site .oss h2 {
   color: #141413;
 }
 html.light .marketing-site .oss h2 .grad {
-  background: linear-gradient(94deg, #2f6bff 0%, #4f6bff 45%, #7c5cff 100%);
+  background: linear-gradient(94deg, #0a52ee 0%, #2f6bff 46%, #3a7bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2731,7 +2725,7 @@ html.light .marketing-site .foot-cta h2 {
   color: #141413;
 }
 html.light .marketing-site .foot-cta h2 .grad {
-  background: linear-gradient(94deg, #2f6bff 0%, #4f6bff 46%, #7c5cff 100%);
+  background: linear-gradient(94deg, #0a52ee 0%, #2f6bff 46%, #3a7bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2868,13 +2862,7 @@ html.light .marketing-site .dock a.d-cta {
 }
 .marketing-site .m-hero-title em {
   font-style: normal;
-  background: linear-gradient(
-    94deg,
-    #82b6ff 0%,
-    #5b8cff 28%,
-    #a98cff 58%,
-    #ff9d8a 100%
-  );
+  background: linear-gradient(94deg, #9cc6ff 0%, #5b96ff 38%, #2f6bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -3705,7 +3693,7 @@ html.light .marketing-site .m-h2 {
   color: #141413;
 }
 html.light .marketing-site .m-hero-title em {
-  background: linear-gradient(94deg, #2f6bff 0%, #4f6bff 40%, #8b5cf6 100%);
+  background: linear-gradient(94deg, #0a52ee 0%, #2f6bff 45%, #3f7dff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

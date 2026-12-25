@@ -33,7 +33,7 @@ export const pt = {
     boundaries: '03 / Limites',
   },
   hero: {
-    eyebrow: 'Ambiente de trabalho com agentes de código aberto',
+    eyebrow: 'LinkSense · Ambiente de trabalho com agentes de código aberto',
     titleLead: 'Agentes para',
     titleAccent: 'sua equipe.',
     badgeProfiles: 'Core e Full',

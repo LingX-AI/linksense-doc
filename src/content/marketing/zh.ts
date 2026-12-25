@@ -33,7 +33,7 @@ export const zh = {
     boundaries: '03 / 运行边界',
   },
   hero: {
-    eyebrow: '开源 Agent 工作空间',
+    eyebrow: 'LinkSense · 开源 Agent 工作空间',
     titleLead: '为团队打造',
     titleAccent: 'AI 智能体。',
     badgeProfiles: 'Core 与 Full',

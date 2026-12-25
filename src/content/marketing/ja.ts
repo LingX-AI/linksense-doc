@@ -33,7 +33,7 @@ export const ja = {
     boundaries: '03 / 境界',
   },
   hero: {
-    eyebrow: 'オープンソースのエージェント作業環境',
+    eyebrow: 'LinkSense · オープンソースのエージェント作業環境',
     titleLead: 'チームのための',
     titleAccent: 'AI エージェント。',
     badgeProfiles: 'Core と Full',

@@ -23,11 +23,11 @@ const HERO_KEYS = [
   { cls: 'k1', src: 'key-arrow-cream.webp' },
   { cls: 'k2', src: 'key-cloud-cream.webp' },
   // small distant keys
-  { cls: 'k3', src: 'key-pin-terracotta.webp' },
+  { cls: 'k3', src: 'key-chat-blue.webp' },
   { cls: 'k4', src: 'key-star-cream.webp' },
   { cls: 'k5', src: 'key-bell-blue.webp' },
   // main keys
-  { cls: 'k8', src: 'key-doc-cream.webp' },
+  { cls: 'k8', src: 'key-linksense-cream.webp' },
   { cls: 'k9', src: 'key-link-navy.webp' },
   { cls: 'k10', src: 'key-sparkle-blue.webp' },
   { cls: 'k11', src: 'key-chart-terracotta.webp' },
@@ -71,7 +71,7 @@ function HomeHero() {
           </div>
           <div className="mobile-keys" aria-hidden="true">
             <img
-              src={`${KEY}/key-doc-cream.webp`}
+              src={`${KEY}/key-linksense-cream.webp`}
               alt=""
               width="82"
               height="82"

@@ -108,6 +108,24 @@ body {
   font-feature-settings:
     'rlig' 1,
     'calt' 1;
+  /* Plus Jakarta Sans ships a 0.17em space glyph (most sans fonts are ~0.25em),
+     so words read as if they are joined. Restore a normal word gap; display
+     headings get a bit more to offset their negative tracking. */
+  word-spacing: 0.09em;
+}
+
+h1,
+h2 {
+  word-spacing: 0.125em;
+}
+h3 {
+  word-spacing: 0.11em;
+}
+code,
+pre,
+kbd,
+samp {
+  word-spacing: normal;
 }
 
 @layer base {

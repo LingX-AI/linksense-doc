@@ -756,25 +756,25 @@ html.light .marketing-site .m-menu-meta > a:hover {
 .marketing-site .hero h1 {
   margin: 0;
   font: 600 clamp(2.75rem, 1.9rem + 2.9vw, 4.15rem) / 1.07 var(--sans);
-  font-size: min(3.48rem, calc((100vw - 48px) * 0.1143));
+  font-size: min(3.48rem, calc((100vw - 48px) * 0.109));
   letter-spacing: -0.042em;
   color: #fff;
   white-space: nowrap;
 }
 html:lang(es) .marketing-site .hero h1 {
-  font-size: min(2.88rem, calc((100vw - 48px) * 0.09464));
+  font-size: min(2.88rem, calc((100vw - 48px) * 0.0914));
 }
 html:lang(pt) .marketing-site .hero h1 {
-  font-size: min(2.728rem, calc((100vw - 48px) * 0.08953));
+  font-size: min(2.728rem, calc((100vw - 48px) * 0.0867));
 }
 html:lang(fr) .marketing-site .hero h1 {
-  font-size: min(2.7rem, calc((100vw - 48px) * 0.08868));
+  font-size: min(2.7rem, calc((100vw - 48px) * 0.0859));
 }
 html:lang(zh) .marketing-site .hero h1 {
-  font-size: min(2.992rem, calc((100vw - 48px) * 0.09819));
+  font-size: min(2.992rem, calc((100vw - 48px) * 0.0959));
 }
 html:lang(ja) .marketing-site .hero h1 {
-  font-size: min(2.013rem, calc((100vw - 48px) * 0.06608));
+  font-size: min(2.013rem, calc((100vw - 48px) * 0.0655));
 }
 @media (min-width: 64rem) {
   .marketing-site .hero h1 {

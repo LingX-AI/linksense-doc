@@ -13,9 +13,10 @@ import {
   X,
 } from 'lucide-react'
 import Link from 'next/link'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   docsPath,
   locales,
@@ -436,68 +437,66 @@ function Footer() {
 
 function Dock() {
   const { copy, locale, page } = useMarketing()
-  if (page !== 'home') return null
-  const { nav, home } = copy
+  const [shown, setShown] = useState(false)
+  const reduce = useReducedMotion()
+  const onHome = page === 'home'
 
-  function openWorkspaceTab(tab: string) {
-    return (event: MouseEvent<HTMLAnchorElement>) => {
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.button !== 0
-      )
-        return
-      event.preventDefault()
-      window.history.replaceState(null, '', `#${tab}`)
-      window.dispatchEvent(
-        new CustomEvent('linksense:workspace-tab', { detail: tab }),
-      )
-    }
-  }
+  useEffect(() => {
+    if (!onHome) return
+    const head = document.querySelector('.site-head')
+    if (!head) return
+    const observer = new IntersectionObserver(([entry]) =>
+      setShown(!entry.isIntersecting),
+    )
+    observer.observe(head)
+    return () => observer.disconnect()
+  }, [onHome])
+
+  if (!onHome) return null
+  const { nav } = copy
 
   return (
-    <nav className="dock" aria-label={nav.primary}>
-      <img
-        src="/brand/linksense-icon.png"
-        alt=""
-        width="26"
-        height="26"
-        aria-hidden="true"
-      />
-      <a
-        className="d-link"
-        href="#workspace"
-        onClick={openWorkspaceTab('workspace')}
-      >
-        {home.showcaseWorkspace}
-      </a>
-      <a
-        className="d-link"
-        href="#automations"
-        onClick={openWorkspaceTab('automations')}
-      >
-        {home.showcaseAutomations}
-      </a>
-      <a
-        className="d-link"
-        href="#knowledge"
-        onClick={openWorkspaceTab('knowledge')}
-      >
-        {home.showcaseKnowledge}
-      </a>
-      <a className="d-link" href="#self-hosted">
-        {nav.hosting}
-      </a>
-      <Link className="d-link" href={docsPath(locale)}>
-        {nav.docs}
-      </Link>
-      <a className="d-cta" href={productLinks.demo}>
-        {nav.demo}
-        <ArrowRight size={13} aria-hidden="true" />
-      </a>
-    </nav>
+    <AnimatePresence>
+      {shown && (
+        <motion.nav
+          className="dock"
+          aria-label={nav.primary}
+          initial={{ y: 96, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 96, opacity: 0 }}
+          transition={
+            reduce
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 320, damping: 26, mass: 0.9 }
+          }
+        >
+          <img
+            src="/brand/linksense-icon.png"
+            alt=""
+            width="26"
+            height="26"
+            aria-hidden="true"
+          />
+          <SiteLink page="cases" className="d-link">
+            {nav.cases}
+          </SiteLink>
+          <SiteLink page="hosting" className="d-link">
+            {nav.hosting}
+          </SiteLink>
+          <Link className="d-link" href={docsPath(locale)}>
+            {nav.docs}
+          </Link>
+          <a className="d-link" href={productLinks.github}>
+            {nav.github}
+            <ArrowUpRight aria-hidden="true" size={12} />
+          </a>
+          <a className="d-cta" href={productLinks.demo}>
+            {nav.demo}
+            <ArrowRight size={13} aria-hidden="true" />
+          </a>
+        </motion.nav>
+      )}
+    </AnimatePresence>
   )
 }
 

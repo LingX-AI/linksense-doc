@@ -2211,7 +2211,7 @@ html:lang(ja) .marketing-site .hero h1 {
   position: fixed;
   left: 50%;
   bottom: 22px;
-  transform: translateX(-50%);
+  translate: -50% 0;
   z-index: 60;
   display: none;
   align-items: center;
@@ -2246,6 +2246,9 @@ html:lang(ja) .marketing-site .hero h1 {
   white-space: nowrap;
 }
 .marketing-site .dock a.d-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   padding: 9px 13px;
   border-radius: 999px;
   font: 500 13px var(--sans);

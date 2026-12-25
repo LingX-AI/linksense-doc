@@ -218,14 +218,10 @@ function WorkspaceSection() {
       })
     }
     const fromHash = () => showTab(window.location.hash.slice(1))
-    const fromEvent = (event: Event) =>
-      showTab((event as CustomEvent<string>).detail)
     fromHash()
     window.addEventListener('hashchange', fromHash)
-    window.addEventListener('linksense:workspace-tab', fromEvent)
     return () => {
       window.removeEventListener('hashchange', fromHash)
-      window.removeEventListener('linksense:workspace-tab', fromEvent)
     }
   }, [])
 

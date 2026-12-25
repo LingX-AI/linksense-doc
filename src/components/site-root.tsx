@@ -66,6 +66,8 @@ export function SiteRoot({
 }) {
   const { slug } = useParams<{ slug?: string[] }>()
   const lang = docs ? resolveDocRoute(slug).lang : siteLang
+  // Theme before first paint; marketing pages also arm the first-load entrance.
+  const bootScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='system'){t='dark';try{localStorage.setItem('theme','dark')}catch(e){}}var d=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d${docs ? '' : ";r.classList.add('is-intro')"}}catch(err){}})()`
 
   return (
     <html
@@ -75,12 +77,7 @@ export function SiteRoot({
     >
       <head>
         {/* Apply the stored theme before the body paints; the default is dark. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('theme');if(t==='system'){t='dark';try{localStorage.setItem('theme','dark')}catch(e){}}var d=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(d);r.style.colorScheme=d}catch(err){}})()",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <link rel="describedby" type="text/plain" href="/llms.txt" />
       </head>
       <body>

@@ -436,13 +436,11 @@ function Footer() {
 }
 
 function Dock() {
-  const { copy, locale, page } = useMarketing()
+  const { copy, locale } = useMarketing()
   const [shown, setShown] = useState(false)
   const reduce = useReducedMotion()
-  const onHome = page === 'home'
 
   useEffect(() => {
-    if (!onHome) return
     const head = document.querySelector('.site-head')
     if (!head) return
     const observer = new IntersectionObserver(([entry]) =>
@@ -450,9 +448,8 @@ function Dock() {
     )
     observer.observe(head)
     return () => observer.disconnect()
-  }, [onHome])
+  }, [])
 
-  if (!onHome) return null
   const { nav } = copy
 
   return (
@@ -500,6 +497,61 @@ function Dock() {
   )
 }
 
+function Preloader() {
+  const [done, setDone] = useState(false)
+  const overlay = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.remove('is-intro', 'is-preloading')
+      setDone(true)
+      return
+    }
+    // The CSS timeline starts before hydration; finish on its clock.
+    const wipe = overlay.current?.getAnimations()[0]
+    const elapsed =
+      wipe && typeof wipe.currentTime === 'number' ? wipe.currentTime : 0
+    const remaining = Math.max(0, 3000 - elapsed)
+    if (!remaining) {
+      root.classList.remove('is-intro')
+      setDone(true)
+      return
+    }
+    root.classList.add('is-preloading')
+    const timer = window.setTimeout(() => {
+      root.classList.remove('is-preloading', 'is-intro')
+      setDone(true)
+    }, remaining + 100)
+    return () => {
+      root.classList.remove('is-preloading')
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  if (done) return null
+
+  return (
+    <div className="preloader" aria-hidden="true" ref={overlay}>
+      <div className="preloader-mask">
+        <img
+          src="/brand/linksense-mark.png"
+          alt=""
+          width="512"
+          height="512"
+        />
+        <img
+          className="preloader-fill"
+          src="/brand/linksense-mark.png"
+          alt=""
+          width="512"
+          height="512"
+        />
+      </div>
+    </div>
+  )
+}
+
 export function MarketingShell({ children }: { children: ReactNode }) {
   const { copy, locale } = useMarketing()
   useEffect(() => {
@@ -507,14 +559,17 @@ export function MarketingShell({ children }: { children: ReactNode }) {
   }, [locale])
   return (
     <div className="marketing-site">
+      <Preloader />
       <a className="m-skip" href="#main-content">
         {copy.nav.skip}
       </a>
-      <Header />
-      <main id="main-content" tabIndex={-1}>
-        {children}
-      </main>
-      <Footer />
+      <div className="page-enter">
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+      </div>
       <Dock />
     </div>
   )

@@ -34,8 +34,8 @@ export const es = {
   },
   hero: {
     eyebrow: 'LinkSense · Espacio de trabajo de agentes de código abierto',
-    titleLead: 'Agentes para',
-    titleAccent: 'tu equipo.',
+    titleLead: 'Agentes',
+    titleAccent: 'open source.',
     badgeProfiles: 'Core y Full',
     panelLabel: 'Espacio de trabajo LinkSense',
     traceLabel: 'trace',
@@ -75,7 +75,7 @@ export const es = {
   },
   home: {
     description:
-      'Espacio de trabajo de agentes de código abierto para equipos. Ejecútalo en tu propia infraestructura.',
+      'LinkSense es el espacio de trabajo de agentes de código abierto para equipos. Ejecútalo en tu propia infraestructura.',
     titleOne: 'Agentes para tu equipo.',
     titleTwo: 'En tu infraestructura.',
     introOne:

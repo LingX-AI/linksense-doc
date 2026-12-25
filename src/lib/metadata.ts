@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getMessages, homePath } from './i18n'
+import { homePath } from './i18n'
 
 // Origin validation is retained from the upstream metadata module.
 export function resolveSiteUrl(value = 'https://linksense.org'): URL {
@@ -42,9 +42,4 @@ export function pageMetadata(
       images: [{ url: '/media/social.jpg', width: 1200, height: 630 }],
     },
   }
-}
-
-export function homeMetadata(lang: string) {
-  const t = getMessages(lang)
-  return pageMetadata(lang, `LinkSense — ${t.category}`, t.heroBody)
 }

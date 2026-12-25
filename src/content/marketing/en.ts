@@ -32,8 +32,8 @@ export const en = {
   },
   hero: {
     eyebrow: 'LinkSense · Open-source agent workspace',
-    titleLead: 'AI agents for',
-    titleAccent: 'teams.',
+    titleLead: 'Open-source',
+    titleAccent: 'agents.',
     badgeProfiles: 'Core & Full',
     panelLabel: 'LinkSense workspace',
     traceLabel: 'trace',
@@ -72,7 +72,7 @@ export const en = {
   },
   home: {
     description:
-      'Open-source agent workspace for teams. Run it on your own infrastructure.',
+      'LinkSense is the open-source agent workspace for teams. Run it on your own infrastructure.',
     titleOne: 'AI agents for teams.',
     titleTwo: 'On your infrastructure.',
     introOne:

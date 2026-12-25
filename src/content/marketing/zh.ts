@@ -34,7 +34,7 @@ export const zh = {
   },
   hero: {
     eyebrow: 'LinkSense · 开源 Agent 工作空间',
-    titleLead: '为团队打造',
+    titleLead: '开源的',
     titleAccent: 'AI 智能体。',
     badgeProfiles: 'Core 与 Full',
     panelLabel: 'LinkSense 工作空间',
@@ -69,7 +69,7 @@ export const zh = {
     connectionsTrace: 'mcp: 只读 → 核对两个日期 → 注明范围 → 答复',
   },
   home: {
-    description: '面向团队的开源 Agent 工作空间，部署在你自己的基础设施上。',
+    description: 'LinkSense 是面向团队的开源 Agent 工作空间，部署在你自己的基础设施上。',
     titleOne: '团队 Agent 工作台',
     titleTwo: '部署和权限，你做主',
     introOne: 'LinkSense 是 WorkBuddy 和 ChatGPT Enterprise 的开源替代方案。',

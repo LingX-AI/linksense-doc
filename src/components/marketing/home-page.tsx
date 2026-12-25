@@ -679,8 +679,17 @@ function OpenSourceSection() {
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              aria-hidden="true"
+              role="button"
+              tabIndex={0}
+              aria-label={`${oss.titleLead} ${oss.titleAccent}`}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={burst}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  burst()
+                }
+              }}
             >
               <path d={HEART_PATH} />
             </svg>

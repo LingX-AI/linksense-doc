@@ -34,7 +34,7 @@ export const ja = {
   },
   hero: {
     eyebrow: 'LinkSense · オープンソースのエージェント作業環境',
-    titleLead: 'チームのための',
+    titleLead: 'オープンソースの',
     titleAccent: 'AI エージェント。',
     badgeProfiles: 'Core と Full',
     panelLabel: 'LinkSense ワークスペース',
@@ -72,7 +72,7 @@ export const ja = {
   },
   home: {
     description:
-      'チーム向けのオープンソースのエージェント作業環境。自組織のインフラで運用できます。',
+      'LinkSense は、チーム向けのオープンソースのエージェント作業環境です。自組織のインフラで運用できます。',
     titleOne: 'チームのための AI エージェント。',
     titleTwo: '自社の環境で運用。',
     introOne:

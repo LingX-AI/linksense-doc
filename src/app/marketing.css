@@ -764,44 +764,44 @@ html.light .marketing-site .m-menu-meta > a:hover {
 .marketing-site .hero h1 {
   margin: 0;
   font: 600 clamp(2.75rem, 1.9rem + 2.9vw, 4.15rem) / 1.07 var(--sans);
-  font-size: min(3.48rem, calc((100vw - 48px) * 0.109));
+  font-size: min(3.13rem, calc((100vw - 48px) * 0.098));
   letter-spacing: -0.042em;
   color: #fff;
   white-space: nowrap;
 }
 html:lang(es) .marketing-site .hero h1 {
-  font-size: min(2.88rem, calc((100vw - 48px) * 0.0914));
+  font-size: min(3.05rem, calc((100vw - 48px) * 0.0969));
 }
 html:lang(pt) .marketing-site .hero h1 {
-  font-size: min(2.728rem, calc((100vw - 48px) * 0.0867));
+  font-size: min(3.05rem, calc((100vw - 48px) * 0.097));
 }
 html:lang(fr) .marketing-site .hero h1 {
-  font-size: min(2.7rem, calc((100vw - 48px) * 0.0859));
+  font-size: min(3.23rem, calc((100vw - 48px) * 0.1028));
 }
 html:lang(zh) .marketing-site .hero h1 {
-  font-size: min(2.992rem, calc((100vw - 48px) * 0.0959));
+  font-size: min(3.59rem, calc((100vw - 48px) * 0.115));
 }
 html:lang(ja) .marketing-site .hero h1 {
-  font-size: min(2.013rem, calc((100vw - 48px) * 0.0655));
+  font-size: min(1.82rem, calc((100vw - 48px) * 0.0605));
 }
 @media (min-width: 64rem) {
   .marketing-site .hero h1 {
-    font-size: min(4.15rem, calc(5.078vw + 3.71px));
+    font-size: min(3.73rem, calc(4.565vw + 3.33px));
   }
   html:lang(es) .marketing-site .hero h1 {
-    font-size: min(3.5rem, calc(4.207vw + 3.06px));
+    font-size: min(3.71rem, calc(4.462vw + 3.25px));
   }
   html:lang(pt) .marketing-site .hero h1 {
-    font-size: min(3.3rem, calc(3.98vw + 2.89px));
+    font-size: min(3.69rem, calc(4.45vw + 3.23px));
   }
   html:lang(fr) .marketing-site .hero h1 {
-    font-size: min(3.28rem, calc(3.941vw + 2.87px));
+    font-size: min(3.92rem, calc(4.71vw + 3.43px));
   }
   html:lang(zh) .marketing-site .hero h1 {
-    font-size: min(3.625rem, calc(4.363vw + 3.19px));
+    font-size: min(4.35rem, calc(5.23vw + 3.83px));
   }
   html:lang(ja) .marketing-site .hero h1 {
-    font-size: min(2.4375rem, calc(2.938vw + 2.13px));
+    font-size: min(2.25rem, calc(2.7vw + 1.96px));
   }
 }
 .marketing-site .hero h1 .grad {
@@ -1854,9 +1854,16 @@ html:lang(ja) .marketing-site .hero h1 {
   height: 64px;
   color: #ff3b4f;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 14px;
   filter: drop-shadow(0 0 26px rgba(255, 63, 86, 0.55))
     drop-shadow(0 12px 18px rgba(0, 0, 0, 0.7));
   animation: beat 3.4s ease-in-out infinite;
+}
+.marketing-site .oss-heart:focus-visible {
+  outline: 2px solid #5b8cff;
+  outline-offset: 6px;
 }
 .marketing-site .oss-spark {
   position: absolute;

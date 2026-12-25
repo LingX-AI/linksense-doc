@@ -34,8 +34,8 @@ export const pt = {
   },
   hero: {
     eyebrow: 'LinkSense · Ambiente de trabalho com agentes de código aberto',
-    titleLead: 'Agentes para',
-    titleAccent: 'sua equipe.',
+    titleLead: 'Agentes',
+    titleAccent: 'open source.',
     badgeProfiles: 'Core e Full',
     panelLabel: 'Ambiente de trabalho LinkSense',
     traceLabel: 'trace',
@@ -75,7 +75,7 @@ export const pt = {
   },
   home: {
     description:
-      'Ambiente de trabalho com agentes de código aberto para equipes. Rode na sua própria infraestrutura.',
+      'O LinkSense é o ambiente de trabalho de agentes de código aberto para equipes. Rode na sua própria infraestrutura.',
     titleOne: 'Agentes para sua equipe.',
     titleTwo: 'Na sua infraestrutura.',
     introOne:

@@ -36,6 +36,7 @@ const HERO_KEYS = [
 function HomeHero() {
   const { copy } = useMarketing()
   const { hero, home, nav } = copy
+  const [eyebrowBrand, ...eyebrowRest] = hero.eyebrow.split(' · ')
   return (
     <section className="hero">
       <div className="hero-vignette" aria-hidden="true" />
@@ -50,7 +51,10 @@ function HomeHero() {
         <div className="hero-copy">
           <p className="kicker">
             <i aria-hidden="true" />
-            {hero.eyebrow}
+            <span>
+              <b>{eyebrowBrand}</b>
+              {eyebrowRest.length ? ` · ${eyebrowRest.join(' · ')}` : ''}
+            </span>
           </p>
           <h1>
             <span>{hero.titleLead}</span>{' '}

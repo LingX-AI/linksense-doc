@@ -79,6 +79,17 @@ for (const route of marketingRoutes) {
   )
   assert.match(html, /<title>[^<]+<\/title>/, `Missing title in ${route}`)
   assert.match(html, /LinkSense/, `Missing LinkSense content in ${route}`)
+  if (route === '/' || route === '/zh/') {
+    const dashboard = `https://stats.linksense.org/?lang=${route === '/zh/' ? 'zh' : 'en'}`
+    // .ls-container resets both margin and padding, so spacing belongs outside it.
+    const section = html.match(/<section\b[^>]*id="community-stats"[^>]*>/)?.[0] ?? ''
+    assert.match(section, /\bpt-5\b/, `Missing gap above statistics in ${route}`)
+    assert.doesNotMatch(section, /\bls-container\b/, `Statistics gap overridden in ${route}`)
+    for (const page of ['', 'method', 'privacy', 'api']) {
+      const href = dashboard + (page ? `&amp;page=${page}` : '')
+      assert(html.includes(`href="${href}"`), `Missing ${href} in ${route}`)
+    }
+  }
 }
 
 for (const entry of [

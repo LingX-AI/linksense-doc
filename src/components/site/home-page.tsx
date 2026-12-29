@@ -18,6 +18,7 @@ import {
 } from '@/content/site'
 import { docsPath } from '@/lib/i18n'
 import { T, Ti, Tt } from './bilingual'
+import { CommunityStats } from './community-stats'
 import { CtaSection } from './cta-section'
 import { DemoVideo } from './demo-video'
 import { ReleaseReviewPreview } from './release-review-preview'
@@ -250,6 +251,8 @@ export function HomePage({ lang }: { lang: SiteLang }) {
           </div>
         </div>
       </section>
+
+      <CommunityStats lang={lang} stats={(lang === 'en' ? en : zh).stats} />
 
       <section
         className="ls-sec ls-home-faq"

@@ -89,6 +89,10 @@
           "title": "社区",
           "links": [
             {
+              "label": "社区部署统计",
+              "href": "/#community-stats"
+            },
+            {
               "label": "GitHub Discussions",
               "href": "https://github.com/LingX-AI/LinkSense/discussions"
             },
@@ -202,6 +206,10 @@
         {
           "title": "Community",
           "links": [
+            {
+              "label": "Community deployments",
+              "href": "/#community-stats"
+            },
             {
               "label": "GitHub Discussions",
               "href": "https://github.com/LingX-AI/LinkSense/discussions"

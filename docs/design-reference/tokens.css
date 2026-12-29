@@ -1,0 +1,123 @@
+/* ==========================================================================
+   LinkSense Design Tokens v1
+   NocoBase × deepset 合并参考 · 2026-12-25
+   --------------------------------------------------------------------------
+   来源：
+   - NocoBase  (https://www.nocobase.com)  —— token 命名与浅色纸面体系（同 LinkSense 草稿）
+   - deepset   (https://www.deepset.ai)    —— 淡蓝「信任层」面/线 + 圆角/字阶参考
+   - LinkSense 草稿 (2026-12-24)           —— --brand #1966e2 与现有状态色，全部保留
+   用法：整段贴进样式表顶部，或 <link rel="stylesheet" href="tokens.css"> 后直接 var(--*)。
+   配套：tokens.json（机器可读）、linksense-refactor-nocobase-deepset.html（说明与组件）
+   ========================================================================== */
+
+:root{
+  /* ---------- surface · 浅色面 ---------- */
+  --paper:#fbfcfe;              /* 页面底（草稿） */
+  --paper-2:#f3f6fb;            /* 交替带 / hover / 表头（草稿） */
+  --card:#ffffff;               /* 卡片、弹层、输入框 */
+  --surface-1:#f6f7f8;          /* 中性面（deepset surface-1） */
+  --surface-2:#e4e6ed;          /* 次按钮底 / 关闭态（deepset surface-2） */
+  --surface-3:#cfd2e1;          /* 禁用描边 / 进度底（deepset surface-3） */
+  --brand-weaker:#f4f7fc;       /* 信任带底 / 案例结论块（deepset brand-weaker） */
+  --brand-weak:#e5edff;         /* 资源区整屏底 / tag / 分享 rail（deepset brand-weak） */
+  --brand-tint:#eaf2ff;         /* 图标 tile / 高亮底（草稿） */
+
+  /* ---------- ink · 文字 ---------- */
+  --ink:#141b2d;                /* 标题、正文主色（草稿） */
+  --ink-2:#3b465c;              /* 次级正文、卡片说明（草稿） */
+  --muted:#6b768c;              /* 说明、元信息（草稿；paper 上对比度 4.45，仅作辅助） */
+  --on-brand:#ffffff;           /* 品牌实底上的文字 */
+
+  /* ---------- line · 线 ---------- */
+  --rule:#e4e9f2;               /* 常规分隔线、卡片描边（草稿） */
+  --rule-2:#cfd8e8;             /* 节头线、理由栏顶线、表头线（草稿） */
+  --brand-line:rgba(202,215,248,.65); /* 信任类卡片描边（deepset borderline-brand） */
+  --brand-line-solid:#cad7f8;   /* 卡片底栏分隔线（deepset bright-blue-100） */
+
+  /* ---------- brand · 主色 ---------- */
+  --brand:#1966e2;              /* 主按钮 / 链接 / 强调字（草稿，保留） */
+  --brand-hover:#0f52c4;        /* 主按钮 hover（草稿） */
+  --brand-deep:#26369e;         /* 淡蓝底上的文字（deepset bright-blue-700；对比度 8.5） */
+  --brand-soft:#6b91ff;         /* 深底上的品牌蓝（deepset bright-blue-400） */
+
+  /* ---------- deep · 深色区（只用于部署区 + 页脚） ---------- */
+  --deep:#101a33;               /* 深色区底（草稿） */
+  --deep-2:#172444;             /* 深色区渐变 / 浮层（草稿） */
+  --deep-night:#16182b;         /* 深色页脚 / 公告条（deepset #161731） */
+  --deep-line:rgba(255,255,255,.12); /* 深底分隔线（草稿） */
+  --deep-grid:rgba(166,195,255,.06); /* 深底 56px 网格线（NocoBase deep-grid） */
+  --on-deep:#f5f8ff;            /* 深底标题（草稿） */
+  --on-deep-2:#a7b5d1;          /* 深底正文（草稿） */
+  --deep-accent:#a6c3ff;        /* 深底强调字 / 编号（NocoBase deep-accent） */
+
+  /* ---------- status · 语义色 ---------- */
+  --pass:#15803d;  --pass-tint:#eaf8ef;   /* 成功 / 「开源版包含 ✓」（草稿） */
+  --risk:#be2f2c;  --risk-tint:#ffe9e6;   /* 风险（NocoBase 换算） */
+  --warn:#b45000;  --warn-tint:#ffead3;   /* 提醒（NocoBase 换算） */
+  --info:#0065b4;  --info-tint:#dcf2ff;   /* 信息（NocoBase 换算） */
+  --agent:#7e4ed7; --agent-tint:#f0eaff;  /* Agent 标识（NocoBase 换算） */
+
+  /* ---------- type · 字体 ---------- */
+  --f-sans:"Archivo",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* ---------- type · 字阶（中文优先；英文大标语可另加 clamp(48px,5vw,64px)） ---------- */
+  --fs-display:clamp(34px,3.32vw,44px); /* H1 中文，行高 1.24 / 500 / -0.02em */
+  --fs-h2:clamp(22px,2.2vw,28px);       /* 区块 H2，行高 1.36 / 500 / -0.016em */
+  --fs-h3:17px;                         /* 卡片标题，行高 1.45 / 600 */
+  --fs-lead:17px;                       /* 导语，行高 1.6 / ink-2 */
+  --fs-body:16px;                       /* 正文，中文行高 1.75 / 英文 1.65 */
+  --fs-sm:14.5px;                       /* 卡片说明、列表行 */
+  --fs-xs:13px;                         /* caption / meta */
+
+  /* ---------- layout / space ---------- */
+  --container:1248px;                   /* 页面容器（padding-inline 24；≤600px 16） */
+  --container-wide:1360px;              /* 通栏内容（deepset 1440 − 2×40） */
+  --gutter:24px;
+  --section-y:clamp(84px,9vw,120px);    /* 常规屏节距（NocoBase 120 / ≤900 84） */
+  --section-y-lg:clamp(96px,11vw,160px);/* 大面块 / 资源区节距（deepset 96–160） */
+  --gap-card:18px;                      /* 卡片网格间距 */
+  --gap-col:38px;                       /* 理由栏列间距（NocoBase） */
+
+  /* ---------- radius ---------- */
+  --r-xs:6px;    /* tag / 小胶囊（deepset） */
+  --r-sm:8px;    /* 按钮、输入框、分享方块 */
+  --r-md:10px;   /* 截图框 / 小面板 */
+  --r-lg:12px;   /* 卡片（两站一致） */
+  --r-xl:14px;   /* Hero poster（NocoBase） */
+  --r-pill:999px;/* chips / 胶囊 */
+
+  /* ---------- shadow / motion ---------- */
+  --shadow-color:oklch(25% .05 266 / .2);
+  --shadow-card:0 1px 2px oklch(25% .05 266 / .05),0 12px 28px -14px oklch(25% .06 266 / .2);
+  --shadow-pop:0 18px 40px -18px var(--shadow-color);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-fast:.15s; --dur:.2s; --dur-slow:.3s;
+
+  /* ---------- z-index（约定） ---------- */
+  --z-share:30; --z-nav:50; --z-announce:55; --z-popover:60;
+
+  /* ---------- 断点（CSS 变量不能进 @media，仅作约定） ----------
+     ≤1080 导航收起 / 4 列→2 列
+     ≤900  节距 120→84；3 列→2 列；Hero 双栏→单栏
+     ≤700  3 列→1 列；FAQ 双栏→单列；案例分栏头→单栏
+     ≤600  gutter 24→16；统计 3 列→竖排
+  ------------------------------------------------ */
+}
+
+/* 可选：全站基础细节（建议同时写进全局样式） */
+::selection{background:var(--brand-tint);color:var(--brand-hover)}
+
+:where(a,button,summary,input,select,textarea):focus-visible{
+  outline:2px solid var(--brand);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}

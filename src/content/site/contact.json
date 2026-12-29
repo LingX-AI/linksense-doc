@@ -1,0 +1,286 @@
+{
+  "zh": {
+    "meta": {
+      "title": "LinkSense 联系我们 · 业务合作与伙伴招募",
+      "description": "联系 LinkSense：落地服务、服务商合作、生态伙伴合作与直接联系。"
+    },
+    "crumb": {
+      "label": "企业 AI 提效，面临的问题"
+    },
+    "title": "联系 LinkSense",
+    "about": {
+      "label": "关于我们",
+      "title": "我们是谁",
+      "paragraphs": [
+        "LinkSense 是面向团队的开源 AI 工作空间，可部署到自己的基础设施。它延续了我们在本地助手、知识检索和 AI 业务工具上的工作。",
+        "权限、审计、配额、按人的执行隔离、敏感数据脱敏与智能路由都在开源代码里，没有闭源企业版。用现有服务器搭配云端模型就能起步，不必先买 GPU，需要时再接本地模型分流敏感请求。Agent 运行时兼容 Codex、Pi、DeepSeek Harness、Claude Agent 与 AI SDK，由组织自己选。",
+        "我们团队做了十几年 To B 业务，一直相信：AI 只有接进业务和数据，才能变成组织的能力，而不是停留在几个人用得顺手的工具。这件事，一家企业做不完，也不该由一家企业做完。我们正在找愿意一起下场做交付、做生态的伙伴——把 LinkSense 带进更多真实组织，让 AI 真正长在业务里。欢迎来聊。"
+      ],
+      "links": [
+        {
+          "label": "部署文档",
+          "href": "/doc/zh-CN/deploy/"
+        },
+        {
+          "label": "开发文档",
+          "href": "/doc/zh-CN/deploy/development/"
+        },
+        {
+          "label": "GitHub 仓库",
+          "href": "https://github.com/LingX-AI/LinkSense"
+        }
+      ]
+    },
+    "services": {
+      "title": "部署与集成支持",
+      "cards": [
+        {
+          "title": "私有化部署支持",
+          "body": "从 Docker 安装、Core / Full 选型、模型与 SSO 接入，到上线后的备份与巡检，帮你在自有服务器或私有云上把实例跑稳。"
+        },
+        {
+          "title": "定制开发",
+          "body": "围绕你的业务流程定制 Agent 能力：专属技能与插件、行业工作流、内部系统对接，以及基于 JavaScript SDK 的界面扩展。"
+        },
+        {
+          "title": "系统集成与培训",
+          "body": "把 CRM、ERP、数据库与内部 API 接成 Agent 工具，并为管理员和成员做落地培训，让团队第一周就能用起来。"
+        }
+      ],
+      "form": {
+        "title": "直接说明你的需求",
+        "sub": "填写部署环境或目标，生成一封咨询邮件草稿。",
+        "name": "姓名",
+        "email": "工作邮箱",
+        "type": "需要的服务",
+        "options": [
+          "私有化部署支持",
+          "定制开发",
+          "系统集成与培训",
+          "暂不确定"
+        ],
+        "message": "部署环境或目标",
+        "submit": "打开邮件草稿",
+        "tip": "也可以直接发邮件到",
+        "optionsEn": [
+          "Private deployment support",
+          "Custom development",
+          "Integration and training",
+          "Not sure yet"
+        ]
+      }
+    },
+    "partners": {
+      "label": "合作伙伴",
+      "title": "与 LinkSense 合作",
+      "cards": [
+        {
+          "id": "service-partners",
+          "tint": false,
+          "tag": "方向 01 · 服务商",
+          "title": "实施、开发与交付",
+          "who": "系统集成商、IT 服务商、咨询培训团队和独立开发者。",
+          "bullets": [
+            "为客户做私有化部署、迁移与升级",
+            "按行业开发技能包、插件与应用",
+            "对接内部系统、SSO 与消息渠道，并提供培训与运维"
+          ],
+          "link": {
+            "label": "联系服务商合作",
+            "href": "/contact/#reach-us"
+          }
+        },
+        {
+          "id": "ecosystem-partners",
+          "tint": true,
+          "tag": "方向 02 · 生态伙伴",
+          "title": "产品与基础设施对接",
+          "who": "模型与 Agent 运行时、文档与知识平台、业务系统、消息渠道、身份服务，以及云与服务器基础设施团队。",
+          "bullets": [
+            "通过模型渠道接入模型与 Agent 运行时",
+            "为你的产品做插件与 MCP 连接器",
+            "对接消息渠道、OIDC / SAML 2.0 登录或部署环境"
+          ],
+          "link": {
+            "label": "联系生态伙伴合作",
+            "href": "/contact/#reach-us"
+          }
+        }
+      ]
+    },
+    "reach": {
+      "label": "直接联系",
+      "title": "其他咨询",
+      "items": [
+        "邮箱： [hello@linksense.org](mailto:hello@linksense.org)",
+        "社区： [GitHub Discussions](https://github.com/LingX-AI/LinkSense/discussions) · [Discord](https://discord.gg/NBQYnaDWuD)"
+      ],
+      "form": {
+        "name": "姓名",
+        "email": "工作邮箱",
+        "type": "咨询方向",
+        "options": [
+          "私有化部署",
+          "定制开发",
+          "系统集成",
+          "服务商合作",
+          "生态伙伴合作",
+          "其他"
+        ],
+        "message": "简单描述部署环境或合作目标",
+        "submit": "打开邮件草稿",
+        "tip": "草稿将在你的邮件客户端中打开，由你确认发送。",
+        "optionsEn": [
+          "Private deployment",
+          "Custom development",
+          "Integration",
+          "Service provider partnership",
+          "Ecosystem partnership",
+          "Other"
+        ]
+      }
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Contact | LinkSense",
+      "description": "Contact the LinkSense team about deployment, custom development, integrations, or partnerships."
+    },
+    "crumb": {
+      "label": "The problems enterprises face with AI efficiency"
+    },
+    "title": "Contact LinkSense",
+    "about": {
+      "label": "About LinkSense",
+      "title": "Who we are",
+      "paragraphs": [
+        "LinkSense is an open-source AI workspace that teams can deploy on their own infrastructure. It brings together our work on local assistants, knowledge retrieval, and AI-assisted business tools.",
+        "Access control, audit logs, quotas, per-user execution isolation, sensitive-data masking, and model routing all ship in the open-source codebase — there is no separate closed enterprise edition. To keep the starting cost low, you can run on an existing server with cloud models and add local models later for sensitive requests. Codex, Pi, DeepSeek Harness, Claude Agent, and AI SDK are all supported.",
+        "Our team has spent more than a decade building for B2B organizations, and we have always believed one thing: AI only becomes an organizational capability when it is connected to real business systems and data — otherwise it stays a handy tool for a few individuals. No single company can finish this work, nor should it. We are looking for partners willing to roll up their sleeves on delivery and ecosystem building: bring LinkSense into more real organizations and make AI truly part of how business runs. Come talk to us."
+      ],
+      "links": [
+        {
+          "label": "Deployment docs",
+          "href": "/doc/deploy/"
+        },
+        {
+          "label": "Developer docs",
+          "href": "/doc/deploy/development/"
+        },
+        {
+          "label": "GitHub repository",
+          "href": "https://github.com/LingX-AI/LinkSense"
+        }
+      ]
+    },
+    "services": {
+      "title": "Deployment and integration support",
+      "cards": [
+        {
+          "title": "Private deployment support",
+          "body": "From Docker installation and Core / Full selection to model and SSO setup, backups, and health checks — we help you run a stable instance on your own servers or private cloud."
+        },
+        {
+          "title": "Custom development",
+          "body": "Tailored agent capabilities for your workflows: dedicated skills and plugins, industry workflows, internal system integrations, and UI extensions built on the JavaScript SDK."
+        },
+        {
+          "title": "Integration and training",
+          "body": "Connect CRM, ERP, databases, and internal APIs as agent tools, and train admins and members so the team can be productive in the first week."
+        }
+      ],
+      "form": {
+        "title": "Tell us what you need",
+        "sub": "Describe your environment or goals to prepare an email draft.",
+        "name": "Name",
+        "email": "Work email",
+        "type": "Service",
+        "options": [
+          "Private deployment support",
+          "Custom development",
+          "Integration and training",
+          "Not sure yet"
+        ],
+        "message": "Deployment environment or goals",
+        "submit": "Open email draft",
+        "tip": "You can also email us directly at",
+        "optionsEn": [
+          "Private deployment support",
+          "Custom development",
+          "Integration and training",
+          "Not sure yet"
+        ]
+      }
+    },
+    "partners": {
+      "label": "Partners",
+      "title": "Partner with LinkSense",
+      "cards": [
+        {
+          "id": "service-partners",
+          "tint": false,
+          "tag": "Track 01 · Service providers",
+          "title": "Delivery and implementation",
+          "who": "System integrators, IT service firms, consulting and training teams, and independent developers.",
+          "bullets": [
+            "Private deployment, migration, and upgrades for clients",
+            "Industry skills, plugins, and application development",
+            "Internal system, SSO, and channel integration, plus training and operations"
+          ],
+          "link": {
+            "label": "Apply as a service provider",
+            "href": "/contact/#reach-us"
+          }
+        },
+        {
+          "id": "ecosystem-partners",
+          "tint": true,
+          "tag": "Track 02 · Ecosystem partners",
+          "title": "Products and infrastructure",
+          "who": "Models and agent runtimes, document and knowledge platforms, business systems, messaging channels, identity providers, and cloud or server infrastructure teams.",
+          "bullets": [
+            "Connect models and agent runtimes through model channels",
+            "Build plugins and MCP connectors for your product",
+            "Integrate messaging channels, OIDC / SAML 2.0 sign-in, or deployment environments"
+          ],
+          "link": {
+            "label": "Apply as an ecosystem partner",
+            "href": "/contact/#reach-us"
+          }
+        }
+      ]
+    },
+    "reach": {
+      "label": "Get in touch",
+      "title": "General inquiries",
+      "items": [
+        "Email: [hello@linksense.org](mailto:hello@linksense.org)",
+        "Community: [GitHub Discussions](https://github.com/LingX-AI/LinkSense/discussions) · [Discord](https://discord.gg/NBQYnaDWuD)"
+      ],
+      "form": {
+        "name": "Name",
+        "email": "Work email",
+        "type": "Topic",
+        "options": [
+          "Private deployment",
+          "Custom development",
+          "Integration",
+          "Service provider partnership",
+          "Ecosystem partnership",
+          "Other"
+        ],
+        "message": "Briefly describe your environment or goals",
+        "submit": "Open email draft",
+        "tip": "Review the draft in your email app before you send it.",
+        "optionsEn": [
+          "Private deployment",
+          "Custom development",
+          "Integration",
+          "Service provider partnership",
+          "Ecosystem partnership",
+          "Other"
+        ]
+      }
+    }
+  }
+}

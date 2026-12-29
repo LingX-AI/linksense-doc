@@ -1,0 +1,36 @@
+{
+  "zh": {
+    "meta": {
+      "title": "自托管部署 LinkSense",
+      "description": "比较 Core 和 Full，在自己的服务器或私有云上安装 LinkSense，并为团队配置工作空间。"
+    },
+    "title": "在自己的基础设施上运行 LinkSense",
+    "lead": "在 Linux 或 macOS 上通过 Docker 安装 LinkSense，再根据团队是否需要内置知识库选择部署配置。",
+    "editions": {
+      "core": "包含 AI 工作空间、任务附件、技能、插件、MCP、应用和组织管理。适合暂时不需要内置文档解析、索引和检索的团队。",
+      "full": "在 Core 的基础上提供内置知识库，可以解析和检索组织文档，并在回答中引用原文。"
+    },
+    "install": {
+      "title": "通过 Docker 安装",
+      "body": "先确认主机资源、Docker 和网络可用。运行安装命令后，在终端里选择 Core 或 Full。",
+      "guide": "查看安装准备"
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Self-host LinkSense",
+      "description": "Compare Core and Full, install LinkSense on your infrastructure, and set up a workspace for your team."
+    },
+    "title": "Self-host LinkSense",
+    "lead": "Install LinkSense with Docker on Linux or macOS. Select a deployment profile based on how your team works with documents.",
+    "editions": {
+      "core": "Includes the AI workspace, task attachments, skills, plugins, MCP, apps, and organization management. Start here if you don’t need built-in document processing and retrieval.",
+      "full": "Includes everything in Core plus built-in Knowledge. Use it to process and retrieve organizational documents and cite sources in answers."
+    },
+    "install": {
+      "title": "Install with Docker",
+      "body": "Check host resources, Docker, and network access first. Run the installer and choose Core or Full when prompted.",
+      "guide": "Prepare your host"
+    }
+  }
+}

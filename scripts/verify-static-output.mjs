@@ -36,10 +36,9 @@ function assertLocalPath(pathname, source) {
   assert(outputPath(pathname), `Missing local destination ${pathname} referenced by ${source}`)
 }
 
+const marketingRoutes = ['/', '/zh/', '/features/', '/cases/', '/self-hosted/', '/contact/']
 const requiredRoutes = [
-  '/',
-  '/use-cases/',
-  '/self-hosted/',
+  ...marketingRoutes,
   '/doc/',
   '/doc/deploy/full/',
   '/api/search',
@@ -49,11 +48,7 @@ const requiredRoutes = [
   '/favicon.svg',
 ]
 for (const locale of Object.keys(locales)) {
-  const prefix = locale === 'en' ? '' : `/${locale}`
   requiredRoutes.push(
-    `${prefix || ''}/`.replace('//', '/'),
-    `${prefix}/use-cases/`,
-    `${prefix}/self-hosted/`,
     locale === 'en' ? '/doc/' : `/doc/${locales[locale]}/`,
     `/api/search-index/${locale}`,
     `/markdown/${locale}/index.txt`,
@@ -61,41 +56,29 @@ for (const locale of Object.keys(locales)) {
 }
 for (const route of requiredRoutes) assertLocalPath(route, 'required route')
 
-for (const route of [
-  '/install',
-  '/install/',
-  '/en/install',
-  '/en/install/',
-  '/zh/install',
-  '/zh/install/',
-  '/es/install',
-  '/es/install/',
-  '/pt/install',
-  '/pt/install/',
-  '/fr/install',
-  '/fr/install/',
-  '/ja/install',
-  '/ja/install/',
-]) {
-  assert(!outputPath(route), `Retired install route still exists: ${route}`)
+// Retired 6-language marketing routes must no longer be emitted.
+const retiredRoutes = ['/use-cases/', '/en/', '/en/use-cases/', '/en/self-hosted/']
+for (const locale of ['zh', 'es', 'pt', 'fr', 'ja']) {
+  retiredRoutes.push(
+    `/${locale}/use-cases/`,
+    `/${locale}/self-hosted/`,
+    `/${locale}/install/`,
+  )
+  if (locale !== 'zh') retiredRoutes.push(`/${locale}/`)
+}
+for (const route of retiredRoutes) {
+  assert(!outputPath(route), `Retired marketing route still exists: ${route}`)
 }
 
-for (const [locale, code] of Object.entries(locales)) {
-  const prefix = locale === 'en' ? '' : `/${locale}`
-  for (const route of [
-    `${prefix || ''}/`.replace('//', '/'),
-    `${prefix}/use-cases/`,
-    `${prefix}/self-hosted/`,
-  ]) {
-    const html = readHtml(route)
-    assert.equal(
-      html.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1],
-      code,
-      `Incorrect language marker in ${route}`,
-    )
-    assert.match(html, /<title>[^<]+<\/title>/, `Missing title in ${route}`)
-    assert.match(html, /LinkSense/, `Missing LinkSense content in ${route}`)
-  }
+for (const route of marketingRoutes) {
+  const html = readHtml(route)
+  assert.equal(
+    html.match(/<html\b[^>]*\slang="([^"]+)"/)?.[1],
+    route === '/zh/' ? 'zh-CN' : 'en',
+    `Incorrect language marker in ${route}`,
+  )
+  assert.match(html, /<title>[^<]+<\/title>/, `Missing title in ${route}`)
+  assert.match(html, /LinkSense/, `Missing LinkSense content in ${route}`)
 }
 
 for (const entry of [
@@ -115,6 +98,8 @@ const redirectLines = readFileSync(join(output, '_redirects'), 'utf8')
   .filter(Boolean)
 for (const line of redirectLines) {
   const [source, destination, status, ...extra] = line.split(/\s+/)
+  const sourceRoute = source.endsWith('/') ? source : `${source}/`
+  assert(!marketingRoutes.includes(sourceRoute), `Redirect hides a marketing page: ${line}`)
   assert.equal(extra.length, 0, `Unsupported redirect fields: ${line}`)
   assert.equal(status, '301', `Nginx sync.sh only supports 301 redirects: ${line}`)
   if (source.includes('*')) {
@@ -156,4 +141,6 @@ for (const media of [
   assert(existsSync(file) && statSync(file).isFile(), `Missing unified static asset: /${media}`)
 }
 
-console.log(`Verified ${Object.keys(locales).length} locales, ${redirectLines.length} Nginx-compatible redirects, and unified static assets.`)
+console.log(
+  `Verified ${marketingRoutes.length} marketing pages, ${Object.keys(locales).length} docs locales, ${redirectLines.length} Nginx-compatible redirects, and unified static assets.`,
+)

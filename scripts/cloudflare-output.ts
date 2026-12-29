@@ -80,16 +80,23 @@ for (const [, href] of llmsIndex.matchAll(/^- \[[^\]]+]\(([^)]+)\)/gm)) {
     `Missing LLM-readable document: ${href}`,
   )
 }
-for (const page of ['index.html', 'doc/index.html', 'doc/zh-CN/index.html']) {
+for (const page of [
+  'index.html',
+  'zh/index.html',
+  'doc/index.html',
+  'doc/zh-CN/index.html',
+]) {
   const html = readFileSync(join(root, 'out', page), 'utf8')
   assert(
     /<link[^>]*rel="describedby"[^>]*href="\/llms\.txt"/.test(html),
     `Missing LLM index discovery link: ${page}`,
   )
-  assert(
-    /<a[^>]*href="\/llms\.txt"[^>]*>llms\.txt<\/a>/.test(html),
-    `Missing visible llms.txt footer link: ${page}`,
-  )
+  if (page.startsWith('doc/')) {
+    assert(
+      /<a[^>]*href="\/llms\.txt"[^>]*>llms\.txt<\/a>/.test(html),
+      `Missing visible llms.txt link in the documentation: ${page}`,
+    )
+  }
 }
 const documentation = new Map(
   [...globSync('doc/**/index.html', { cwd: resolve(root, 'out') })].map(

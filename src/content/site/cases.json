@@ -1,0 +1,568 @@
+{
+  "zh": {
+    "meta": {
+      "title": "LinkSense 实践案例 · 团队应用场景",
+      "description": "查看消费电子、国际学校与制造业的 LinkSense 场景示例，了解部署、权限配置和可复用工作流。"
+    },
+    "crumb": {
+      "label": "实践案例"
+    },
+    "title": "LinkSense 实践案例",
+    "lead": "三个示例场景展示如何围绕实际任务配置模型、资料和权限，以及哪些做法可以在团队内复用。",
+    "demos": {
+      "case-01": {
+        "title": "核对库存差异",
+        "model": "本地模型",
+        "attachments": ["库存台账.xlsx", "仓库盘点.csv"],
+        "question": "把今天的仓库盘点结果和库存台账对一下。按 SKU 标出差异，给早会准备一份待复核清单。",
+        "shortQuestion": "哪些 SKU 的库存对不上？",
+        "activities": [
+          { "running": "读取库存台账和仓库盘点表", "done": "已读取两份库存表" },
+          { "running": "按 SKU 比对账面数量与实盘数量", "done": "已整理待复核的库存差异" }
+        ],
+        "answer": "SPK-204 少了 8 件。",
+        "summary": "台账有 120 件，实盘只有 112 件。已把这项差异列入复核清单。",
+        "output": {
+          "name": "库存差异.csv",
+          "label": "库存差异清单",
+          "openLabel": "打开库存差异清单",
+          "badge": "少 8 件",
+          "detail": "SPK-204 待复核",
+          "table": {
+            "columns": ["SKU", "账面", "实盘", "差异"],
+            "rows": [["SPK-204", 120, 112, -8]],
+            "note": "请仓库复点 SPK-204，再决定是否调整台账。"
+          }
+        },
+        "caption": "示例数据 · 消费电子"
+      },
+      "case-02": {
+        "title": "起草科学教案",
+        "knowledge": ["七年级科学资料", "教研组教案模板"],
+        "question": "明天七年级要讲热传递。用教研组模板起草一节 45 分钟的课，最后留一道随堂小测。",
+        "shortQuestion": "起草一份热传递教案",
+        "activities": [
+          { "running": "查找共享的课程目标和教案模板", "done": "已找到课程目标和教案模板" },
+          { "running": "按模板编排课堂活动和小测", "done": "已生成待教师复核的教案" }
+        ],
+        "answer": "热传递教案已起草。",
+        "summary": "草稿按教研组模板编排，包含演示、小组活动和小测，待教师复核。",
+        "output": {
+          "name": "热传递教案.md",
+          "label": "教案草稿",
+          "openLabel": "打开热传递教案",
+          "badge": "教师复核",
+          "detail": "七年级 · 45 分钟",
+          "sections": [
+            { "title": "学习目标", "text": "用日常例子区分热传导、热对流和热辐射。" },
+            { "title": "课堂安排", "text": "5 分钟导入，10 分钟演示，20 分钟结对活动，7 分钟讨论，3 分钟小测。" },
+            { "title": "随堂小测", "text": "为三种热传递方式各举一个例子，并说明判断依据。" }
+          ]
+        },
+        "caption": "示例数据 · 国际学校"
+      },
+      "case-03": {
+        "title": "核对现行检查表",
+        "knowledge": ["生产文件库"],
+        "question": "2 号线这批产品应该用哪一版包装检查表？请给出依据。",
+        "shortQuestion": "2 号线该用哪一版检查表？",
+        "activities": [
+          { "running": "正在检索生产文件库", "done": "找到现行检查表" }
+        ],
+        "answer": "使用第 04 版。",
+        "summary": "适用于当前 2 号线的包装检查，第 03 版已被替换。",
+        "output": {
+          "name": "2 号线包装检查表.pdf",
+          "label": "来源引用",
+          "openLabel": "查看来源引用 1",
+          "badge": "第 04 版",
+          "detail": "第 6 页",
+          "excerpt": "当前 2 号线的包装检查使用本版检查表。第 04 版替代第 03 版。"
+        },
+        "caption": "示例数据 · 制造业"
+      }
+    },
+    "index": [
+      {
+        "href": "case-01",
+        "no": "场景 01",
+        "title": "在内网核对价格与库存"
+      },
+      {
+        "href": "case-02",
+        "no": "场景 02",
+        "title": "按岗位共享教学资料"
+      },
+      {
+        "href": "case-03",
+        "no": "场景 03",
+        "title": "用知识库查找生产资料"
+      }
+    ],
+    "articles": [
+      {
+        "id": "case-01",
+        "no": "场景 01",
+        "sector": "消费电子",
+        "title": "在内网核对价格与库存",
+        "facts": [
+          "企业内网部署",
+          "本地模型",
+          "按岗位授权"
+        ],
+        "blocks": {
+          "team": {
+            "label": "团队背景",
+            "ps": [
+              "消费电子业务团队每天要处理产品价格、促销政策、销售和进销存数据。资料散在业务系统、协作文档和表格中，不同岗位有不同的访问范围。"
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "主要痛点",
+            "ps": [],
+            "lis": [
+              "查一项业务信息，要在几个系统和文件之间来回翻。",
+              "折扣计算、数据核对、报表整理一遍遍重复，费时间还容易漏。",
+              "价格、销售这类敏感数据要在内网处理，还要按岗位限制访问范围。"
+            ]
+          },
+          "how": {
+            "label": "实施做法",
+            "ps": [
+              "在企业内网部署 LinkSense，接入兼容的本地模型，通过连接器、MCP 或文件导入把资料接进来。再用知识库共享范围、工具账号和接口权限，定下每个成员能用什么。",
+              "把常用的查询、计算、核对方法做成技能或应用，团队反复用。"
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "可尝试的任务",
+            "ps": [],
+            "lis": [
+              "**查询促销信息**：某款产品是否参加本月促销，适用什么条件，依据来自哪份资料。",
+              "**计算折扣价格**：根据指定价格表和优惠规则，计算折后价格，并列出计算依据。",
+              "**核对进销存数据**：对比销售、库存和出入库表格，标记差异及待人工确认项。",
+              "**生成业务报告**：按固定口径整理周度销售、库存变化及异常清单。"
+            ]
+          },
+          "why": {
+            "label": "适合什么团队",
+            "ps": [
+              "适合有内网部署和岗位授权要求、需要反复处理价格表和库存表的业务团队。先选一项低风险任务，用脱敏样本核对结果与岗位权限。"
+            ],
+            "lis": []
+          }
+        }
+      },
+      {
+        "id": "case-02",
+        "no": "场景 02",
+        "sector": "国际学校",
+        "title": "按岗位共享教学资料",
+        "facts": [
+          "学校统一部署",
+          "按岗位共享",
+          "教师复核"
+        ],
+        "blocks": {
+          "team": {
+            "label": "团队背景",
+            "ps": [
+              "一所国际学校，老师和行政要处理学生资料、备课材料、活动安排、成绩和成长档案。活很散，重复整理多，学生信息还得严格限制访问。"
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "主要痛点",
+            "ps": [],
+            "lis": [
+              "学生信息在几张表格之间反复录入、核对、汇总。",
+              "备课、课堂活动、家校活动，没有统一的资料和模板入口。",
+              "不同老师、班级、行政岗位，能看的资料范围不一样。",
+              "成熟的教学和行政方法留在个人手里，很难交给同事复用。"
+            ]
+          },
+          "how": {
+            "label": "实施做法",
+            "ps": [
+              "由学校统一部署并按资料类型选择运行环境与模型。用用户组区分教师、班级和行政岗位，分别设置知识库和应用的共享范围。",
+              "处理学生资料时，为任务选定已授权的资料和模型。生成的成长档案、通知或表格由对应岗位复核。"
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "可尝试的任务",
+            "ps": [],
+            "lis": [
+              "**学生资料整理**：批量整理导入文件，检查缺失字段、重复记录和格式差异，生成待确认清单。",
+              "**备课与课堂设计**：结合课程目标、教材和学校模板，生成教案、分层练习及课堂活动草案。",
+              "**成长档案汇总**：根据已授权的成绩、活动和教师观察记录，整理阶段性档案草稿，由教师审核。",
+              "**家校活动筹备**：整理活动方案、通知、报名信息和人员分工，生成所需文档与表格。"
+            ]
+          },
+          "why": {
+            "label": "适合什么团队",
+            "ps": [
+              "适合需要统一共享教案与行政模板、同时管理学生资料访问范围的学校。可以从公开模板和虚构学生记录开始验证。"
+            ],
+            "lis": []
+          }
+        }
+      },
+      {
+        "id": "case-03",
+        "no": "场景 03",
+        "sector": "制造业",
+        "title": "用知识库查找生产资料",
+        "facts": [
+          "文档导入与同步",
+          "来源引用",
+          "DeepSeek Harness"
+        ],
+        "blocks": {
+          "team": {
+            "label": "团队背景",
+            "ps": [
+              "制造团队把工艺文件、设备手册、检验记录和生产报表放在共享资料库。不同岗位需要快速找到适用的文件，并能核对引用的是哪个版本。"
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "主要痛点",
+            "ps": [],
+            "lis": [
+              "资料按目录存放，只记得设备或工序的人往往不知道从哪里查起。",
+              "生产、质量、设备的资料来自不同时期，口径不一，同一个问题在不同文件里答案对不上，得靠人比对。",
+              "新人上手慢；老人知道去哪找、怎么查，但方法留在自己手里。",
+              "资料按目录存放，成员能查到什么、能用什么，很难按岗位细分。"
+            ]
+          },
+          "how": {
+            "label": "实施做法",
+            "ps": [
+              "把生产资料导入知识库。使用 SharePoint 的团队可配置目录同步。成员在获授权的知识库中提问，通过引用查看命中片段，并在权限允许时回到对应版本的原文。",
+              "这个示例选用 DeepSeek Harness。按用户组共享知识库、技能和应用，用独立的用户 Worker 执行任务。"
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "可尝试的任务",
+            "ps": [],
+            "lis": [
+              "**查工艺与设备资料**：描述问题，从已导入的资料中找相关内容，按引用核对来源。",
+              "**核对生产与质量记录**：对比不同批次的检验记录与报表，标出差异与待确认项。",
+              "**汇总生产报表**：按固定口径整理产量、良率、异常清单等周报与月报草稿。",
+              "**把一线方法做成技能**：把常用的排查与核对方法整理成 Skill，供同岗位成员复用。"
+            ]
+          },
+          "why": {
+            "label": "适合什么团队",
+            "ps": [
+              "适合生产资料版本多、需要分岗位查询的团队。可以先用一组设备手册验证检索，检查引用版本和不同岗位的授权，再逐步扩大资料范围。"
+            ],
+            "lis": []
+          }
+        }
+      }
+    ],
+    "cta": {
+      "title": "用自己团队的任务试一遍",
+      "body": "可以直接在线体验，也可以把 LinkSense 部署到自己的基础设施。",
+      "actions": [
+        {
+          "label": "在线试用",
+          "href": "https://explore.linksense.org/register",
+          "primary": true
+        },
+        {
+          "label": "自托管部署",
+          "href": "/self-hosted/",
+          "primary": false
+        }
+      ]
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Use cases | LinkSense",
+      "description": "Explore illustrative LinkSense workflows for consumer electronics, education, and manufacturing, with deployment and access patterns."
+    },
+    "crumb": {
+      "label": "Use Cases"
+    },
+    "title": "Team workflows with LinkSense",
+    "lead": "Explore three illustrative scenarios. Each shows how a team could set up its models, information, and permissions for a specific workflow.",
+    "demos": {
+      "case-01": {
+        "title": "Reconcile inventory counts",
+        "model": "Local model",
+        "attachments": ["inventory-ledger.xlsx", "warehouse-counts.csv"],
+        "question": "Check today's warehouse count against the inventory ledger. Flag mismatches by SKU for our morning stock review.",
+        "shortQuestion": "Which stock counts don't match?",
+        "activities": [
+          { "running": "Reading the inventory ledger and warehouse counts", "done": "Read both inventory files" },
+          { "running": "Comparing ledger and warehouse counts by SKU", "done": "Flagged stock discrepancies for review" }
+        ],
+        "answer": "SPK-204 is short by 8 units.",
+        "summary": "The ledger shows 120 units and the warehouse counted 112. The discrepancy is on the review list.",
+        "output": {
+          "name": "inventory-variance.csv",
+          "label": "Inventory variance",
+          "openLabel": "Open inventory variance report",
+          "badge": "8 short",
+          "detail": "SPK-204 · Review needed",
+          "table": {
+            "columns": ["SKU", "Ledger", "Counted", "Variance"],
+            "rows": [["SPK-204", 120, 112, -8]],
+            "note": "Ask the warehouse to recount SPK-204 before adjusting the ledger."
+          }
+        },
+        "caption": "Sample data · Consumer electronics"
+      },
+      "case-02": {
+        "title": "Draft a science lesson",
+        "knowledge": ["Year 7 science", "Department lesson templates"],
+        "question": "I'm teaching heat transfer to Year 7 tomorrow. Draft a 45-minute lesson using our department template, with a quick exit ticket.",
+        "shortQuestion": "Draft a lesson on heat transfer",
+        "activities": [
+          { "running": "Looking up shared objectives and the lesson template", "done": "Found the learning objectives and template" },
+          { "running": "Drafting activities and an exit ticket", "done": "Prepared a lesson plan for teacher review" }
+        ],
+        "answer": "The heat transfer lesson plan is ready.",
+        "summary": "It follows the department template and includes a demonstration, paired practice, and an exit ticket for teacher review.",
+        "output": {
+          "name": "heat-transfer-lesson.md",
+          "label": "Lesson plan draft",
+          "openLabel": "Open the heat transfer lesson plan",
+          "badge": "For review",
+          "detail": "Year 7 · 45 min",
+          "sections": [
+            { "title": "Learning goal", "text": "Distinguish conduction, convection, and radiation using everyday examples." },
+            { "title": "Lesson sequence", "text": "5 min warm-up, 10 min demonstration, 20 min paired activity, 7 min discussion, 3 min exit ticket." },
+            { "title": "Exit ticket", "text": "Give one example of each type of heat transfer and explain why it fits." }
+          ]
+        },
+        "caption": "Sample data · International education"
+      },
+      "case-03": {
+        "title": "Verify the current checklist",
+        "knowledge": ["Production manuals"],
+        "question": "Which packaging inspection checklist should Line 2 use for this batch? Cite the current revision.",
+        "shortQuestion": "Which checklist should Line 2 use?",
+        "activities": [
+          { "running": "Searching production manuals", "done": "Found the current checklist" }
+        ],
+        "answer": "Use revision 04.",
+        "summary": "It applies to current Line 2 packaging inspections and supersedes revision 03.",
+        "output": {
+          "name": "Line 2 packaging checklist.pdf",
+          "label": "Source citation",
+          "openLabel": "View source citation 1",
+          "badge": "Rev. 04",
+          "detail": "Page 6",
+          "excerpt": "Use this checklist for current packaging inspections on Line 2. Revision 04 supersedes revision 03."
+        },
+        "caption": "Sample data · Manufacturing"
+      }
+    },
+    "index": [
+      {
+        "href": "case-01",
+        "no": "Scenario 01",
+        "title": "Check pricing and stock on the intranet"
+      },
+      {
+        "href": "case-02",
+        "no": "Scenario 02",
+        "title": "Share school materials by role"
+      },
+      {
+        "href": "case-03",
+        "no": "Scenario 03",
+        "title": "Find and verify production documents"
+      }
+    ],
+    "articles": [
+      {
+        "id": "case-01",
+        "no": "Scenario 01",
+        "sector": "Consumer electronics",
+        "title": "Check pricing and stock on the intranet",
+        "facts": [
+          "Intranet deployment",
+          "Local models",
+          "Role-based access"
+        ],
+        "blocks": {
+          "team": {
+            "label": "Team",
+            "ps": [
+              "A consumer-electronics team works with pricing, promotions, sales, and inventory. The material is spread across business systems, shared documents, and spreadsheets, with different access rules by role."
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "Key pain points",
+            "ps": [],
+            "lis": [
+              "Looking up a single piece of business information means searching across several systems and files.",
+              "Discount calculations, data reconciliation, and report preparation repeat over and over — time-consuming and easy to miss things.",
+              "Sensitive data such as prices and sales must be processed on the intranet, with access limited by role."
+            ]
+          },
+          "how": {
+            "label": "Implementation",
+            "ps": [
+              "Deploy LinkSense on the intranet and connect a compatible local model. Use file imports or configured connectors and MCP tools to make the needed material available. Set knowledge-base sharing, tool accounts, and business API permissions for each role.",
+              "Package recurring lookup, calculation, and reconciliation steps as skills or apps for the team to reuse."
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "Tasks to try",
+            "ps": [],
+            "lis": [
+              "**Check promotions**: whether a product is in this month's promotion, what conditions apply, and which document the answer comes from.",
+              "**Calculate discounted prices**: apply a given price list and promotion rules, then list the basis for the calculation.",
+              "**Reconcile inventory data**: compare sales, inventory, and stock-movement tables, and flag differences and items that need human confirmation.",
+              "**Generate business reports**: weekly sales, inventory changes, and an exception list in a fixed format."
+            ]
+          },
+          "why": {
+            "label": "Who this is for",
+            "ps": [
+              "A fit for teams that need intranet deployment, scoped access, and repeatable pricing or inventory work. Start with a low-risk workflow using redacted samples to check results and permissions."
+            ],
+            "lis": []
+          }
+        }
+      },
+      {
+        "id": "case-02",
+        "no": "Scenario 02",
+        "sector": "International education",
+        "title": "Share school materials by role",
+        "facts": [
+          "Central deployment",
+          "Role-based sharing",
+          "Teacher review"
+        ],
+        "blocks": {
+          "team": {
+            "label": "Team",
+            "ps": [
+              "At an international school, teachers and administrative staff work with student records, lesson materials, event planning, grades, and growth portfolios. The work is scattered and repetitive, and student-related information must be strictly access-controlled."
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "Key pain points",
+            "ps": [],
+            "lis": [
+              "Student information has to be entered, checked, and consolidated across spreadsheets again and again.",
+              "Lesson planning, classroom activity design, and home-school event preparation lack a single place for materials and templates.",
+              "Different teachers, classes, and admin roles need different scopes of access.",
+              "Proven teaching and admin methods are hard to keep and hand over to colleagues."
+            ]
+          },
+          "how": {
+            "label": "Implementation",
+            "ps": [
+              "Deploy the workspace centrally and choose the processing environment and models for each data type. Use groups for teachers, classes, and administrators, with scoped access to knowledge bases and apps.",
+              "For tasks that involve student records, select authorized material and the configured model. Have the responsible staff review any portfolios, notices, or spreadsheets before use."
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "Tasks to try",
+            "ps": [],
+            "lis": [
+              "**Organize student records**: batch-process imported files, check for missing fields, duplicates, and format differences, and produce a list for confirmation.",
+              "**Lesson and classroom design**: draft lesson plans, tiered exercises, and classroom activities from curriculum goals, textbooks, and school templates.",
+              "**Compile growth portfolios**: assemble periodic portfolio drafts from authorized grades, activities, and teacher observations, for teachers to review.",
+              "**Prepare home-school events**: organize event plans, notices, sign-up information, and staff assignments, and generate the documents and spreadsheets needed."
+            ]
+          },
+          "why": {
+            "label": "Who this is for",
+            "ps": [
+              "A fit for schools that want to share teaching and administrative templates while controlling access to student records. Start with public templates and fictional student records."
+            ],
+            "lis": []
+          }
+        }
+      },
+      {
+        "id": "case-03",
+        "no": "Scenario 03",
+        "sector": "Manufacturing",
+        "title": "Find and verify production documents",
+        "facts": [
+          "Import and sync",
+          "Source citations",
+          "DeepSeek Harness"
+        ],
+        "blocks": {
+          "team": {
+            "label": "Team",
+            "ps": [
+              "A manufacturing team keeps process documents, equipment manuals, inspection records, and production reports in shared storage. Staff in different roles need to find the relevant material and verify the cited version."
+            ],
+            "lis": []
+          },
+          "pains": {
+            "label": "Key pain points",
+            "ps": [],
+            "lis": [
+              "Documents are organized into folders, which makes it difficult to search when you only know the equipment or process name.",
+              "Production, quality, and equipment material was written at different times and in different formats; the same question can get different answers from different files, and someone has to compare them by hand.",
+              "New hires take a long time to get up to speed; experienced staff know where to look and how to check, but that know-how stays with them.",
+              "Material is organized by folder, so what each role can look up and use is hard to control by position."
+            ]
+          },
+          "how": {
+            "label": "Implementation",
+            "ps": [
+              "Import production documents into a knowledge base. Teams using SharePoint can set up folder sync. Staff ask questions against authorized collections, inspect cited passages, and open the matching document version when access allows.",
+              "This scenario uses DeepSeek Harness. Share knowledge bases, skills, and apps by group and run tasks in isolated user workers."
+            ],
+            "lis": []
+          },
+          "tasks": {
+            "label": "Tasks to try",
+            "ps": [],
+            "lis": [
+              "**Look up process and equipment material**: describe the issue, retrieve relevant passages, and verify them against the cited source.",
+              "**Reconcile production and quality records**: compare inspection records and reports across batches and flag differences and items awaiting confirmation.",
+              "**Compile production reports**: draft weekly or monthly output, yield, and exception lists in a fixed format.",
+              "**Capture frontline methods**: package frequently used troubleshooting and checking steps as skills for colleagues in the same role."
+            ]
+          },
+          "why": {
+            "label": "Who this is for",
+            "ps": [
+              "A fit for teams that need role-specific access to production documents with multiple revisions. Start with a set of equipment manuals to verify retrieval, cited versions, and role permissions before adding more material."
+            ],
+            "lis": []
+          }
+        }
+      }
+    ],
+    "cta": {
+      "title": "Try one of these workflows",
+      "body": "Start with your team’s own task in a hosted workspace or on your infrastructure.",
+      "actions": [
+        {
+          "label": "Try LinkSense",
+          "href": "https://explore.linksense.org/register",
+          "primary": true
+        },
+        {
+          "label": "Self-host",
+          "href": "/self-hosted/",
+          "primary": false
+        }
+      ]
+    }
+  }
+}

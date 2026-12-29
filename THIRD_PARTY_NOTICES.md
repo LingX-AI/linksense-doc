@@ -16,6 +16,8 @@ Plus Jakarta Sans (Copyright 2020 The Plus Jakarta Sans Project Authors) and Spl
 
 Newsreader (Copyright 2020 The Newsreader Project Authors) is bundled in `src/fonts/` under the SIL Open Font License 1.1 for the marketing site’s display headings. The license text is retained in [licenses/newsreader.OFL.txt](licenses/newsreader.OFL.txt).
 
+The homepage player's controls use Media Chrome and its React adapter. The original notices are retained in [public/licenses/media-chrome.MIT.txt](public/licenses/media-chrome.MIT.txt) and [public/licenses/ce-la-react.BSD-3-Clause.txt](public/licenses/ce-la-react.BSD-3-Clause.txt).
+
 The marketing site layout references the public design patterns of [deerflow.tech](https://deerflow.tech/) (numbered sections, serif display headings, diagram panels). No DeerFlow text, logos, imagery, or code were copied.
 
 LinkSense text, documentation, logos, screenshots, connectors, and video assets remain the property of their respective rights holders. Their inclusion does not relicense them under the upstream MIT or CC0 licenses. No New API logos, partner logos, adoption statistics, documentation prose, or product recordings were imported.

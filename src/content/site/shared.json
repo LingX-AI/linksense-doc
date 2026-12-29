@@ -1,0 +1,230 @@
+{
+  "zh": {
+    "nav": {
+      "links": [
+        {
+          "label": "功能",
+          "href": "/features/"
+        },
+        {
+          "label": "实践案例",
+          "href": "/cases/"
+        },
+        {
+          "label": "自托管",
+          "href": "/self-hosted/"
+        },
+        {
+          "label": "文档",
+          "href": "/doc/zh-CN/"
+        }
+      ],
+      "contact": {
+        "label": "联系我们",
+        "href": "/contact/"
+      },
+      "star": {
+        "label": "GitHub",
+        "href": "https://github.com/LingX-AI/LinkSense"
+      },
+      "try": {
+        "label": "在线试用",
+        "href": "https://explore.linksense.org/register"
+      }
+    },
+    "footer": {
+      "about": "面向团队的开源 AI 工作空间，可部署在自有基础设施上。",
+      "columns": [
+        {
+          "title": "产品",
+          "links": [
+            {
+              "label": "功能",
+              "href": "/features/"
+            },
+            {
+              "label": "实践案例",
+              "href": "/cases/"
+            },
+            {
+              "label": "自托管",
+              "href": "/self-hosted/"
+            }
+          ]
+        },
+        {
+          "title": "资源",
+          "links": [
+            {
+              "label": "文档",
+              "href": "/doc/zh-CN/"
+            },
+            {
+              "label": "部署文档",
+              "href": "/doc/zh-CN/deploy/"
+            },
+            {
+              "label": "开发文档",
+              "href": "/doc/zh-CN/deploy/development/"
+            },
+            {
+              "label": "在线体验",
+              "href": "https://explore.linksense.org/register"
+            },
+            {
+              "label": "GitHub 仓库",
+              "href": "https://github.com/LingX-AI/LinkSense"
+            },
+            {
+              "label": "中文 README",
+              "href": "https://github.com/LingX-AI/LinkSense/blob/main/README.zh-CN.md"
+            },
+            {
+              "label": "联系我们与定制开发",
+              "href": "/contact/"
+            }
+          ]
+        },
+        {
+          "title": "社区",
+          "links": [
+            {
+              "label": "GitHub Discussions",
+              "href": "https://github.com/LingX-AI/LinkSense/discussions"
+            },
+            {
+              "label": "Discord",
+              "href": "https://discord.gg/NBQYnaDWuD"
+            },
+            {
+              "label": "X / Twitter",
+              "href": "https://x.com/LinkSense_OSS"
+            },
+            {
+              "label": "hello@linksense.org",
+              "href": "mailto:hello@linksense.org"
+            }
+          ]
+        }
+      ],
+      "bottom": [
+        "© 2026 LinkSense · 开源、可自托管。",
+        "LinkSense 自有代码采用 CPAL-1.0 · 上游 Codex 运行时采用 Apache-2.0"
+      ]
+    }
+  },
+  "en": {
+    "nav": {
+      "links": [
+        {
+          "label": "Features",
+          "href": "/features/"
+        },
+        {
+          "label": "Use Cases",
+          "href": "/cases/"
+        },
+        {
+          "label": "Self-host",
+          "href": "/self-hosted/"
+        },
+        {
+          "label": "Docs",
+          "href": "/doc/"
+        }
+      ],
+      "contact": {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      "star": {
+        "label": "GitHub",
+        "href": "https://github.com/LingX-AI/LinkSense"
+      },
+      "try": {
+        "label": "Try LinkSense",
+        "href": "https://explore.linksense.org/register"
+      }
+    },
+    "footer": {
+      "about": "An open-source AI workspace for your team, on infrastructure you control.",
+      "columns": [
+        {
+          "title": "Product",
+          "links": [
+            {
+              "label": "Features",
+              "href": "/features/"
+            },
+            {
+              "label": "Use Cases",
+              "href": "/cases/"
+            },
+            {
+              "label": "Self-host",
+              "href": "/self-hosted/"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "Docs",
+              "href": "/doc/"
+            },
+            {
+              "label": "Deployment docs",
+              "href": "/doc/deploy/"
+            },
+            {
+              "label": "Developer docs",
+              "href": "/doc/deploy/development/"
+            },
+            {
+              "label": "Hosted demo",
+              "href": "https://explore.linksense.org/register"
+            },
+            {
+              "label": "GitHub repository",
+              "href": "https://github.com/LingX-AI/LinkSense"
+            },
+            {
+              "label": "README (中文)",
+              "href": "https://github.com/LingX-AI/LinkSense/blob/main/README.zh-CN.md"
+            },
+            {
+              "label": "Contact & custom development",
+              "href": "/contact/"
+            }
+          ]
+        },
+        {
+          "title": "Community",
+          "links": [
+            {
+              "label": "GitHub Discussions",
+              "href": "https://github.com/LingX-AI/LinkSense/discussions"
+            },
+            {
+              "label": "Discord",
+              "href": "https://discord.gg/NBQYnaDWuD"
+            },
+            {
+              "label": "X / Twitter",
+              "href": "https://x.com/LinkSense_OSS"
+            },
+            {
+              "label": "hello@linksense.org",
+              "href": "mailto:hello@linksense.org"
+            }
+          ]
+        }
+      ],
+      "bottom": [
+        "© 2026 LinkSense · Open source, self-hostable.",
+        "LinkSense-owned code is licensed under CPAL-1.0 · Upstream Codex runtime under Apache-2.0"
+      ]
+    }
+  }
+}

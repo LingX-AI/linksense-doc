@@ -1,8 +1,13 @@
-import { HostingPage } from '@/components/marketing/detail-pages'
-import { marketingMetadata } from '@/lib/marketing/metadata'
+import { SelfHostPage } from '@/components/site/self-host-page'
+import { SiteShell } from '@/components/site/site-shell'
+import { sitePageMetadata } from '@/lib/site'
 
-export const metadata = marketingMetadata('en', 'hosting')
+export const metadata = sitePageMetadata('selfHost')
 
 export default function Page() {
-  return <HostingPage />
+  return (
+    <SiteShell page="selfHost">
+      <SelfHostPage />
+    </SiteShell>
+  )
 }

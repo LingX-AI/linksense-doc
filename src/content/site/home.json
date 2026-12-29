@@ -1,0 +1,1930 @@
+{
+  "zh": {
+    "meta": {
+      "title": "LinkSense | 可自托管的开源 AI 工作空间",
+      "description": "接入自己的模型、知识库和工具，运行 AI 任务并共享工作流程。可直接在线试用，也可部署到自己的基础设施。"
+    },
+    "hero": {
+      "title": [
+        "开源 AI 工作空间",
+        "支持自托管"
+      ],
+      "lead": "接入团队的模型、知识库和业务工具，运行 AI 任务、复用工作流程，并按成员和用户组管理访问权限。",
+      "actions": [
+        {
+          "label": "在线试用",
+          "href": "https://explore.linksense.org/register",
+          "primary": true
+        },
+        {
+          "label": "自托管部署",
+          "href": "/self-hosted/",
+          "primary": false
+        }
+      ],
+      "videoCaption": "LinkSense 产品演示",
+      "releaseReview": {
+        "title": "发布就绪评审",
+        "newTask": "新任务",
+        "expandSidebar": "展开侧栏",
+        "collapseSidebar": "收起侧栏",
+        "workspace": "工作区",
+        "automations": "自动化",
+        "appsTools": "应用与工具",
+        "resourceLibrary": "资料库",
+        "projects": "项目",
+        "noProjects": "暂无项目",
+        "recent": "最近",
+        "greeting": "你好，Eli",
+        "welcome": "我们一起在 LinkSense 中做些什么？",
+        "welcomeHint": "你的 AI 伙伴，助你处理知识、分析与日常工作。",
+        "starterTasks": [
+          { "label": "分析一份文件", "detail": "提炼重点、风险与待办" },
+          { "label": "查询内部知识", "detail": "基于知识库回答并标注来源" },
+          { "label": "分析表格数据", "detail": "发现趋势、异常并生成图表" },
+          { "label": "制作工作成果", "detail": "生成方案、报告或演示文稿" }
+        ],
+        "prompt": "这周四能发版吗？对照发布清单看一下预发布检查结果，找出阻塞项，写一份带依据的交接简报。",
+        "masking": {
+          "title": "隐私脱敏",
+          "count": "已替换 1 个邮箱",
+          "modelInput": "staging-checks.csv · 发给模型的脱敏片段"
+        },
+        "placeholder": "描述你希望 LinkSense 完成的任务…",
+        "model": "工作区模型",
+        "effort": "中",
+        "run": "运行示例",
+        "running": "执行中…",
+        "replay": "重播",
+        "pause": "暂停演示",
+        "resume": "继续演示",
+        "elapsed": "用时 {seconds} 秒",
+        "complete": "评审完成，可打开发布简报。",
+        "openSessionRail": "打开会话侧栏",
+        "closeSessionRail": "关闭会话侧栏",
+        "context": "上下文",
+        "changes": "变更",
+        "noChanges": "暂无变更",
+        "sources": "来源",
+        "noSources": "暂无来源",
+        "outputFiles": "输出文件",
+        "noOutput": "暂无输出文件",
+        "activity": [
+          "读取 staging-checks.csv",
+          "检索团队知识库 · 发布清单 §3",
+          "写入 release-readiness.md"
+        ],
+        "closePreview": "关闭预览",
+        "download": "下载发布简报",
+        "checkColumn": "检查项",
+        "resultColumn": "结果",
+        "ownerColumn": "负责人",
+        "checks": [
+          { "label": "冒烟测试", "result": "通过", "owner": "测试团队" },
+          { "label": "数据库迁移验证", "result": "通过", "owner": "数据平台" }
+        ],
+        "rollbackCheck": { "label": "回滚演练", "result": "无记录" },
+        "checklist": "发布清单",
+        "knowledge": "团队知识库",
+        "citation": "发布清单 · §3",
+        "rule": "批准发布前，必须完成一次预发布环境的回滚演练并记录结果。",
+        "recommendation": "暂缓发布，等待复核",
+        "blocker": "回滚演练尚未完成",
+        "evidence": "预发布检查表中尚无演练记录。发布清单要求在批准前完成并记录演练。",
+        "nextStepLabel": "下一步",
+        "nextStep": "请发布负责人完成回滚演练并补充结果。",
+        "caption": "示例数据",
+        "watchDemo": "观看产品演示"
+      }
+    },
+    "trial": {
+      "label": "从提出需求到交付成果",
+      "steps": [
+        {
+          "n": "1",
+          "title": "补充任务资料",
+          "text": "上传文件，或使用团队已共享给你的知识库和工具。"
+        },
+        {
+          "n": "2",
+          "title": "运行一个任务",
+          "text": "让 Agent 比较方案、分析表格，或起草一份文档。"
+        },
+        {
+          "n": "3",
+          "title": "检查并复用",
+          "text": "检查任务产物，把有效的方法保存成可复用的技能或应用。"
+        }
+      ]
+    },
+    "problem": {
+      "label": "企业落地",
+      "title": [
+        {
+          "t": "团队使用 AI 时遇到的四个难题",
+          "a": false
+        }
+      ],
+      "lead": "从个人试用走向团队协作，需要明确谁能用什么工具、数据在哪处理、日常运维怎么做。",
+      "cards": [
+        {
+          "n": "01",
+          "title": "代码难审查",
+          "bullets": [
+            "关键的数据处理和权限校验难以独立核查。",
+            "接入内部系统、调整审批或权限，往往要等厂商排期。"
+          ]
+        },
+        {
+          "n": "02",
+          "title": "工具与账号分散",
+          "bullets": [
+            "员工各自使用 AI 工具，企业难以统一账号、凭据与用量。",
+            "人员变动后，难以追踪授权并及时收回。"
+          ]
+        },
+        {
+          "n": "03",
+          "title": "基础设施难适配",
+          "bullets": [
+            "现有的私有云、本地模型和已采购服务难以复用。",
+            "模型、订阅与运维费用分散，难以按实际需求调整。"
+          ]
+        },
+        {
+          "n": "04",
+          "title": "敏感数据难控",
+          "bullets": [
+            "同一份资料可能同时包含公开数据和客户、财务信息。",
+            "逐项判断可否外发，容易漏掉敏感内容。"
+          ]
+        }
+      ],
+      "note": {
+        "sub": "把 AI 接进组织的数据、业务和治理",
+        "label": "了解 LinkSense 的做法",
+        "href": "/#why"
+      }
+    },
+    "why": {
+      "cards": [
+        {
+          "n": "01",
+          "title": "执行任务并生成文件",
+          "body": "用 Agent 分析数据、起草文档，生成可供审阅和分享的表格或幻灯片。"
+        },
+        {
+          "n": "02",
+          "title": "从内部资料中查找答案",
+          "body": "使用内置知识库检索内部文档，并通过引用查看原文。"
+        },
+        {
+          "n": "03",
+          "title": "接入模型和业务工具",
+          "body": "在五种 Agent 运行时中选择，接入云端或本地模型，并通过 MCP 使用已授权的工具。"
+        },
+        {
+          "n": "04",
+          "title": "共享可复用的工作流程",
+          "body": "把有效的方法保存成技能、插件或应用，按需要共享给成员或用户组。"
+        },
+        {
+          "n": "05",
+          "title": "管理团队权限和用量",
+          "body": "配置角色和额度，通过授权连接使用工具，并在审计记录中查看活动。"
+        },
+        {
+          "n": "06",
+          "title": "部署在自己的基础设施",
+          "body": "用 Docker 安装到自有服务器或私有云。使用云端模型 API 起步时无需 GPU。"
+        }
+      ],
+      "eco": {
+        "label": "开放生态",
+        "title": [
+          {
+            "t": "不换技术栈，",
+            "a": false
+          },
+          {
+            "t": "六层生态直接接入。",
+            "a": true
+          }
+        ],
+        "body": "底层是部署与身份，中间层是模型、数据与知识，上层是团队已在用的渠道，都按现有体系接入。",
+        "groups": [
+          {
+            "n": "01",
+            "name": "消息与协作渠道",
+            "desc": "在团队已在用的渠道里发起任务",
+            "logos": [
+              {
+                "name": "WeChat",
+                "href": "https://www.weixin.qq.com",
+                "logo": "/site/logos/wechat.svg"
+              },
+              {
+                "name": "Feishu",
+                "href": "https://www.feishu.cn",
+                "logo": "/site/logos/feishu.svg"
+              },
+              {
+                "name": "DingTalk",
+                "href": "https://www.dingtalk.com",
+                "logo": "/site/logos/dingtalk.svg"
+              },
+              {
+                "name": "WeCom",
+                "href": "https://work.weixin.qq.com",
+                "logo": "/site/logos/wecom.svg"
+              },
+              {
+                "name": "Microsoft Teams",
+                "href": "https://www.microsoft.com/microsoft-teams",
+                "logo": "/site/logos/microsoftteams.svg"
+              }
+            ]
+          },
+          {
+            "n": "02",
+            "name": "模型与 Agent",
+            "desc": "云端、本地与 5 种 Agent 运行时",
+            "logos": [
+              {
+                "name": "OpenAI",
+                "href": "https://openai.com",
+                "logo": "/site/logos/openai.svg"
+              },
+              {
+                "name": "Claude",
+                "href": "https://www.anthropic.com",
+                "logo": "/site/logos/claude.svg"
+              },
+              {
+                "name": "DeepSeek",
+                "href": "https://www.deepseek.com",
+                "logo": "/site/logos/deepseek.svg"
+              },
+              {
+                "name": "Google Gemini",
+                "href": "https://gemini.google.com",
+                "logo": "/site/logos/googlegemini.svg"
+              },
+              {
+                "name": "Meta",
+                "href": "https://ai.meta.com",
+                "logo": "/site/logos/meta.svg"
+              },
+              {
+                "name": "Qwen",
+                "href": "https://qwenlm.github.io",
+                "logo": "/site/logos/qwen.svg"
+              },
+              {
+                "name": "Mistral AI",
+                "href": "https://mistral.ai",
+                "logo": "/site/logos/mistralai.svg"
+              },
+              {
+                "name": "Ollama",
+                "href": "https://ollama.com",
+                "logo": "/site/logos/ollama.svg"
+              },
+              {
+                "name": "Vercel AI SDK",
+                "href": "https://vercel.com/ai-sdk",
+                "logo": "/site/logos/vercel.svg"
+              }
+            ]
+          },
+          {
+            "n": "03",
+            "name": "知识与办公套件",
+            "desc": "内置连接器：文档、邮件与网盘",
+            "logos": [
+              {
+                "name": "OneDrive",
+                "href": "https://www.microsoft.com/microsoft-365/onedrive",
+                "logo": "/site/logos/onedrive.svg"
+              },
+              {
+                "name": "SharePoint",
+                "href": "https://www.microsoft.com/microsoft-365/sharepoint",
+                "logo": "/site/logos/microsoftsharepoint.svg"
+              },
+              {
+                "name": "Google Docs",
+                "href": "https://workspace.google.com/products/docs/",
+                "logo": "/site/logos/googledocs.svg"
+              },
+              {
+                "name": "Gmail",
+                "href": "https://mail.google.com",
+                "logo": "/site/logos/gmail.svg"
+              },
+              {
+                "name": "Outlook",
+                "href": "https://www.microsoft.com/microsoft-365/outlook",
+                "logo": "/site/logos/microsoftoutlook.svg"
+              }
+            ]
+          },
+          {
+            "n": "04",
+            "name": "业务系统与数据",
+            "desc": "通过 MCP 接入的典型系统",
+            "logos": [
+              {
+                "name": "Salesforce",
+                "href": "https://www.salesforce.com",
+                "logo": "/site/logos/salesforce.svg"
+              },
+              {
+                "name": "SAP",
+                "href": "https://www.sap.com",
+                "logo": "/site/logos/sap.svg"
+              },
+              {
+                "name": "HubSpot",
+                "href": "https://www.hubspot.com",
+                "logo": "/site/logos/hubspot.svg"
+              },
+              {
+                "name": "Jira",
+                "href": "https://www.atlassian.com/software/jira",
+                "logo": "/site/logos/jira.svg"
+              },
+              {
+                "name": "PostgreSQL",
+                "href": "https://www.postgresql.org",
+                "logo": "/site/logos/postgresql.svg"
+              },
+              {
+                "name": "MySQL",
+                "href": "https://www.mysql.com",
+                "logo": "/site/logos/mysql.svg"
+              },
+              {
+                "name": "MongoDB",
+                "href": "https://www.mongodb.com",
+                "logo": "/site/logos/mongodb.svg"
+              },
+              {
+                "name": "Snowflake",
+                "href": "https://www.snowflake.com",
+                "logo": "/site/logos/snowflake.svg"
+              }
+            ]
+          },
+          {
+            "n": "05",
+            "name": "身份与凭据",
+            "desc": "OIDC、SAML 2.0 与第三方登录",
+            "logos": [
+              {
+                "name": "Okta",
+                "href": "https://www.okta.com",
+                "logo": "/site/logos/okta.svg"
+              },
+              {
+                "name": "Microsoft Entra ID",
+                "href": "https://www.microsoft.com/security/business/microsoft-entra-id",
+                "logo": "/site/logos/microsoft.svg"
+              },
+              {
+                "name": "Auth0",
+                "href": "https://auth0.com",
+                "logo": "/site/logos/auth0.svg"
+              },
+              {
+                "name": "GitHub",
+                "href": "https://github.com",
+                "logo": "/site/logos/github.svg"
+              },
+              {
+                "name": "Google Workspace",
+                "href": "https://workspace.google.com",
+                "logo": "/site/logos/google.svg"
+              }
+            ]
+          },
+          {
+            "n": "06",
+            "name": "部署与基础设施",
+            "desc": "自有服务器或私有云",
+            "logos": [
+              {
+                "name": "Docker",
+                "href": "https://www.docker.com",
+                "logo": "/site/logos/docker.svg"
+              },
+              {
+                "name": "Amazon AWS",
+                "href": "https://aws.amazon.com",
+                "logo": "/site/logos/amazonaws.svg"
+              },
+              {
+                "name": "Microsoft Azure",
+                "href": "https://azure.microsoft.com",
+                "logo": "/site/logos/microsoftazure.svg"
+              },
+              {
+                "name": "Google Cloud",
+                "href": "https://cloud.google.com",
+                "logo": "/site/logos/googlecloud.svg"
+              },
+              {
+                "name": "Alibaba Cloud",
+                "href": "https://www.alibabacloud.com",
+                "logo": "/site/logos/alibabacloud.svg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cases": {
+      "label": "实践案例",
+      "title": [
+        {
+          "t": "团队可以用 LinkSense 做什么",
+          "a": false
+        }
+      ],
+      "all": {
+        "label": "查看全部案例",
+        "href": "/cases/"
+      },
+      "lead": "三个示例场景，展示团队如何配置模型、资料和访问权限，并把这些配置用到日常工作中。",
+      "cards": [
+        {
+          "href": "/cases/#case-01",
+          "sector": "消费电子",
+          "title": "在内网核对价格与库存",
+          "summary": "接入本地模型，在内网查询促销信息并核对库存。",
+          "more": "阅读实践案例"
+        },
+        {
+          "href": "/cases/#case-02",
+          "sector": "国际学校",
+          "title": "按岗位共享教学资料",
+          "summary": "在同一个工作空间内，分别向教师和行政团队共享适用资料。",
+          "more": "阅读实践案例"
+        },
+        {
+          "href": "/cases/#case-03",
+          "sector": "制造业",
+          "title": "用知识库查找生产资料",
+          "summary": "检索生产记录和设备手册，按回答中的引用核对依据。",
+          "more": "阅读实践案例"
+        }
+      ],
+      "invite": {
+        "title": "分享你的真实实践",
+        "body": "已经在团队里用过 LinkSense？欢迎交流你做过的场景。",
+        "cta": {
+          "label": "分享你的实践",
+          "href": "/contact/#reach-us"
+        }
+      }
+    },
+    "journey": {
+      "label": "落地路径",
+      "title": [
+        {
+          "t": "管理员先搭好，成员再用起来。",
+          "a": false
+        }
+      ],
+      "lead": "管理员先配好部署、模型、知识库、技能与成员（01–05），成员再完成任务、把成果分享给团队、放进现有系统和渠道（06–09）。",
+      "more": {
+        "label": "查看全部能力",
+        "href": "/features/"
+      },
+      "phases": [
+        {
+          "role": "管理员",
+          "icon": "admin",
+          "title": "先把工作空间搭起来",
+          "sub": "部署 → 模型 → 知识库 → 技能与应用 → 成员与权限",
+          "steps": [
+            {
+              "n": "01",
+              "title": "部署上线",
+              "desc": "一条命令，选 Core 或 Full。"
+            },
+            {
+              "n": "02",
+              "title": "接入模型与 Agent",
+              "desc": "云端或本地模型，按用途分配。"
+            },
+            {
+              "n": "03",
+              "title": "建设知识库",
+              "desc": "接数据源、建库、分权限。"
+            },
+            {
+              "n": "04",
+              "title": "安装技能与应用",
+              "desc": "导入、审核、上架应用中心。"
+            },
+            {
+              "n": "05",
+              "title": "配置成员与权限",
+              "desc": "用户组、角色、额度、登录。"
+            }
+          ]
+        },
+        {
+          "role": "成员",
+          "icon": "member",
+          "title": "用起来，让做法能复用",
+          "sub": "完成任务 → 做成团队能复用的应用 → 放进现有系统和渠道",
+          "steps": [
+            {
+              "n": "06",
+              "title": "完成一个任务",
+              "desc": "说清目标，拿到能直接用的成果。"
+            },
+            {
+              "n": "07",
+              "title": "做成 Skill 与插件",
+              "desc": "把验证过的方法留下来。"
+            },
+            {
+              "n": "08",
+              "title": "组装应用并发布",
+              "desc": "组合成应用，审核后共享。"
+            },
+            {
+              "n": "09",
+              "title": "嵌入现有系统",
+              "desc": "嵌进企业门户，或从聊天工具里发起。"
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "heading": "一条命令，装进你自己的服务器",
+          "lead": "用 Docker 部署在自有服务器或私有云。Core 与 Full 是两种部署配置，不是免费版和付费版。",
+          "items": [
+            {
+              "n": "1",
+              "text": "用现有服务器搭配云端模型就能起步，不用先买 GPU；之后需要把敏感请求分流到本地时，再接本地模型。"
+            },
+            {
+              "n": "2",
+              "text": "选 Core（4 vCPU · 8 GiB）或 Full——后者多一个内置知识库服务（8 vCPU · 10 GiB）。同一套代码，安装时选。"
+            },
+            {
+              "n": "3",
+              "text": "部署、升级与开发文档全部公开，可以自己审、自己改、自己做二次开发。"
+            }
+          ],
+          "art": {
+            "label": "产出物",
+            "title": "自己的部署",
+            "sub": "跑在自有服务器或私有云上",
+            "desc": "装好之后，这是一个由你掌控的工作空间：服务器、数据、模型连接都在你手里。",
+            "rows": [
+              {
+                "k": "运行",
+                "v": "自有服务器或私有云 · Docker"
+              },
+              {
+                "k": "数据",
+                "v": "留在你的基础设施里，外部调用按配置发起"
+              },
+              {
+                "k": "升级",
+                "v": "升级文档公开，代码可自行修改与扩展"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "先选 Agent 运行时，再接模型",
+          "lead": "云端和自托管模型在一个地方配置：日常工作用云端模型，敏感请求按策略分流到本地模型。",
+          "items": [
+            {
+              "n": "1",
+              "text": "每个模型渠道配 Base URL、API Key、模型 ID、上下文长度、推理强度与价格；兼容 Responses 与 Chat Completions 协议。"
+            },
+            {
+              "n": "2",
+              "text": "按用途指定模型：对话、任务命名、记忆提取、Embedding、Reranker、文档图片理解。"
+            },
+            {
+              "n": "3",
+              "text": "新任务的默认 Agent 从 Codex、Pi、DeepSeek Harness、Claude Agent、AI SDK 里选，运行时版本可单独更新。"
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/agent-harness.png",
+            "alt": "LinkSense 管理后台：默认 Agent 选择"
+          }
+        },
+        {
+          "heading": "接入组织资料，按权限可查、可核对",
+          "lead": "管理员接入知识库数据源；成员在授权范围内建库、上传文档或同步文件夹，回答都带可核对的引用。",
+          "items": [
+            {
+              "n": "1",
+              "text": "管理员在后台配置知识库数据源（如 SharePoint），按最小权限申请目录读取授权，再同步文档。"
+            },
+            {
+              "n": "2",
+              "text": "成员上传文档或同步文件夹建知识库，也可以用别人共享的；检索始终限定在权限范围内。"
+            },
+            {
+              "n": "3",
+              "text": "回答附带来源引用，回到原文就能核对。"
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/knowledge.png",
+            "alt": "LinkSense 管理后台：知识库数据源"
+          }
+        },
+        {
+          "heading": "安装技能、插件和应用，审核后上架",
+          "lead": "导入现成的 Skill 与插件包，或审核成员提交的成果后放进应用中心，按用户或用户组共享。",
+          "items": [
+            {
+              "n": "1",
+              "text": "在插件中心安装、启用、更新 Skill 与插件，也能直接导入 SKILL.md 或 Skill / Plugin ZIP 包。"
+            },
+            {
+              "n": "2",
+              "text": "审核成员提交的每一次发布：Manifest、技能正文、文件列表、内容哈希、外部访问声明，每个新版本单独审核。"
+            },
+            {
+              "n": "3",
+              "text": "通过后进入应用中心，按用户或用户组共享；随时可以撤回、上下架或风险停用。凭据由平台加密托管。"
+            }
+          ],
+          "art": {
+            "label": "产出物",
+            "title": "插件中心 · 应用中心",
+            "sub": "安装 · 审核 · 共享",
+            "desc": "技能、插件、应用从安装到上架，都在同一条治理链路里。",
+            "rows": [
+              {
+                "k": "安装",
+                "v": "Skill · 插件 · 应用；支持 SKILL.md / ZIP 导入"
+              },
+              {
+                "k": "审核",
+                "v": "Manifest · 正文 · 文件列表 · 内容哈希 · 外部访问声明"
+              },
+              {
+                "k": "共享",
+                "v": "按用户 / 用户组授权；撤回 · 上下架 · 风险停用"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "配置成员、角色和额度，管理权限与内容访问分开",
+          "lead": "一个后台管理用户与用户组、角色权限、模型额度与用量；管理员身份本身不能查看成员的任务正文。",
+          "items": [
+            {
+              "n": "1",
+              "text": "邀请成员、划分用户组，按「普通用户 / 管理员」的权限矩阵分配能力。"
+            },
+            {
+              "n": "2",
+              "text": "设置成员额度，按模型、用途、应用、用户或用户组查看用量与估算费用。"
+            },
+            {
+              "n": "3",
+              "text": "支持 OIDC / SAML 2.0 与第三方登录；管理员权限和内容访问权限分开，操作留有审计记录。"
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/users-permissions.png",
+            "alt": "LinkSense 管理后台：角色与权限"
+          }
+        },
+        {
+          "heading": "从一件真实的工作开始",
+          "lead": "在对话里说清目标，Agent 把活干完并交付文件。",
+          "items": [
+            {
+              "n": "1",
+              "text": "浏览网页、执行代码、分析数据，交付文档、表格、演示稿、图片或交互应用。"
+            },
+            {
+              "n": "2",
+              "text": "在预览里选中位置补充要求，多条修改意见可以攒起来一起提交。"
+            },
+            {
+              "n": "3",
+              "text": "可以先用计划模式确认方案，也可以设成定时任务按周期跑。"
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/chat.png",
+            "alt": "LinkSense 对话工作空间"
+          }
+        },
+        {
+          "heading": "把做对一次的方法做成 Skill 与插件",
+          "lead": "把一次做对的方法写成 Skill，配上工具打包成插件，下次一句话就能调用。",
+          "items": [
+            {
+              "n": "1",
+              "text": "把提示词、脚本、模板和参考资料整理成 SKILL.md，或导入现成的 Skill / Plugin ZIP 包；也可以让 Agent 先生成技能包，检查后再装。"
+            },
+            {
+              "n": "2",
+              "text": "支持安装、启用、停用、更新、卸载与导出完整技能包；更新前能看到文件变化和风险提示。"
+            },
+            {
+              "n": "3",
+              "text": "把相关技能与 MCP 工具打包成插件（Streamable HTTP 或 STDIO 服务器）；凭据由平台加密托管，成员通过授权连接使用，拿不到密钥。"
+            }
+          ],
+          "art": {
+            "label": "产出物",
+            "title": "SKILL.md → 插件包",
+            "sub": "先固化方法，再配上工具",
+            "desc": "方法固化成技能，配上工具与授权，就成了能分发的插件包。",
+            "rows": [
+              {
+                "k": "Skill",
+                "v": "提示词 · 脚本 · 模板 · 参考资料"
+              },
+              {
+                "k": "插件",
+                "v": "相关技能 + MCP 工具 + 配置"
+              },
+              {
+                "k": "凭据",
+                "v": "平台加密托管，授权使用，不持有密钥"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "组装成应用，审核后进应用中心",
+          "lead": "把模型、指令、插件、知识库和 MCP 组合成一个入口，管理员审核后按范围共享给团队。",
+          "items": [
+            {
+              "n": "1",
+              "text": "把模型、固定指令、插件、Skills、知识库与 MCP 组合成应用；也能用对话开发交互式应用，点预览就能改，错误日志在同一个界面看。"
+            },
+            {
+              "n": "2",
+              "text": "提交时生成不可变的发布快照。管理员审核 Manifest、技能正文、文件列表、内容哈希与外部访问声明，每个新版本单独审。"
+            },
+            {
+              "n": "3",
+              "text": "通过后进入应用中心，按用户或用户组共享；可以撤回、上下架、风险停用，发布和治理记录都留着。"
+            }
+          ],
+          "art": {
+            "label": "产出物",
+            "title": "应用 · 应用中心",
+            "sub": "组装 · 审核 · 共享",
+            "desc": "一个人调好的组合，经审核就成了组织可按范围复用的入口。",
+            "rows": [
+              {
+                "k": "组装",
+                "v": "模型 · 指令 · 插件 · Skills · 知识库 · MCP"
+              },
+              {
+                "k": "审核",
+                "v": "不可变快照 · Manifest · 内容哈希 · 外部访问声明"
+              },
+              {
+                "k": "共享",
+                "v": "按用户 / 用户组授权；撤回 · 上下架 · 风险停用 · 记录留存"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "嵌进员工在用的系统和渠道",
+          "lead": "把应用嵌进企业门户或业务系统，从聊天工具里发起任务，也可以做成公开问答或小站点。",
+          "items": [
+            {
+              "n": "1",
+              "text": "用 iframe 把应用嵌进企业门户或业务系统；业务后端用 App ID / App Secret 换一次性 ticket，给已登录用户建立应用会话。"
+            },
+            {
+              "n": "2",
+              "text": "从微信、飞书、钉钉、企业微信、Microsoft Teams 发起任务，完整过程和成果文件回 Web 看。"
+            },
+            {
+              "n": "3",
+              "text": "也可以把知识库、模型、指令与 Skills 组合成公开问答应用，或发布小站点用链接分享。"
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/tools-apps.png",
+            "alt": "LinkSense 连接器与工具页面"
+          }
+        }
+      ]
+    },
+    "deploy": {
+      "label": "立即部署",
+      "title": "用 Docker 自托管",
+      "body": "在装有 Docker 的 Linux 或 macOS 主机上安装。Core 提供工作空间，Full 额外提供内置的文档解析、索引和检索。",
+      "terminal": {
+        "barTitle": "install.sh — Linux / macOS + Docker",
+        "cmd": "curl -fsSL https://linksense.org/manager/install.sh | sh",
+        "comment": "# 在终端安装器里选 Core 或 Full",
+        "copy": "复制命令",
+        "copied": "已复制"
+      },
+      "action": {
+        "label": "对比 Core 与 Full",
+        "href": "/self-hosted/"
+      }
+    },
+    "openSource": {
+      "title": [
+        { "t": "我们热爱", "a": false },
+        { "t": "开源。", "a": true }
+      ],
+      "body": "LinkSense 自有代码采用 CPAL-1.0 开源协议。欢迎查看源码、反馈问题或参与贡献。",
+      "action": "在 GitHub 上查看"
+    },
+    "faq": {
+      "label": "常见问题",
+      "title": [
+        {
+          "t": "部署与试用常见问题",
+          "a": false
+        }
+      ],
+      "lead": "可在[功能清单](/features/)中查看具体能力。",
+      "items": [
+        {
+          "q": "可以先试用再部署吗？",
+          "a": "可以。先在在线工作空间运行一个示例任务。需要评估自己的模型端点、工具和访问策略时，再进行自托管部署。"
+        },
+        {
+          "q": "支持哪些模型和 Agent 运行时？",
+          "a": "可以接入云端模型 API 或兼容的自建端点。运行时可选 Codex、Pi、DeepSeek Harness、Claude Agent 和 AI SDK。"
+        },
+        {
+          "q": "自托管时，哪些数据会离开基础设施？",
+          "a": "工作空间运行在你自己的基础设施上。调用外部模型、连接器或 MCP 工具时，对方会收到调用发送的数据。请按部署要求检查外部连接与出站网络配置。"
+        },
+        {
+          "q": "部署需要 GPU 吗？",
+          "a": "使用云端模型 API 时，部署 LinkSense 不需要 GPU。如果要在自有硬件上做本地推理，请单独规划推理资源。"
+        },
+        {
+          "q": "Core 和 Full 有什么区别？",
+          "a": "两者运行同一套 LinkSense 代码。Full 额外提供内置知识库，可解析、索引和检索文档。只需要工作空间和团队管理时，可以先选 Core。"
+        },
+        {
+          "q": "包含哪些团队治理能力？",
+          "a": "角色和权限、凭据保护、用量额度、审计记录和用户级执行隔离都在开源代码中。"
+        }
+      ]
+    },
+    "services": {
+      "label": "落地服务",
+      "title": [
+        {
+          "t": "从试用到上线，我们帮你跑起来。",
+          "a": false
+        }
+      ],
+      "lead": "除了开源产品本身，我们还提供三种合作方式：部署、定制开发、系统集成。",
+      "cards": [
+        {
+          "n": "01",
+          "title": "私有化部署支持",
+          "body": "从 Docker 安装、Core / Full 选型、模型与 SSO 接入，到上线后的备份与巡检，帮你在自有服务器或私有云上把实例跑稳。",
+          "bullets": [
+            "部署方案与容量评估",
+            "模型渠道、SSO 与权限配置",
+            "升级、备份与日常运维建议"
+          ]
+        },
+        {
+          "n": "02",
+          "title": "定制开发",
+          "body": "围绕你的业务流程定制 Agent 能力：专属技能与插件、行业工作流、内部系统对接，以及基于 JavaScript SDK 的界面扩展。",
+          "bullets": [
+            "技能包、插件与 MCP 工具开发",
+            "内部系统与数据源对接",
+            "基于 JavaScript SDK 的应用定制"
+          ]
+        },
+        {
+          "n": "03",
+          "title": "系统集成与培训",
+          "body": "把 CRM、ERP、数据库与内部 API 接成 Agent 工具，并为管理员和成员做落地培训，让团队第一周就能用起来。",
+          "bullets": [
+            "业务系统与消息渠道接入",
+            "管理员治理与安全配置",
+            "成员上手与场景工作坊"
+          ]
+        }
+      ],
+      "contact": {
+        "title": "说说你想跑什么场景。",
+        "body": "把部署环境、要对接的系统和治理要求发过来，我们邮件回复。",
+        "items": [
+          "邮箱： [hello@linksense.org](mailto:hello@linksense.org)",
+          "社区： [GitHub Discussions](https://github.com/LingX-AI/LinkSense/discussions) · [Discord](https://discord.gg/NBQYnaDWuD)"
+        ],
+        "entriesTitle": "联系与合作入口",
+        "entries": [
+          {
+            "title": "填写联系表单",
+            "desc": "部署、定制开发、系统集成与项目咨询",
+            "href": "/contact/#reach-us"
+          },
+          {
+            "title": "服务商合作",
+            "desc": "实施部署、定制开发、培训与运维",
+            "href": "/contact/#service-partners"
+          },
+          {
+            "title": "生态伙伴合作",
+            "desc": "模型、连接器、渠道、身份与基础设施",
+            "href": "/contact/#ecosystem-partners"
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "LinkSense | Open-source AI workspace for teams",
+      "description": "Run AI tasks with your models, knowledge, and tools. Try LinkSense online or self-host a workspace for your team."
+    },
+    "hero": {
+      "title": [
+        "Open-source",
+        "AI workspace"
+      ],
+      "lead": "Connect your team’s models, knowledge, and tools. Run AI tasks, share repeatable workflows, and manage who can use what in a workspace you can self-host.",
+      "actions": [
+        {
+          "label": "Try LinkSense",
+          "href": "https://explore.linksense.org/register",
+          "primary": true
+        },
+        {
+          "label": "Self-host",
+          "href": "/self-hosted/",
+          "primary": false
+        }
+      ],
+      "videoCaption": "LinkSense product overview",
+      "releaseReview": {
+        "title": "Release readiness review",
+        "newTask": "New task",
+        "expandSidebar": "Expand sidebar",
+        "collapseSidebar": "Collapse sidebar",
+        "workspace": "Workspace",
+        "automations": "Automations",
+        "appsTools": "Apps & Tools",
+        "resourceLibrary": "Resource library",
+        "projects": "Projects",
+        "noProjects": "No projects yet",
+        "recent": "Recent",
+        "greeting": "Hello, Eli",
+        "welcome": "What should we do together in LinkSense?",
+        "welcomeHint": "Your AI partner for knowledge, analysis, and everyday work.",
+        "starterTasks": [
+          { "label": "Analyze a file", "detail": "Extract key points, risks, and action items" },
+          { "label": "Search internal knowledge", "detail": "Answer from knowledge bases with sources" },
+          { "label": "Analyze spreadsheet data", "detail": "Find trends, anomalies, and create charts" },
+          { "label": "Create a work deliverable", "detail": "Draft a plan, report, or presentation" }
+        ],
+        "prompt": "Can we ship on Thursday? Check the staging results against our release checklist, flag any blockers, and draft a short handoff with citations.",
+        "masking": {
+          "title": "Privacy masking",
+          "count": "1 email masked",
+          "modelInput": "staging-checks.csv · Masked excerpt sent to the model"
+        },
+        "placeholder": "Describe what you want LinkSense to do…",
+        "model": "Workspace model",
+        "effort": "Medium",
+        "run": "Run sample",
+        "running": "Running…",
+        "replay": "Replay demo",
+        "pause": "Pause demo",
+        "resume": "Resume demo",
+        "elapsed": "Took {seconds}s",
+        "complete": "Review complete. The release brief is ready to open.",
+        "openSessionRail": "Open session rail",
+        "closeSessionRail": "Close session rail",
+        "context": "Context",
+        "changes": "Changes",
+        "noChanges": "No changes yet",
+        "sources": "Sources",
+        "noSources": "No sources yet",
+        "outputFiles": "Output files",
+        "noOutput": "No output files yet",
+        "activity": [
+          "Read staging-checks.csv",
+          "Search team knowledge · Release checklist §3",
+          "Write release-readiness.md"
+        ],
+        "closePreview": "Close preview",
+        "download": "Download release brief",
+        "checkColumn": "Check",
+        "resultColumn": "Result",
+        "ownerColumn": "Owner",
+        "checks": [
+          { "label": "Smoke tests", "result": "Passed", "owner": "QA" },
+          { "label": "Database migration", "result": "Passed", "owner": "Data Platform" }
+        ],
+        "rollbackCheck": { "label": "Rollback drill", "result": "No record" },
+        "checklist": "Release checklist",
+        "knowledge": "Team knowledge base",
+        "citation": "Release checklist · §3",
+        "rule": "Complete a rollback drill in staging and record the result before approving a release.",
+        "recommendation": "Hold for review",
+        "blocker": "Rollback drill still pending",
+        "evidence": "Staging has no recorded drill. The release checklist requires one before approval.",
+        "nextStepLabel": "Next step",
+        "nextStep": "Ask Release Ops to run the drill and attach the result.",
+        "caption": "Sample data",
+        "watchDemo": "Watch product demo"
+      }
+    },
+    "trial": {
+      "label": "From a request to a result",
+      "steps": [
+        {
+          "n": "1",
+          "title": "Add context",
+          "text": "Attach files or use the knowledge and tools your team has shared with you."
+        },
+        {
+          "n": "2",
+          "title": "Run a task",
+          "text": "Ask an agent to compare options, analyze a spreadsheet, or draft a deliverable."
+        },
+        {
+          "n": "3",
+          "title": "Review and reuse",
+          "text": "Check the output. Save the steps that worked as a reusable skill or app."
+        }
+      ]
+    },
+    "problem": {
+      "label": "For organizations",
+      "title": [
+        {
+          "t": "Four challenges teams face with AI",
+          "a": false
+        }
+      ],
+      "lead": "Rolling out AI across a team means deciding who can use each tool, where data is processed, and how to operate it day to day.",
+      "cards": [
+        {
+          "n": "01",
+          "title": "Hard to audit",
+          "bullets": [
+            "Teams struggle to verify data handling and permission checks independently.",
+            "Changes to approvals, permissions, and integrations depend on the vendor."
+          ]
+        },
+        {
+          "n": "02",
+          "title": "Scattered tools & accounts",
+          "bullets": [
+            "Teams use different AI tools, with credentials and usage spread across accounts.",
+            "Access is hard to track and revoke when staff change roles or leave."
+          ]
+        },
+        {
+          "n": "03",
+          "title": "Rigid infrastructure",
+          "bullets": [
+            "It can be hard to reuse existing private cloud, local models, or model contracts.",
+            "Model, subscription, and operations costs are difficult to adjust as usage changes."
+          ]
+        },
+        {
+          "n": "04",
+          "title": "Sensitive data at risk",
+          "bullets": [
+            "The same file can contain public material, customer data, and financial records.",
+            "Manual review of every upload can miss sensitive material."
+          ]
+        }
+      ],
+      "note": {
+        "sub": "Connect AI to your organization's data, business, and governance.",
+        "label": "See how LinkSense helps",
+        "href": "/#why"
+      }
+    },
+    "why": {
+      "cards": [
+        {
+          "n": "01",
+          "title": "Run tasks and create files",
+          "body": "Use an agent to analyze data, draft documents, and create spreadsheets or slides you can review and share."
+        },
+        {
+          "n": "02",
+          "title": "Find answers in your documents",
+          "body": "With built-in Knowledge, search internal documents and follow citations back to the source."
+        },
+        {
+          "n": "03",
+          "title": "Connect models and tools",
+          "body": "Choose from five agent runtimes, connect cloud or local models, and bring approved business tools in through MCP."
+        },
+        {
+          "n": "04",
+          "title": "Share repeatable workflows",
+          "body": "Turn a method that works into a skill, plugin, or app, then share it with the people who need it."
+        },
+        {
+          "n": "05",
+          "title": "Manage team access and usage",
+          "body": "Set roles and allowances. Give members access to authorized connections and review activity in audit records."
+        },
+        {
+          "n": "06",
+          "title": "Host on your infrastructure",
+          "body": "Deploy on a server or private cloud with Docker. Use a cloud model API to get started without a GPU."
+        }
+      ],
+      "eco": {
+        "label": "Open ecosystem",
+        "title": [
+          {
+            "t": "Keep your stack.",
+            "a": false
+          },
+          {
+            "t": "Plug into six layers.",
+            "a": true
+          }
+        ],
+        "body": "Infrastructure and identity at the base, models and data in the middle, and the channels your team already uses on top.",
+        "groups": [
+          {
+            "n": "01",
+            "name": "Messaging & channels",
+            "desc": "Start tasks in channels your team already uses",
+            "logos": [
+              {
+                "name": "WeChat",
+                "href": "https://www.weixin.qq.com",
+                "logo": "/site/logos/wechat.svg"
+              },
+              {
+                "name": "Feishu",
+                "href": "https://www.feishu.cn",
+                "logo": "/site/logos/feishu.svg"
+              },
+              {
+                "name": "DingTalk",
+                "href": "https://www.dingtalk.com",
+                "logo": "/site/logos/dingtalk.svg"
+              },
+              {
+                "name": "WeCom",
+                "href": "https://work.weixin.qq.com",
+                "logo": "/site/logos/wecom.svg"
+              },
+              {
+                "name": "Microsoft Teams",
+                "href": "https://www.microsoft.com/microsoft-teams",
+                "logo": "/site/logos/microsoftteams.svg"
+              }
+            ]
+          },
+          {
+            "n": "02",
+            "name": "Models & agents",
+            "desc": "Cloud, local, and 5 agent harnesses",
+            "logos": [
+              {
+                "name": "OpenAI",
+                "href": "https://openai.com",
+                "logo": "/site/logos/openai.svg"
+              },
+              {
+                "name": "Claude",
+                "href": "https://www.anthropic.com",
+                "logo": "/site/logos/claude.svg"
+              },
+              {
+                "name": "DeepSeek",
+                "href": "https://www.deepseek.com",
+                "logo": "/site/logos/deepseek.svg"
+              },
+              {
+                "name": "Google Gemini",
+                "href": "https://gemini.google.com",
+                "logo": "/site/logos/googlegemini.svg"
+              },
+              {
+                "name": "Meta",
+                "href": "https://ai.meta.com",
+                "logo": "/site/logos/meta.svg"
+              },
+              {
+                "name": "Qwen",
+                "href": "https://qwenlm.github.io",
+                "logo": "/site/logos/qwen.svg"
+              },
+              {
+                "name": "Mistral AI",
+                "href": "https://mistral.ai",
+                "logo": "/site/logos/mistralai.svg"
+              },
+              {
+                "name": "Ollama",
+                "href": "https://ollama.com",
+                "logo": "/site/logos/ollama.svg"
+              },
+              {
+                "name": "Vercel AI SDK",
+                "href": "https://vercel.com/ai-sdk",
+                "logo": "/site/logos/vercel.svg"
+              }
+            ]
+          },
+          {
+            "n": "03",
+            "name": "Knowledge & office",
+            "desc": "Built-in connectors for documents, email, and drives",
+            "logos": [
+              {
+                "name": "OneDrive",
+                "href": "https://www.microsoft.com/microsoft-365/onedrive",
+                "logo": "/site/logos/onedrive.svg"
+              },
+              {
+                "name": "SharePoint",
+                "href": "https://www.microsoft.com/microsoft-365/sharepoint",
+                "logo": "/site/logos/microsoftsharepoint.svg"
+              },
+              {
+                "name": "Google Docs",
+                "href": "https://workspace.google.com/products/docs/",
+                "logo": "/site/logos/googledocs.svg"
+              },
+              {
+                "name": "Gmail",
+                "href": "https://mail.google.com",
+                "logo": "/site/logos/gmail.svg"
+              },
+              {
+                "name": "Outlook",
+                "href": "https://www.microsoft.com/microsoft-365/outlook",
+                "logo": "/site/logos/microsoftoutlook.svg"
+              }
+            ]
+          },
+          {
+            "n": "04",
+            "name": "Business systems & data",
+            "desc": "Typical systems connected via MCP",
+            "logos": [
+              {
+                "name": "Salesforce",
+                "href": "https://www.salesforce.com",
+                "logo": "/site/logos/salesforce.svg"
+              },
+              {
+                "name": "SAP",
+                "href": "https://www.sap.com",
+                "logo": "/site/logos/sap.svg"
+              },
+              {
+                "name": "HubSpot",
+                "href": "https://www.hubspot.com",
+                "logo": "/site/logos/hubspot.svg"
+              },
+              {
+                "name": "Jira",
+                "href": "https://www.atlassian.com/software/jira",
+                "logo": "/site/logos/jira.svg"
+              },
+              {
+                "name": "PostgreSQL",
+                "href": "https://www.postgresql.org",
+                "logo": "/site/logos/postgresql.svg"
+              },
+              {
+                "name": "MySQL",
+                "href": "https://www.mysql.com",
+                "logo": "/site/logos/mysql.svg"
+              },
+              {
+                "name": "MongoDB",
+                "href": "https://www.mongodb.com",
+                "logo": "/site/logos/mongodb.svg"
+              },
+              {
+                "name": "Snowflake",
+                "href": "https://www.snowflake.com",
+                "logo": "/site/logos/snowflake.svg"
+              }
+            ]
+          },
+          {
+            "n": "05",
+            "name": "Identity & credentials",
+            "desc": "OIDC, SAML 2.0, and third-party sign-in",
+            "logos": [
+              {
+                "name": "Okta",
+                "href": "https://www.okta.com",
+                "logo": "/site/logos/okta.svg"
+              },
+              {
+                "name": "Microsoft Entra ID",
+                "href": "https://www.microsoft.com/security/business/microsoft-entra-id",
+                "logo": "/site/logos/microsoft.svg"
+              },
+              {
+                "name": "Auth0",
+                "href": "https://auth0.com",
+                "logo": "/site/logos/auth0.svg"
+              },
+              {
+                "name": "GitHub",
+                "href": "https://github.com",
+                "logo": "/site/logos/github.svg"
+              },
+              {
+                "name": "Google Workspace",
+                "href": "https://workspace.google.com",
+                "logo": "/site/logos/google.svg"
+              }
+            ]
+          },
+          {
+            "n": "06",
+            "name": "Deployment & infrastructure",
+            "desc": "Your own servers or private cloud",
+            "logos": [
+              {
+                "name": "Docker",
+                "href": "https://www.docker.com",
+                "logo": "/site/logos/docker.svg"
+              },
+              {
+                "name": "Amazon AWS",
+                "href": "https://aws.amazon.com",
+                "logo": "/site/logos/amazonaws.svg"
+              },
+              {
+                "name": "Microsoft Azure",
+                "href": "https://azure.microsoft.com",
+                "logo": "/site/logos/microsoftazure.svg"
+              },
+              {
+                "name": "Google Cloud",
+                "href": "https://cloud.google.com",
+                "logo": "/site/logos/googlecloud.svg"
+              },
+              {
+                "name": "Alibaba Cloud",
+                "href": "https://www.alibabacloud.com",
+                "logo": "/site/logos/alibabacloud.svg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cases": {
+      "label": "Use cases",
+      "title": [
+        {
+          "t": "What a team could build",
+          "a": false
+        }
+      ],
+      "all": {
+        "label": "View all use cases",
+        "href": "/cases/"
+      },
+      "lead": "Three illustrative scenarios for putting your own models, documents, and access rules to work.",
+      "cards": [
+        {
+          "href": "/cases/#case-01",
+          "sector": "Consumer electronics",
+          "title": "Check pricing and stock on the intranet",
+          "summary": "Use a local model to check promotions and reconcile stock inside an intranet.",
+          "more": "Read the scenario"
+        },
+        {
+          "href": "/cases/#case-02",
+          "sector": "International education",
+          "title": "Share school materials by role",
+          "summary": "Share teaching and administrative materials with different groups in the same workspace.",
+          "more": "Read the scenario"
+        },
+        {
+          "href": "/cases/#case-03",
+          "sector": "Manufacturing",
+          "title": "Find and verify production documents",
+          "summary": "Search production records and manuals, then verify the source behind an answer.",
+          "more": "Read the scenario"
+        }
+      ],
+      "invite": {
+        "title": "Share your team’s workflow",
+        "body": "Using LinkSense with your team? Tell us what you built and how you use it.",
+        "cta": {
+          "label": "Share your practice",
+          "href": "/contact/#reach-us"
+        }
+      }
+    },
+    "journey": {
+      "label": "Adoption path",
+      "title": [
+        {
+          "t": "Admins set it up. Members put it to work.",
+          "a": false
+        }
+      ],
+      "lead": "Admins set up deployment, models, knowledge, skills, and members (01–05). Members then do real work, share it with the team, and put it into existing systems and channels (06–09).",
+      "more": {
+        "label": "See all capabilities",
+        "href": "/features/"
+      },
+      "phases": [
+        {
+          "role": "Admin",
+          "icon": "admin",
+          "title": "Set up the workspace first",
+          "sub": "Deploy → models → knowledge → skills & apps → members & access",
+          "steps": [
+            {
+              "n": "01",
+              "title": "Deploy",
+              "desc": "One command; choose Core or Full."
+            },
+            {
+              "n": "02",
+              "title": "Connect models & agents",
+              "desc": "Cloud or local models, assigned by purpose."
+            },
+            {
+              "n": "03",
+              "title": "Build knowledge",
+              "desc": "Connect sources, create libraries, set access."
+            },
+            {
+              "n": "04",
+              "title": "Install skills & apps",
+              "desc": "Import, review, publish to the app center."
+            },
+            {
+              "n": "05",
+              "title": "Set up members & access",
+              "desc": "Groups, roles, allowances, sign-in."
+            }
+          ]
+        },
+        {
+          "role": "Members",
+          "icon": "member",
+          "title": "Put it to work — and make it reusable for the team",
+          "sub": "Finish a task → share it with the team → embed it in existing systems",
+          "steps": [
+            {
+              "n": "06",
+              "title": "Finish a task",
+              "desc": "Describe the outcome; get files you can use."
+            },
+            {
+              "n": "07",
+              "title": "Save as a skill & plugin",
+              "desc": "Keep the method that worked."
+            },
+            {
+              "n": "08",
+              "title": "Assemble an app & release",
+              "desc": "Combine into an app; review, then share."
+            },
+            {
+              "n": "09",
+              "title": "Embed in existing systems",
+              "desc": "Put the app into your portal or chat tools."
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "heading": "One command puts LinkSense on your own infrastructure",
+          "lead": "Runs on your servers or private cloud with Docker. Core and Full are deployment profiles — not a free tier and a paid tier.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Start on an existing server with cloud models — no GPU needed. Add local models later if you want sensitive requests routed to them."
+            },
+            {
+              "n": "2",
+              "text": "Pick Core (4 vCPU · 8 GiB) or Full, which adds the built-in knowledge service (8 vCPU · 10 GiB). Same product code; you choose during install."
+            },
+            {
+              "n": "3",
+              "text": "Deployment, upgrade, and development docs are public. Review, modify, and extend the code as you like."
+            }
+          ],
+          "art": {
+            "label": "Artifact",
+            "title": "Your own deployment",
+            "sub": "Runs on your servers or private cloud",
+            "desc": "Once installed, it is a workspace you control: your servers, your data, your model connections.",
+            "rows": [
+              {
+                "k": "Host",
+                "v": "Your server or private cloud · Docker"
+              },
+              {
+                "k": "Data",
+                "v": "Stays on your infrastructure; outbound calls only as configured"
+              },
+              {
+                "k": "Upgrade",
+                "v": "Public upgrade docs; modify and extend the code"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Pick the agent runtime, then connect your models",
+          "lead": "Cloud and self-hosted models are configured in one place. Everyday work uses cloud models; sensitive requests can be routed to local models by policy.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Each model channel takes a Base URL, API key, model ID, context length, reasoning effort, and price; supports Responses, Responses tool compatibility, and Chat Completions conversion."
+            },
+            {
+              "n": "2",
+              "text": "Assign models by purpose: chat, task naming, memory extraction, embedding, reranker, and document image understanding."
+            },
+            {
+              "n": "3",
+              "text": "Pick the default Agent for new tasks from Codex, Pi, DeepSeek Harness, Claude Agent, and AI SDK; update runtime versions separately."
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/agent-harness.png",
+            "alt": "LinkSense admin: default agent selection"
+          }
+        },
+        {
+          "heading": "Connect the organization's sources, searchable within permissions",
+          "lead": "Admins connect knowledge sources. Members create libraries, upload documents, or sync folders within their access; every answer cites its source.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Admins configure knowledge sources in the console, such as SharePoint, authorized with the minimum directory read permission."
+            },
+            {
+              "n": "2",
+              "text": "Members upload documents or sync folders to build a knowledge base, or use one shared with them. Retrieval stays within permissions."
+            },
+            {
+              "n": "3",
+              "text": "Answers come with citations, so you can go back to the source and check."
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/knowledge.png",
+            "alt": "LinkSense admin: knowledge data sources"
+          }
+        },
+        {
+          "heading": "Install skills and apps — and review what gets shared",
+          "lead": "Import ready-made Skill and plugin packages, or review what members submit and publish it to the app center for specific users or groups.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Install, enable, and update Skills and plugins from the plugin center; import SKILL.md files or Skill / Plugin ZIP packages directly."
+            },
+            {
+              "n": "2",
+              "text": "Review every release a member submits: manifest, skill content, file list, content hash, and external access declarations. Each new version is reviewed separately."
+            },
+            {
+              "n": "3",
+              "text": "Approved items enter the app center and are shared by user or group. Withdraw, delist, or disable for risk at any time. Credentials stay encrypted on the platform."
+            }
+          ],
+          "art": {
+            "label": "Artifact",
+            "title": "Plugin center · App center",
+            "sub": "Install · review · share",
+            "desc": "Skills, plugins, and apps go from install to release through one governed path.",
+            "rows": [
+              {
+                "k": "Install",
+                "v": "Skill · Plugin · App; SKILL.md / ZIP import"
+              },
+              {
+                "k": "Review",
+                "v": "Manifest · content · file list · content hash · external access declarations"
+              },
+              {
+                "k": "Share",
+                "v": "By user or group; withdraw · delist · risk disable"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Set up members, roles, and allowances — with admin rights separate from content access",
+          "lead": "One console manages users and groups, roles and permissions, model allowances, and usage. Being an admin does not by itself grant access to members' task content.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Invite members, organize groups, and assign capabilities through the role and permission matrix (standard user / admin)."
+            },
+            {
+              "n": "2",
+              "text": "Set member allowances and review usage and estimated cost by model, purpose, app, user, or group."
+            },
+            {
+              "n": "3",
+              "text": "Sign in with OIDC / SAML 2.0 or third-party accounts. Admin permissions and content access are separate, and actions are audited."
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/users-permissions.png",
+            "alt": "LinkSense admin: roles and permissions"
+          }
+        },
+        {
+          "heading": "Start with a real piece of work",
+          "lead": "Describe the goal in a conversation. The agent finishes the job and delivers files.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Browse the web, run code, analyze data, and deliver documents, spreadsheets, slides, images, or interactive apps."
+            },
+            {
+              "n": "2",
+              "text": "Select a region in the preview and add instructions; queue several notes and send them together."
+            },
+            {
+              "n": "3",
+              "text": "Confirm the approach in Plan mode first, or schedule recurring runs."
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/chat.png",
+            "alt": "LinkSense chat workspace"
+          }
+        },
+        {
+          "heading": "Turn a method that worked once into a reusable Skill and plugin",
+          "lead": "Capture a method that worked once as a Skill, add tools to make it a plugin, and call it next time in one sentence.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Package prompts, scripts, templates, and reference material as SKILL.md, or import an existing Skill / Plugin ZIP. You can also have the agent generate a package, review it, then confirm installation."
+            },
+            {
+              "n": "2",
+              "text": "Install, enable, disable, update, uninstall, or export the full package. Review file changes and risk notes before updating."
+            },
+            {
+              "n": "3",
+              "text": "Bundle related skills and MCP tools into a plugin (Streamable HTTP or STDIO servers). Credentials are encrypted and hosted by the platform, so members use authorized connections without holding secrets."
+            }
+          ],
+          "art": {
+            "label": "Artifact",
+            "title": "SKILL.md → Plugin",
+            "sub": "Method first, then the tools",
+            "desc": "A method fixed as a skill, then given tools and authorization, becomes a package you can share.",
+            "rows": [
+              {
+                "k": "Skill",
+                "v": "Prompts · scripts · templates · references"
+              },
+              {
+                "k": "Plugin",
+                "v": "Related skills + MCP tools + configuration"
+              },
+              {
+                "k": "Credentials",
+                "v": "Encrypted on the platform; authorized use, no secrets held"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Assemble an app and release it through review",
+          "lead": "Models, instructions, plugins, knowledge, and MCP combined into one entry point — reviewed by an admin, then shared with the team.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Combine models, fixed instructions, plugins, Skills, knowledge, and MCP into an app. You can also build interactive apps by conversation: point at the preview to refine, and check error logs in the same view."
+            },
+            {
+              "n": "2",
+              "text": "Submit as an immutable release snapshot. Admins review the manifest, skill content, file list, content hash, and external access declarations. Every new version is reviewed separately."
+            },
+            {
+              "n": "3",
+              "text": "Once approved it enters the app center. Share by user or group, withdraw, delist, or disable for risk; release and governance records are kept."
+            }
+          ],
+          "art": {
+            "label": "Artifact",
+            "title": "App · App center",
+            "sub": "Assemble · review · share",
+            "desc": "One person's combination, reviewed, becomes an entry point the organization can reuse within scope.",
+            "rows": [
+              {
+                "k": "Compose",
+                "v": "Models · instructions · plugins · Skills · knowledge · MCP"
+              },
+              {
+                "k": "Review",
+                "v": "Immutable snapshot · manifest · content hash · external access declarations"
+              },
+              {
+                "k": "Share",
+                "v": "By user or group; withdraw · delist · risk disable · records kept"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Put apps where people already work",
+          "lead": "Embed the app in your portal or business system, start tasks from chat tools, or share it as a public Q&A page.",
+          "items": [
+            {
+              "n": "1",
+              "text": "Embed apps in your portal or business system via iframe. Your backend requests a one-time ticket with App ID / App Secret to start a session for signed-in users."
+            },
+            {
+              "n": "2",
+              "text": "Start tasks from WeChat, Feishu, DingTalk, WeCom, and Microsoft Teams; review the full run and deliverable files back in the web workspace."
+            },
+            {
+              "n": "3",
+              "text": "Or publish a knowledge-backed public Q&A app, or a minisite you can share by link."
+            }
+          ],
+          "visual": {
+            "label": "LinkSense",
+            "image": "/site/tools-apps.png",
+            "alt": "LinkSense connectors and tools"
+          }
+        }
+      ]
+    },
+    "deploy": {
+      "label": "Get started",
+      "title": "Self-host with Docker",
+      "body": "Install on Linux or macOS. Start with Core for the workspace, or choose Full for built-in document parsing, indexing, and retrieval.",
+      "terminal": {
+        "barTitle": "install.sh — Linux / macOS + Docker",
+        "cmd": "curl -fsSL https://linksense.org/manager/install.sh | sh",
+        "comment": "# Then choose Core or Full in the installer",
+        "copy": "Copy",
+        "copied": "Copied"
+      },
+      "action": {
+        "label": "Compare Core and Full",
+        "href": "/self-hosted/"
+      }
+    },
+    "openSource": {
+      "title": [
+        { "t": "We love ", "a": false },
+        { "t": "open source.", "a": true }
+      ],
+      "body": "LinkSense’s own code is licensed under CPAL-1.0. Explore the source, report issues, or contribute to the project.",
+      "action": "View on GitHub"
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": [
+        {
+          "t": "Before you deploy",
+          "a": false
+        }
+      ],
+      "lead": "Compare capabilities in the [feature catalog](/features/).",
+      "items": [
+        {
+          "q": "How can we try LinkSense before deploying?",
+          "a": "Open the hosted workspace and run a sample task. Self-host when you want to evaluate your own model endpoints, tools, and access policies."
+        },
+        {
+          "q": "Which models and agent runtimes can we use?",
+          "a": "Connect a cloud model API or a compatible self-hosted endpoint. Choose from Codex, Pi, DeepSeek Harness, Claude Agent, and AI SDK."
+        },
+        {
+          "q": "What data leaves a self-hosted deployment?",
+          "a": "The workspace runs on your infrastructure. When you use external model APIs, connectors, or MCP tools, they receive the data sent in those calls. Review your connections and outbound network settings for your environment."
+        },
+        {
+          "q": "Do we need a GPU?",
+          "a": "A deployment that uses cloud model APIs can run without a GPU. Size local inference separately if you plan to run models on your own hardware."
+        },
+        {
+          "q": "What is the difference between Core and Full?",
+          "a": "Both run the same LinkSense code. Full adds built-in Knowledge for document parsing, indexing, and retrieval. Choose Core if you only need the workspace and team controls."
+        },
+        {
+          "q": "Which team controls are included?",
+          "a": "The open-source code includes roles and permissions, credential protection, usage allowances, audit records, and per-user execution isolation."
+        }
+      ]
+    },
+    "services": {
+      "label": "Services",
+      "title": [
+        {
+          "t": "From first trial to running in production.",
+          "a": false
+        }
+      ],
+      "lead": "Beyond the open-source product, three ways to work with us: deployment, custom development, and integration.",
+      "cards": [
+        {
+          "n": "01",
+          "title": "Private deployment support",
+          "body": "From Docker installation and Core / Full selection to model and SSO setup, backups, and health checks — we help you run a stable instance on your own servers or private cloud.",
+          "bullets": [
+            "Deployment planning and sizing",
+            "Model channels, SSO, and permission setup",
+            "Upgrade, backup, and operations guidance"
+          ]
+        },
+        {
+          "n": "02",
+          "title": "Custom development",
+          "body": "Tailored agent capabilities for your workflows: dedicated skills and plugins, industry workflows, internal system integrations, and UI extensions built on the JavaScript SDK.",
+          "bullets": [
+            "Skills, plugins, and MCP tool development",
+            "Internal systems and data source integration",
+            "App customization with the JavaScript SDK"
+          ]
+        },
+        {
+          "n": "03",
+          "title": "Integration and training",
+          "body": "Connect CRM, ERP, databases, and internal APIs as agent tools, and train admins and members so the team can be productive in the first week.",
+          "bullets": [
+            "Business systems and messaging channels",
+            "Admin governance and security setup",
+            "Member onboarding and scenario workshops"
+          ]
+        }
+      ],
+      "contact": {
+        "title": "Tell us what you want to run.",
+        "body": "Send us your deployment environment, the systems to connect, and your governance needs. We reply by email.",
+        "items": [
+          "Email: [hello@linksense.org](mailto:hello@linksense.org)",
+          "Community: [GitHub Discussions](https://github.com/LingX-AI/LinkSense/discussions) · [Discord](https://discord.gg/NBQYnaDWuD)"
+        ],
+        "entriesTitle": "Contact & partnership",
+        "entries": [
+          {
+            "title": "Send an inquiry",
+            "desc": "Deployment, custom development, integration, and more",
+            "href": "/contact/#reach-us"
+          },
+          {
+            "title": "Service providers",
+            "desc": "Implementation, development, training, and operations",
+            "href": "/contact/#service-partners"
+          },
+          {
+            "title": "Ecosystem partners",
+            "desc": "Models, connectors, channels, identity, and infrastructure",
+            "href": "/contact/#ecosystem-partners"
+          }
+        ]
+      }
+    }
+  }
+}

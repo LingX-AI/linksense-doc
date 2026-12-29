@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LinkSense 官网重构参考 · NocoBase × deepset Design Token &amp; Clone 手册</title>
+<style>
+/* ============================================================
+   0. DOC TOKENS（= docs/design-reference/tokens.css，可直接搬进站点）
+   ============================================================ */
+:root{
+  /* surface */
+  --paper:#fbfcfe; --paper-2:#f3f6fb; --card:#ffffff;
+  --surface-1:#f6f7f8; --surface-2:#e4e6ed; --surface-3:#cfd2e1;
+  --brand-weaker:#f4f7fc; --brand-weak:#e5edff; --brand-tint:#eaf2ff;
+  /* ink */
+  --ink:#141b2d; --ink-2:#3b465c; --muted:#6b768c; --on-brand:#ffffff;
+  /* line */
+  --rule:#e4e9f2; --rule-2:#cfd8e8; --brand-line:rgba(202,215,248,.65); --brand-line-solid:#cad7f8;
+  /* brand */
+  --brand:#1966e2; --brand-hover:#0f52c4; --brand-deep:#26369e; --brand-soft:#6b91ff;
+  /* deep */
+  --deep:#101a33; --deep-2:#172444; --deep-night:#16182b; --deep-line:rgba(255,255,255,.12);
+  --on-deep:#f5f8ff; --on-deep-2:#a7b5d1; --deep-accent:#a6c3ff;
+  --deep-grid:rgba(166,195,255,.06);
+  /* status */
+  --pass:#15803d; --pass-tint:#eaf8ef;
+  --risk:#be2f2c; --risk-tint:#ffe9e6;
+  --warn:#b45000; --warn-tint:#ffead3;
+  --info:#0065b4; --info-tint:#dcf2ff;
+  --agent:#7e4ed7; --agent-tint:#f0eaff;
+  /* type */
+  --f-sans:"Archivo",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-display:clamp(34px,3.32vw,44px);
+  --fs-h2:clamp(22px,2.2vw,28px);
+  --fs-h3:17px;
+  --fs-lead:17px;
+  --fs-body:16px;
+  --fs-sm:14.5px;
+  --fs-xs:13px;
+  /* layout / space */
+  --container:1248px; --container-wide:1360px; --gutter:24px;
+  --section-y:clamp(84px,9vw,120px);
+  --section-y-lg:clamp(96px,11vw,160px);
+  --gap-card:18px; --gap-col:38px;
+  /* radius */
+  --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:14px; --r-pill:999px;
+  /* shadow / motion */
+  --shadow-color:oklch(25% .05 266 / .2);
+  --shadow-card:0 1px 2px oklch(25% .05 266 / .05),0 12px 28px -14px oklch(25% .06 266 / .2);
+  --shadow-pop:0 18px 40px -18px var(--shadow-color);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-fast:.15s; --dur:.2s; --dur-slow:.3s;
+}
+
+/* ============================================================
+   1. DOC LAYOUT（本手册自身版式，不参与站点克隆）
+   ============================================================ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.7 var(--f-sans);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+.doc-nav{position:sticky;top:0;z-index:70;height:56px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.doc-nav-in{display:flex;align-items:center;gap:20px;max-width:1320px;height:56px;margin:0 auto;padding:0 24px;font-size:13.5px}
+.doc-brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.doc-brand .mark{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--brand);color:#fff;font:700 11px/1 var(--f-mono)}
+.doc-nav nav{display:flex;gap:2px;margin-left:auto}
+.doc-nav nav a{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:7px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.doc-nav nav a:hover{background:var(--paper-2);color:var(--ink)}
+.doc-shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:44px;max-width:1320px;margin:0 auto;padding:30px 24px 90px;align-items:start}
+.toc{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;padding:0 0 18px 14px;border-left:1px solid var(--rule);font-size:13px;line-height:1.5}
+.toc-title{margin:0 0 8px;font:600 11.5px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.toc a{display:block;padding:4px 0;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--brand)}
+.toc a.t2{padding-left:14px;font-size:12.3px}
+.toc a.on{color:var(--brand);font-weight:600}
+main{min-width:0}
+section.blk{padding-top:58px;scroll-margin-top:74px}
+section.blk:first-child{padding-top:8px}
+.sec-kicker{display:flex;align-items:center;gap:10px;margin-bottom:6px;font:600 12.5px/1.4 var(--f-mono);letter-spacing:.06em;color:var(--brand)}
+.sec-kicker i{flex:none;width:22px;height:1px;background:var(--brand)}
+.md h2.sec{display:block;margin:0 0 14px;font-size:clamp(23px,2.4vw,30px);font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+:where(.md) :where(h3){margin:30px 0 8px;font-size:18px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+:where(.md) :where(h4){margin:20px 0 6px;font-size:15px;font-weight:600;color:var(--ink)}
+:where(.md) :where(p){margin:10px 0;color:var(--ink-2)}
+:where(.md) :where(ul,:where(ol)){margin:10px 0;padding-left:1.35em;color:var(--ink-2)}
+:where(.md) :where(li){margin:4px 0}
+:where(.md) :where(li)::marker{color:var(--brand)}
+:where(.md) :where(a){color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+:where(.md) :where(strong){color:var(--ink);font-weight:600}
+:where(.md) :where(:not(pre) > code){padding:1.5px 5px;border-radius:4px;background:var(--brand-tint);color:var(--brand-hover);font:500 .88em/1.4 var(--f-mono)}
+:where(.md) :where(hr){margin:30px 0;border:0;border-top:1px solid var(--rule)}
+.lead-doc{margin:10px 0 14px;font-size:17px;line-height:1.75;color:var(--ink-2);max-width:820px}
+.doc-hero{padding:26px 0 8px}
+.doc-hero h1{margin:8px 0 12px;font-size:clamp(28px,3.3vw,42px);font-weight:600;line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+.doc-hero h1 .t-brand{color:var(--brand)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--rule-2);border-radius:999px;background:#fff;font-size:12px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
+.pill.brand{border-color:transparent;background:var(--brand-tint);color:var(--brand-hover)}
+.pill.soft{border-color:transparent;background:var(--brand-weak);color:var(--brand-deep)}
+.pill.mono{font-family:var(--f-mono)}
+.pill.warn{border-color:#f0c9b8;background:#fff4ee;color:#9a3b16}
+
+/* callouts */
+.note{margin:14px 0;padding:13px 16px;border:1px solid var(--brand-line);border-radius:12px;background:var(--brand-weaker);font-size:14px;line-height:1.7;color:var(--ink-2)}
+.note b{color:var(--brand-deep)}
+.note.plain{border-color:var(--rule);background:#fff}
+.note.risk{border-color:#efd0c2;background:#fff7f2}
+.note .nt{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
+
+/* tables */
+.tbl{width:100%;margin:12px 0;border:1px solid var(--rule);border-radius:12px;background:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;line-height:1.6}
+.tbl th{padding:9px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper-2);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-align:left;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td strong{color:var(--ink);font-weight:600}
+.tbl .mono{font-family:var(--f-mono);font-size:12px;color:var(--ink);white-space:nowrap}
+.tbl .src{color:var(--muted);font-size:12px;white-space:nowrap}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl.compact table{min-width:520px}
+
+/* swatches */
+.sw{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.dot{flex:none;width:20px;height:20px;border-radius:6px;border:1px solid rgba(20,27,45,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);vertical-align:-5px}
+.sw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.sw-card{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;min-width:0}
+.sw-card .bar{height:36px;border-radius:7px;border:1px solid rgba(20,27,45,.1)}
+.sw-card code{font:500 11.5px/1.3 var(--f-mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-card span{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* code blocks */
+.code{margin:12px 0;border:1px solid #1b2744;border-radius:12px;background:#0f1526;color:#d9e2fa;overflow:hidden}
+.code-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 8px 7px 14px;border-bottom:1px solid #1b2744;font:500 11.5px/1.4 var(--f-mono);color:#8fa1c9}
+.code-bar .copy{flex:none;height:26px;padding:0 10px;border:1px solid #2a3a61;border-radius:6px;background:#17223c;color:#c9d6f5;font:500 11.5px/1 var(--f-mono);cursor:pointer}
+.code-bar .copy:hover{background:#1f2f52;color:#fff}
+.code pre{margin:0;padding:13px 14px;overflow-x:auto;font:12.3px/1.65 var(--f-mono);white-space:pre;tab-size:2}
+.code code{font:inherit;color:inherit;background:none;padding:0}
+
+/* demo frame */
+.demo{position:relative;margin:12px 0;padding:20px;border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}
+.demo.flush{padding:0}
+.demo.dark{background:var(--deep);border-color:#24355d;color:var(--on-deep)}
+.demo.soft{background:var(--brand-weaker);border-color:var(--brand-line)}
+.demo-cap{margin:0 0 12px;font:500 11.5px/1.4 var(--f-mono);letter-spacing:.03em;color:var(--muted)}
+.demo.dark .demo-cap{color:var(--on-deep-2)}
+
+/* wireframes */
+.wires{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.wirebox{padding:14px 14px 12px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.wirebox.wide{grid-column:1/-1}
+.wire-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.wire-title span{font:400 11px/1.4 var(--f-mono);color:var(--muted)}
+.wire{display:flex;flex-direction:column;gap:6px;counter-reset:w}
+.wire .w{display:flex;align-items:baseline;gap:9px;padding:7px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-size:12.3px;line-height:1.45;color:var(--ink-2)}
+.wire .w b{flex:none;min-width:18px;font:600 10.5px/1.5 var(--f-mono);color:var(--brand)}
+.wire .w em{font-style:normal;font-weight:600;color:var(--ink)}
+.wire .w .src{margin-left:auto;flex:none;font:400 10.5px/1.5 var(--f-mono);color:var(--muted);text-align:right}
+.wire .w.hero{background:var(--brand-weaker);border-color:var(--brand-line)}
+.wire .w.deep{background:var(--deep);border-color:var(--deep);color:var(--on-deep-2)}
+.wire .w.deep b{color:var(--deep-accent)}
+.wire .w.deep em{color:var(--on-deep)}
+.wire .w.deep .src{color:var(--on-deep-2)}
+.wire .w.new{border-style:dashed;border-color:var(--brand);background:var(--brand-tint)}
+
+/* misc doc bits */
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.kv .k{padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.kv .k b{display:block;font:600 20px/1.2 var(--f-mono);letter-spacing:-.02em;color:var(--brand)}
+.kv .k span{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted)}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:12px 0;padding:0;list-style:none}
+.check li{position:relative;padding:7px 0 7px 24px;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.check li::before{content:"";position:absolute;left:0;top:12px;width:13px;height:13px;border-radius:4px;background:var(--brand-tint);border:1px solid var(--brand-line-solid)}
+.check li::after{content:"";position:absolute;left:3.5px;top:15.5px;width:5px;height:7px;border:solid var(--brand);border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.check li b{color:var(--ink);font-weight:600}
+.check.no li::before{background:var(--risk-tint);border-color:#efc4bd}
+.check.no li::after{left:4px;top:17px;width:6px;height:0;border-width:0 0 1.5px 0;transform:rotate(-40deg);border-color:var(--risk)}
+.src-link{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.doc-footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+
+/* ============================================================
+   2. CLONE LIBRARY（.ls-* = 与正文代码块逐字一致的组件样式）
+   ============================================================ */
+.ls-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:8px;font:500 15px/1 var(--f-sans);white-space:nowrap;cursor:pointer;text-decoration:none;color:inherit;transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+.ls-btn:hover{text-decoration:none}
+.ls-btn-pri{background:var(--brand);color:#fff}
+.ls-btn-pri:hover{background:var(--brand-hover)}
+.ls-btn-sec{background:#fff;color:var(--ink);border-color:var(--rule-2)}
+.ls-btn-sec:hover{border-color:var(--ink-2)}
+.ls-btn-sm{height:40px;padding:0 15px;border-radius:8px;font-size:14px}
+.ls-btn-xs{height:34px;padding:0 13px;border-radius:7px;font-size:13.5px;background:var(--ink);color:#fff}
+.ls-btn-xs:hover{background:var(--brand)}
+.ls-btn-weak{background:var(--brand-weak);color:var(--brand-deep)}
+.ls-btn-weak:hover{background:#d9e6ff}
+
+.ls-label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ls-label b{color:var(--brand);font-weight:600}
+.ls-label i{width:1px;height:12px;background:var(--rule-2)}
+.ls-h2{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:500;line-height:1.36;letter-spacing:-.016em;color:var(--ink);text-wrap:balance}
+.ls-h2 .brand{color:var(--brand)}
+.ls-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.ls-link{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-size:15px;font-weight:500;line-height:1.4;text-decoration:none;white-space:nowrap}
+.ls-link:hover{text-decoration:underline;text-underline-offset:3px}
+.ls-lead{max-width:680px;margin:14px 0 0;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+
+.ls-nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.ls-nav-in{display:flex;align-items:center;gap:28px;height:64px;max-width:1248px;margin:0 auto;padding:0 24px}
+.ls-logo{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.ls-logo .mark{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font:700 12px/1 var(--f-mono)}
+.ls-menu{display:flex;gap:2px;margin-left:8px}
+.ls-menu a{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:7px;color:var(--ink-2);font-size:15px;text-decoration:none;white-space:nowrap}
+.ls-menu a:hover{color:var(--ink);background:var(--paper-2)}
+.ls-nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ls-nav-plain{display:flex;align-items:center;height:36px;padding:0 10px;border-radius:7px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.ls-nav-plain:hover{background:var(--paper-2);color:var(--ink)}
+
+.ls-hero{max-width:1248px;margin:0 auto;padding:0 24px}
+.ls-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5%;align-items:center;padding:clamp(76px,9vw,138px) 0 62px}
+.ls-hero h1{margin:0;font-size:clamp(34px,3.32vw,44px);font-weight:500;line-height:1.24;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.ls-hero h1 span{display:block;color:var(--brand)}
+.ls-hero-pitch{max-width:475px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.ls-hero-pitch p{margin:0}
+.ls-hero-pitch .muted{margin-top:6px;color:var(--muted)}
+.ls-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ls-poster{position:relative;display:grid;place-items:center;aspect-ratio:16/9;margin:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--paper-2) 0%,var(--brand-tint) 55%,#fff 100%)}
+.ls-poster::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid-line,var(--rule)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line,var(--rule)) 1px,transparent 1px);background-size:44px 44px;opacity:.55}
+.ls-poster .cap{position:relative;z-index:1;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:#fff;font:500 12px/1.4 var(--f-mono);color:var(--muted)}
+.ls-poster .play{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--brand);box-shadow:0 12px 28px -12px rgba(16,26,51,.35);font-size:20px}
+
+.ls-hero-b{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:480px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
+.ls-hero-b .copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,64px)}
+.ls-hero-b h1{margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;line-height:1.08;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.ls-hero-b h1 span{display:block;color:var(--brand)}
+.ls-hero-b .lead{max-width:440px;margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2)}
+.ls-hero-b .panel{display:grid;place-items:center;padding:24px;background-color:var(--brand-weaker);background-image:linear-gradient(var(--brand-line) 1px,transparent 1px),linear-gradient(90deg,var(--brand-line) 1px,transparent 1px);background-size:40px 40px}
+.ls-hero-b .sheet{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);padding:18px;border:1px solid var(--brand-line);border-radius:12px;background:#fff;box-shadow:0 18px 40px -24px rgba(38,54,158,.35)}
+.ls-hero-b .sheet b{font-size:13px;font-weight:600;color:var(--brand-deep)}
+.ls-hero-b .sheet span{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.ls-hero-b .sheet span:last-child{border-bottom:0}
+.ls-hero-b .sheet em{font-style:normal;color:var(--muted)}
+
+.ls-why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 38px;margin-top:26px}
+.ls-why3 > div{border-top:1px solid var(--rule-2);padding-top:24px}
+.ls-why3 h3{margin:0;font-size:17px;font-weight:500;line-height:1.5;color:var(--ink);text-wrap:balance}
+.ls-why3 p{margin:10px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.ls-why4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin-top:20px}
+.ls-why4 > div{padding:20px;border-left:1px solid var(--brand-line)}
+.ls-why4 h3{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-why4 .n{flex:none;font:600 12px/1 var(--f-mono);color:var(--brand)}
+.ls-why4 p{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+
+.ls-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ls-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ls-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px 24px 24px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+a.ls-card:hover{border-color:var(--rule-2);box-shadow:0 12px 28px -18px var(--shadow-color)}
+.ls-card .ic{display:grid;place-items:center;width:36px;height:36px;margin-bottom:6px;border-radius:9px;background:var(--brand-tint);color:var(--brand)}
+.ls-card h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.ls-card p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.ls-card .more{margin-top:auto;padding-top:12px;font-size:13px;font-weight:500;color:var(--brand)}
+.ls-card-soft{border-color:var(--brand-line)}
+.ls-card-soft:hover{border-color:var(--brand-line-solid);box-shadow:0 18px 40px -26px rgba(38,54,158,.32)}
+
+.ls-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap}
+.ls-tag{display:inline-block;padding:6px 12px;border-radius:6px;background:var(--brand-weak);color:var(--brand-deep);font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap}
+.ls-stack{margin:0;border-top:1px solid var(--rule-2)}
+.ls-stack > div{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule-2)}
+.ls-stack dt{font-size:14px;color:var(--muted)}
+.ls-stack dd{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+
+.ls-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ls-counts > a{padding-left:16%;border-left:1px solid var(--rule);color:inherit;text-decoration:none}
+.ls-counts > a:first-child{padding-left:0;border-left:0}
+.ls-counts strong{display:block;font-size:clamp(32px,3.2vw,46px);font-weight:550;line-height:1.15;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ls-counts span{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:15px;color:var(--ink-2)}
+
+.ls-faq{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.ls-faq-acc{max-width:820px;border-top:1px solid var(--rule-2)}
+.ls-faq-acc details{border-bottom:1px solid var(--rule)}
+.ls-faq-acc summary{display:flex;align-items:center;gap:12px;padding:18px 4px;font-size:16px;font-weight:500;line-height:1.5;color:var(--ink);cursor:pointer;list-style:none}
+.ls-faq-acc summary::-webkit-details-marker{display:none}
+.ls-faq-acc summary::before{content:"";flex:none;width:1em;height:1em;rotate:-90deg;background:var(--brand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate var(--dur)}
+.ls-faq-acc details[open] summary::before{rotate:0deg}
+.ls-faq-ans{margin:0;padding:0 4px 18px 28px;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+
+.ls-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ls-story{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--brand-line);border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow var(--dur-slow)}
+.ls-story:hover{box-shadow:0 18px 40px -26px rgba(38,54,158,.35)}
+.ls-story-media{position:relative;height:180px;background:linear-gradient(135deg,var(--brand-weak) 0%,var(--brand-weaker) 62%,#fff 100%)}
+.ls-story-media::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--brand-line) 1px,transparent 1px),linear-gradient(90deg,var(--brand-line) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.ls-story-tag{position:absolute;left:16px;top:16px;z-index:1;padding:8px 12px;border-radius:8px;background:#fff;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--brand-deep)}
+.ls-story-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:20px 20px 12px}
+.ls-story-kicker{font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:.02em;color:var(--brand)}
+.ls-story h3{margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-story p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.ls-story-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ls-story-facts span{padding:4px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);font-size:12px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
+.ls-story-cta{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--brand-line-solid);font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--brand)}
+.ls-story-cta span{transition:transform var(--dur)}
+.ls-story:hover .ls-story-cta span{transform:translateX(3px)}
+
+.ls-fcard{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:0 22px;scroll-margin-top:88px}
+.ls-fcard-head{display:flex;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.ls-fnum{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:7px;background:var(--brand-tint);color:var(--brand-hover);font:600 12px/1 var(--f-mono)}
+.ls-fcard-head h3{flex:1;margin:0;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink)}
+.ls-fcount{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ls-flist{list-style:none;margin:0;padding:0}
+.ls-flist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;margin:0;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.ls-flist li:last-child{border-bottom:0}
+.ls-flist .ok{color:var(--pass);font-weight:600}
+.ls-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.ls-index a{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:12.5px;line-height:1.4;color:var(--ink-2);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-index a b{font:600 10.5px/1 var(--f-mono);color:var(--brand)}
+.ls-index a:hover{border-color:var(--rule-2);color:var(--ink)}
+
+.ls-case-head{display:grid;grid-template-columns:minmax(0,1fr) 200px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ls-case-head .main{padding:24px 28px 24px 0}
+.ls-case-head .side{display:flex;align-items:flex-end;padding:24px 0 24px 20px;border-left:1px solid var(--ink);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.ls-case-title{margin:14px 0 10px;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.ls-case-lead{max-width:640px;margin:0;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.ls-case-body{display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px;max-width:760px;margin-top:24px}
+.ls-share{position:sticky;top:86px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.ls-share span{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--brand-weak);color:var(--brand-deep);font-size:13px;font-weight:500}
+.ls-case-body h2{margin:26px 0 10px;font-size:30px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.ls-case-body p{margin:0 0 14px;font-size:17px;line-height:1.8;color:var(--ink-2)}
+.ls-whybox{padding:20px 22px;border:1px solid var(--brand-line);border-radius:12px;background:var(--brand-weaker)}
+.ls-whybox h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--brand-deep)}
+.ls-whybox p{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+
+.ls-res{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow var(--dur-slow)}
+.ls-res:hover{box-shadow:0 18px 40px -26px rgba(38,54,158,.35)}
+.ls-res-media{display:flex;flex-direction:column;justify-content:space-between;height:150px;padding:18px 20px;background:linear-gradient(135deg,#3f63ff 0%,#26369e 100%);color:#fff}
+.ls-res-media .k{font:500 11.5px/1.4 var(--f-mono);letter-spacing:.06em;opacity:.85}
+.ls-res-media .t{font-size:15px;font-weight:500;line-height:1.4}
+.ls-res-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:18px 20px 10px}
+.ls-res h3{margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-res p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.ls-res-cta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:14px 20px;border-top:1px solid var(--brand-line-solid);font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--brand)}
+
+.ls-foot-light{padding:34px 0 26px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.ls-foot-dark{padding:34px 24px 26px;background:var(--deep-night);color:var(--on-deep-2)}
+.ls-foot-cols{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:24px;max-width:1248px;margin:0 auto}
+.ls-foot-cols h4{margin:0 0 8px;font:500 12px/1.4 var(--f-sans);letter-spacing:.04em;color:var(--muted)}
+.ls-foot-dark h4{color:var(--on-deep-2)}
+.ls-foot-cols a{display:block;padding:3px 0;font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.ls-foot-dark a{color:var(--on-deep-2)}
+.ls-foot-cols a:hover{color:var(--brand)}
+.ls-foot-dark a:hover{color:#fff}
+.ls-foot-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1248px;margin:22px auto 0;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px}
+.ls-foot-dark .ls-foot-bar{border-top-color:var(--deep-line)}
+
+/* grid background helper */
+.ls-bggrid-dark{background-color:var(--deep);background-image:linear-gradient(var(--deep-grid) 1px,transparent 1px),linear-gradient(90deg,var(--deep-grid) 1px,transparent 1px);background-size:56px 56px}
+
+/* demo-level paddings so specimens stay compact */
+.demo .ls-hero-grid{padding:26px 0 18px}
+.demo .ls-hero{padding:0}
+.demo .ls-hero-b h1{font-size:clamp(24px,2.4vw,34px)}
+.demo .ls-nav-in{padding:0 16px;height:56px}
+.demo .ls-counts strong{font-size:34px}
+
+/* responsive */
+@media (max-width:1080px){
+  .doc-shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{display:none}
+  .ls-menu{display:none}
+}
+@media (max-width:900px){
+  .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wires{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .ls-grid4,.ls-why4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ls-why4 > div:nth-child(odd){border-left:0}
+  .ls-grid3,.ls-stories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ls-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ls-faq{grid-template-columns:1fr}
+  .ls-case-head{grid-template-columns:1fr}
+  .ls-case-head .side{align-items:flex-start;padding:12px 0 16px;border-left:0;border-top:1px solid var(--ink)}
+  .check{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .doc-nav nav{display:none}
+  .ls-hero-grid{grid-template-columns:1fr;row-gap:22px}
+  .ls-grid3,.ls-grid4,.ls-stories,.ls-why3,.ls-why4{grid-template-columns:1fr}
+  .ls-why4 > div{border-left:0;border-top:1px solid var(--brand-line);padding:16px 0}
+  .ls-counts{grid-template-columns:1fr;gap:14px}
+  .ls-counts > a{padding-left:0;border-left:0;padding-top:14px;border-top:1px solid var(--rule)}
+  .ls-counts > a:first-child{padding-top:0;border-top:0}
+  .ls-stack > div{grid-template-columns:1fr;gap:8px}
+  .ls-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ls-case-body{grid-template-columns:1fr}
+  .ls-share{position:static;flex-direction:row}
+  .ls-index{grid-template-columns:1fr}
+  .ls-lead{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<header class="doc-nav">
+  <div class="doc-nav-in">
+    <span class="doc-brand"><span class="mark">LS</span>Design Reference</span>
+    <nav aria-label="本页导航">
+      <a href="#tldr">结论</a>
+      <a href="#sites">两站拆解</a>
+      <a href="#tokens">Design Tokens</a>
+      <a href="#components">Clone 组件</a>
+      <a href="#blueprints">页面蓝图</a>
+      <a href="#cases-blueprint">案例页</a>
+      <a href="#features-blueprint">功能页</a>
+      <a href="#migration">落地与 QA</a>
+      <a href="#evidence">证据</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-shell">
+<aside class="toc" aria-label="目录">
+  <p class="toc-title">Contents</p>
+  <a href="#tldr">00 · 结论先行</a>
+  <a href="#sites">01 · 两站拆解</a>
+  <a class="t2" href="#nb">NocoBase</a>
+  <a class="t2" href="#ds">deepset</a>
+  <a class="t2" href="#compare">并排对照</a>
+  <a href="#tokens">02 · Design Tokens</a>
+  <a class="t2" href="#t-color">颜色</a>
+  <a class="t2" href="#t-type">字体与字阶</a>
+  <a class="t2" href="#t-layout">布局·间距·圆角·阴影</a>
+  <a class="t2" href="#t-contrast">对比度检查</a>
+  <a class="t2" href="#t-tailwind">Tailwind v4 映射</a>
+  <a href="#components">03 · Clone 组件（14 个）</a>
+  <a class="t2" href="#c-nav">导航 / 公告条</a>
+  <a class="t2" href="#c-sectionhead">Label + Section head</a>
+  <a class="t2" href="#c-hero">Hero A / B</a>
+  <a class="t2" href="#c-reasons">Why / 四类问题</a>
+  <a class="t2" href="#c-card">Card 卡片</a>
+  <a class="t2" href="#c-stack">Stack 清单 / chips</a>
+  <a class="t2" href="#c-stats">Stats 数字带</a>
+  <a class="t2" href="#c-faq">FAQ 手风琴</a>
+  <a class="t2" href="#c-story">Story 卡</a>
+  <a class="t2" href="#c-fcard">Feature 分组卡</a>
+  <a class="t2" href="#c-case">编辑式案例</a>
+  <a class="t2" href="#c-res">Resource 卡</a>
+  <a class="t2" href="#c-footer">Footer 两种</a>
+  <a class="t2" href="#c-micro">微细节清单</a>
+  <a href="#blueprints">04 · 页面重构蓝图</a>
+  <a class="t2" href="#bp-home">首页</a>
+  <a class="t2" href="#cases-blueprint">cases.html</a>
+  <a class="t2" href="#features-blueprint">features.html</a>
+  <a class="t2" href="#bp-contact">contact.html</a>
+  <a href="#migration">05 · 迁移顺序与 QA</a>
+  <a href="#evidence">06 · 证据附录</a>
+</aside>
+
+<main>
+<!-- ============================================================
+     封面
+     ============================================================ -->
+<div class="doc-hero md" id="top">
+  <div class="ls-label"><b>LinkSense · 官网重构参考</b><i></i><span>Design Token &amp; Clone Handbook</span></div>
+  <h1>NocoBase × deepset<br><span class="t-brand">Design Token 与可 Clone 重构参考</span></h1>
+  <p class="lead-doc">把 nocobase.com 与 deepset.ai 两站的配色、字阶、间距、组件和页面编排拆到可复制粘贴的粒度；再映射到 LinkSense 草稿的 4 个页面（首页 / 功能 / 实践案例 / 联系我们），含三个实践案例怎么排得专业可信、21 组 93 项功能页怎么保留与升级。</p>
+  <div class="meta-row">
+    <span class="pill brand">检查时间 · 2026-12-25</span>
+    <span class="pill">无头 Chrome · 1440×900 实测</span>
+    <span class="pill">采样 13 个页面</span>
+    <span class="pill mono">tokens.css</span>
+    <span class="pill mono">tokens.json</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     00 · 结论先行
+     ============================================================ -->
+<section class="blk md" id="tldr">
+  <div class="sec-kicker"><i></i>00 · 结论先行</div>
+  <h2 class="sec">一句话：NocoBase 给「骨架与节奏」，deepset 给「信任与编排」</h2>
+  <p class="lead-doc">两站都是浅色纸面 + 发丝线 + 单主色蓝，可以合成一套 token。你的草稿站已经在用 NocoBase 同名的 token（<code>--paper / --ink / --rule / --brand / --deep / --f-sans / --f-mono</code>）——改造的难点不在变量，而在<strong>浅色占比</strong>和 <strong>cases / features 两个内容页面</strong>。</p>
+
+  <div class="kv">
+    <div class="k"><b>1248</b><span>NocoBase 容器宽度（px），节距 120px；卡片 12px 圆角 + 1px <code>--rule</code>，网格间距 18px。</span></div>
+    <div class="k"><b>1360</b><span>deepset 内容宽度（1440 − 2×40），节距 64–160px；卡片 12px 圆角 + 1px 浅蓝描边。</span></div>
+    <div class="k"><b>3 / 4</b><span>两站页面里深色区块的数量：NocoBase 首页 0，deepset 首页只有深色页脚（+ 公告条）。</span></div>
+  </div>
+
+  <h3>给你的 5 条可执行结论</h3>
+  <ol>
+    <li><strong>蓝不用换。</strong>三家主色色相都在同一蓝区（NocoBase <code>#325bda</code> · deepset <code>#3356f1</code> · LinkSense <code>#1966e2</code>）。保留 <code>--brand:#1966e2</code>，把 deepset 的 <code>#e5edff</code> / <code>#f4f7fc</code> / <code>rgba(202,215,248,.65)</code> 作为新增的「信任层面与线」（见 02 节完整 <code>tokens.css</code>）。</li>
+    <li><strong>首页改成「浅色为主，深色只留 2 处」。</strong>现在草稿的深紫 Hero + 深蓝场景区占比过高；两站都不这么用。深色只保留<strong>部署命令行区</strong>和<strong>页脚</strong>，做首尾呼应。</li>
+    <li><strong>首页屏序套 NocoBase 节奏</strong>：Hero（含视频 poster）→ 事实带 → 四类问题 → 6 张价值卡 → 六层生态 → 落地路径 → 实践案例 → 部署 → FAQ → 服务/联系 → 页脚。详细到每屏的规格与文案口径见 <a href="#bp-home">4.1</a>。</li>
+    <li><strong>两个内页各有现成模板</strong>：<code>cases.html</code> 抄 deepset 的「编辑式案例」（分栏头、CASE STUDY 胶囊、阅读时长、44px 分享 rail、680–760 正文列、淡蓝结论块）；<code>features.html</code> 保留独立页 + 21 组平铺 + 93 项不变，抄 NocoBase <code>/features/</code> 的「索引 + 分组卡」。</li>
+    <li><strong>「显得专业、真实」靠克制，不靠造证。</strong>三个实践案例统一叫「实践案例 / 场景样本」，写具体事实（团队规模、部署方式、模型、资料量），<strong>不编客户 Logo、不编证言、不编效果百分比</strong>——deepset 的版面 + 你们的真实细节就够了（清单见 <a href="#cases-blueprint">4.2</a>）。</li>
+  </ol>
+</section>
+
+<!-- ============================================================
+     01 · 两站拆解
+     ============================================================ -->
+<section class="blk md" id="sites">
+  <div class="sec-kicker"><i></i>01 · 现场拆解</div>
+  <h2 class="sec">两站各自贡献什么：工程编辑感 vs 企业信任感</h2>
+  <p>采样时间 <strong>2026-12-25</strong>，无头 Chrome 视口 1440×900，滚动触发懒加载后读取计算样式；共采样 13 个页面（首页 + 功能/客户/案例/平台/企业方案等）。所有数值均为实测，来源与限制见 <a href="#evidence">06 证据附录</a>。</p>
+
+  <h3 id="nb">1.1 NocoBase — 「工程编辑感」</h3>
+  <p>全站<strong>浅色纸面 + 白卡 + 发丝线</strong>，品牌蓝只做小面积强调；标题用 450–500 字重 + 紧排，正文 16px/1.75（中文）。首页几乎没有任何深色区块——深色只出现在产品截图里。</p>
+
+  <div class="wires">
+    <div class="wirebox">
+      <div class="wire-title">NocoBase 首页 · 屏序骨架 <span>实测 1440 · 全页约 6.1K px</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>导航</em> · sticky 64px<span class="src">paper/90 + blur</span></div>
+        <div class="w hero"><b>02</b><em>Hero 双栏</em> H1 两行 / 右 pitch + CTA → 16:9 poster<span class="src">50/50 · gap 5%</span></div>
+        <div class="w"><b>03</b><em>Customers</em> Logo 带 42px + 一行 case 条<span class="src">border-t/b rule</span></div>
+        <div class="w"><b>04</b><em>Why</em> · label + H2 + 3 栏发丝线理由<span class="src">gap 38 · 顶线 rule-2</span></div>
+        <div class="w"><b>05</b><em>How</em> · 6 卡 3×2 + 3 列 trio<span class="src">card 12 · gap 18</span></div>
+        <div class="w"><b>06</b><em>Tools</em> 开放生态：左标题 / 右 chips 清单<span class="src">0.78fr : 1.22fr</span></div>
+        <div class="w"><b>07</b><em>Studio</em> 左文案 / 右截图<span class="src">同 0.78 : 1.22</span></div>
+        <div class="w"><b>08</b><em>Apps</em> 4 列图标条目<span class="src">顶线 + 24px 图标</span></div>
+        <div class="w"><b>09</b><em>FAQ</em> 左标题 / 右手风琴<span class="src">1fr : 2fr · 820 宽</span></div>
+        <div class="w"><b>10</b><em>Open source</em> 左文案 + 右 3 个数字<span class="src">tabular-nums · 46px</span></div>
+        <div class="w"><b>11</b><em>Footer</em> 5 列 + 版权条<span class="src">padding 56/40</span></div>
+      </div>
+    </div>
+    <div class="wirebox">
+      <div class="wire-title">NocoBase 其他页面 · 结构 <span>/features/ · /customers/</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>/features/</em> H1 36 + 导语 + 6 域锚点索引<span class="src">fd-index 高 188</span></div>
+        <div class="w"><b>02</b><em>每域</em> H2 28 + 4 列卡片（286 宽，gap 18）<span class="src">icon + 标题 + ↗</span></div>
+        <div class="w"><b>03</b><em>卡片内</em> 2–3 行简介 + 4 条 hairline 清单<span class="src">border-bottom rule</span></div>
+        <div class="w"><b>04</b><em>/customers/</em> 大标题 → 特色大卡 → 3 列网格<span class="src">图 + 客户故事 / 日期 / 作者</span></div>
+        <div class="w"><b>05</b><em>客户故事详情</em> post-hero 880 → 封面 1200×390<span class="src">→ 正文 896 + 右 TOC 240 / gap 64</span></div>
+        <div class="w"><b>06</b><em>文末</em> 相关案例 3 列 384 宽 + CTA 行<span class="src">post-more / post-end</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:24%">项</th><th>NocoBase 实测（2026-12-25）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Token 命名</strong></td><td><span class="mono">--paper #f8fafc · --paper-2 #f1f3f6 · --card #fff · --ink #131822 · --ink-2 #3d434d · --muted #666c77 · --rule #dbdee3 · --rule-2 #b9bec6 · --brand #325bda · --brand-hover #2347c5 · --brand-tint #e5efff · --deep #14203e · --deep-2 #1b284a · --on-deep #f2f5fb · --on-deep-2 #b5bed2</span>（源文件为 oklch，此处为 sRGB 换算）</td></tr>
+      <tr><td><strong>字体</strong></td><td>Archivo（variable 100–900）+ IBM Plex Mono 400/500；产品截图内层是 Inter</td></tr>
+      <tr><td><strong>字阶</strong></td><td>H1 EN 48/52.3 · 450 · -0.033em；H1 中文 clamp(34,3.32vw,44)/1.24 · 500 · -0.02em；H2 clamp(22,2.2vw,28)/1.36 · 500；H3 17/1.5 · 500–600；正文 16/1.75（中）；小字 14.5 / 13</td></tr>
+      <tr><td><strong>布局</strong></td><td>容器 <span class="mono">1248px</span> · padding-inline 24（≤600 为 16）· 节距 <span class="mono">padding-top:120px</span>（≤900 为 84）· section-head 与正文间距 44（32）</td></tr>
+      <tr><td><strong>导航</strong></td><td>sticky 64 高 · <span class="mono">paper/90 + saturate(1.4) blur(10px)</span> · 底边 1px rule · 菜单项 36 高 / 15px / radius 7 / hover paper-2 · 右侧 CTA 34 高 radius 7 · <span class="mono">--ink</span> 底</td></tr>
+      <tr><td><strong>按钮</strong></td><td>主：<span class="mono">--brand</span> / 高 44 / padding 0 20 / radius 8 / 15px 500；小号 40 高（hero 用）/ padding 0 15 / 14px；次按钮白底 + <span class="mono">--rule-2</span> 描边</td></tr>
+      <tr><td><strong>卡片</strong></td><td>白底 · 1px <span class="mono">--rule</span> · radius 12 · padding 22 24 24 · 图标 tile 36×36 radius 9（brand-tint 底）· hover 只改 border→rule-2 + <span class="mono">0 12px 28px -18px</span></td></tr>
+      <tr><td><strong>网格</strong></td><td>3 列 gap 18（价值卡）· 3 列 gap 12/38 顶线理由 · FAQ 1fr:2fr gap 32 · 客户卡片 3 列 gap 40/24 · 特性 4 列 286 宽 gap 18</td></tr>
+      <tr><td><strong>细节</strong></td><td>label = 蓝色 b + 1px 竖线 + muted 英文；section-head 与右侧链接基线对齐；<span class="mono">text-wrap: balance/pretty</span>；数字 <span class="mono">tabular-nums</span>；锚点 <span class="mono">scroll-padding-top: 80px</span>；<span class="mono">prefers-reduced-motion</span> / <span class="mono">prefers-contrast</span> 均有分支；中文单独字号/行高</td></tr>
+      <tr><td><strong>断点</strong></td><td>1080 / 1000 / 960 / 900 / 850 / 840 / 800 / 760 / 720 / 700 / 640 / 600 / 520 / 480 / 400 / 360（首页实测）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>注意它的信任来源：</b>NocoBase 首页的 Logo 墙是实名大客户（Lenovo、SONY、NTT DATA、American Express、SMBC、SunGROW…）。LinkSense 暂时没有这类客户，<strong>不要照搬实名 Logo 墙</strong>——把位置换成「事实带」和「开源自托管」的事实（见 4.1）。</div>
+
+  <h3 id="ds">1.2 deepset — 「企业信任感」</h3>
+  <p>白底为主，用 <strong>#f4f7fc / #e5edff 两个淡蓝面</strong>做屏间节奏，深色只做页脚；大字号标题（78 → 64 → 48 → 24），卡片用 <span class="mono">1px rgba(202,215,248,.65)</span> 浅蓝描边而不是灰色；案例体系是整站最值得抄的部分。</p>
+
+  <div class="wires">
+    <div class="wirebox">
+      <div class="wire-title">deepset 首页 · 屏序骨架 <span>实测 1440 · 全页约 5.8K px</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>导航 68</em> fixed + 顶部 36 深色公告条<span class="src">#16182b</span></div>
+        <div class="w hero"><b>02</b><em>Hero 分栏</em> 左 78px 双色标题 + 2 CTA / 右蓝图面板<span class="src">右栏 brand-weaker + 网格</span></div>
+        <div class="w"><b>03</b><em>Trusted by</em> 整屏 #f4f7fc + 3 张故事卡<span class="src">图 224 · logo 片 160×92</span></div>
+        <div class="w"><b>04</b><em>Why organizations choose</em> 4 列左描边理由<span class="src">325 宽 · padding 20</span></div>
+        <div class="w"><b>05</b><em>Build &amp; run</em> 左 4 条手风琴卡 / 右轨道图<span class="src">条目 555×163 · radius 12</span></div>
+        <div class="w"><b>06</b><em>Control</em> 左标题 + 按钮 / 右 4 条编号列表<span class="src">border-top 浅蓝线 · pad 24</span></div>
+        <div class="w"><b>07</b><em>Resources</em> 整屏 #e5edff + 3 张资源卡<span class="src">卡片 radius 12 · tag-pill</span></div>
+        <div class="w deep"><b>08</b><em>Footer</em> 深色 #161731 + 订阅<span class="src">约 559 高</span></div>
+      </div>
+    </div>
+    <div class="wirebox">
+      <div class="wire-title">deepset 案例体系 · 结构 <span>/case-studies · 详情页</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>列表页</em> 80px 大标题 + 2 列 1px 网格卡<span class="src">深 Navy 线稿感</span></div>
+        <div class="w"><b>02</b><em>详情页顶部</em> 4px 阅读进度条 + BACK TO RESOURCES<span class="src">sticky 下划线动画</span></div>
+        <div class="w"><b>03</b><em>标题区</em> 1px 分栏：左 CASE STUDY 胶囊 + 44px 标题 + 导语<span class="src">右栏 7 min read</span></div>
+        <div class="w"><b>04</b><em>头图</em> 通栏（无圆角）→ 正文 680 列<span class="src">左 40 分享 rail</span></div>
+        <div class="w"><b>05</b><em>正文</em> 17/1.8 · H2 32 · 淡蓝 TL;DR 框<span class="src">关键指标卡 90.2% / 40%</span></div>
+        <div class="w"><b>06</b><em>文末</em> 大 CTA + 3 张资源卡<span class="src">#e5edff 底</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:24%">项</th><th>deepset 实测（2026-12-25）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Token 命名</strong></td><td>surface <span class="mono">#fff / #f6f7f8 / #e4e6ed / #cfd2e1</span> · brand <span class="mono">#3356f1</span> · brand-weak <span class="mono">#e5edff</span> · brand-weaker <span class="mono">#f4f7fc</span> · borderline <span class="mono">#cfd2e1</span> · borderline-brand <span class="mono">rgba(202,215,248,.65)</span> · ink <span class="mono">#1b1d3b</span> · deep <span class="mono">#161731</span> · bright-blue-700 <span class="mono">#26369e</span></td></tr>
+      <tr><td><strong>字体</strong></td><td><strong>Haffer</strong>（商业字体，500 为主）+ Inter；H1 78/78/500/-0.02em；H2 64 或 48/52.8；H3 36 或 24/28.8；条目 h3 20/24；正文 16–18/1.3–1.5</td></tr>
+      <tr><td><strong>布局</strong></td><td>站点最大宽 1440（两侧 40 → 内容 1360）· 栏 12% 栅格（grid unit 12px）· 节距 token 64 / 80 / 96 / 120 / 160</td></tr>
+      <tr><td><strong>导航</strong></td><td>fixed 68 高（内 12 padding）· 公告条 fixed 36 高（top 76）· 主 CTA radius 8 / padding 14 18 / 15px 500</td></tr>
+      <tr><td><strong>按钮</strong></td><td>主：<span class="mono">--brand #3356f1</span> · radius 8 · 15/500；次：<span class="mono">#e4e6ed</span> 底 + 深字；大号 padding 18 24 / 18px 700</td></tr>
+      <tr><td><strong>卡片</strong></td><td>故事卡 433×379 · radius 12 · 1px <span class="mono">rgba(202,215,248,.65)</span> · 图高 224 · 图右上白底 logo 片 160×92 radius 8 · 底栏 CTA 上边框 <span class="mono">#cad7f8</span> · hover 无阴影（几乎全站无 box-shadow）</td></tr>
+      <tr><td><strong>面节奏</strong></td><td>白 → <span class="mono">#f4f7fc</span>（信任带）→ 白 → <span class="mono">#e5edff</span>（资源带）→ <span class="mono">#161731</span>（页脚）</td></tr>
+      <tr><td><strong>案例模板</strong></td><td>标签 <span class="mono">CASE STUDY</span> 胶囊（brand-weak 底 / 6px radius / 12 24）· 阅读时长 7 min read 放在标题区右栏底部 · 正文 680 宽 · 分享 rail 40px 方块 · 指标卡（90.2% / 40%）· 相关资源 3 列</td></tr>
+      <tr><td><strong>细节</strong></td><td>字体全大写 + 0.13px 字距只给 footer 分组标题 / 标签 / CTA 行；4px 阅读进度条；下划线 hover 动画；<span class="mono">prefers-reduced-motion</span>；图片懒加载；SVG 细线插画（轨道/蓝图/网格）</td></tr>
+      <tr><td><strong>断点</strong></td><td>991 / 767 / 479（Webflow 标准三档）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>注意它的信任来源：</b>deepset 用实名客户 Logo（European Commission、BMW、Lufthansa、Cisco、NetApp、Intel…）+ 合规徽章（SOC 2 / ISO 27001 / GDPR / HIPAA）+ 指标卡。你有的是开源数字与部署事实——<strong>取它的版面，不取它的证据</strong>。</div>
+
+  <h3 id="compare">1.3 并排对照：给 LinkSense 的取舍</h3>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:15%">维度</th><th style="width:25%">NocoBase</th><th style="width:25%">deepset</th><th>LinkSense 取舍</th></tr></thead>
+    <tbody>
+      <tr><td>底色策略</td><td><code>--paper</code> 浅底 + 白卡；无深色区块</td><td>白 / <code>#f4f7fc</code> / <code>#e5edff</code> / <code>#161731</code> 四级面</td><td>浅色为主；深色只留部署区 + 页脚，首尾呼应</td></tr>
+      <tr><td>主色</td><td><code>#325bda</code>（偏 indigo）</td><td><code>#3356f1</code>（偏 royal）</td><td>保留 <code>#1966e2</code>；增补 deepset 的淡蓝面层做「信任层」</td></tr>
+      <tr><td>字体</td><td>Archivo + IBM Plex Mono</td><td>Haffer（商业）+ Inter</td><td>继续 Archivo + 中文 PingFang/Noto；不引入 Haffer</td></tr>
+      <tr><td>字阶</td><td>48 → 28 → 17 → 14.5</td><td>78 → 64 → 48 → 24 → 18</td><td>中文 H1 34–44 / H2 26–30 / H3 17–20；英文版可放到 56–64</td></tr>
+      <tr><td>容器 / 节距</td><td>1248 / 120（≤900 → 84）</td><td>1360 / 64–160</td><td>1248 + <code>clamp(84px, 9vw, 120px)</code>（和草稿已一致）</td></tr>
+      <tr><td>圆角 / 描边</td><td>7 / 8 / 9 / 12 / 14 · 1px <code>--rule</code></td><td>6 / 8 / 12 / 16 · 1px 浅蓝描边</td><td>常规用灰蓝线，<strong>信任类卡片</strong>（案例/资源/结论块）用浅蓝线</td></tr>
+      <tr><td>卡片密度</td><td>克制：大量留白，弱化装饰</td><td>信息更满：数字 + 标签 + 面块</td><td>首页中段跟 NocoBase；案例 / 服务 / 资源区跟 deepset</td></tr>
+      <tr><td>案例呈现</td><td>实名 Logo 墙 + case 条 + 长文 TOC</td><td>大图故事卡 + 编辑式长文 + 指标卡</td><td>只学 deepset 模板；匿名化处理，不造 Logo / 证言</td></tr>
+      <tr><td>信任语言</td><td>OSS 数字（Stars / Forks / Releases）</td><td>实名客户 + 合规徽章 + 指标</td><td>OSS 数字 + 部署事实 + 可验证的治理清单</td></tr>
+      <tr><td>动效</td><td>只做 hover 边/影/箭头</td><td>hover 底色 + 字号下划线；无滚动大动效</td><td>150–300ms；尊重 <code>prefers-reduced-motion</code></td></tr>
+    </tbody>
+  </table></div>
+</section><!-- ============================================================
+     02 · Design Tokens
+     ============================================================ -->
+<section class="blk md" id="tokens">
+  <div class="sec-kicker"><i></i>02 · Design Tokens</div>
+  <h2 class="sec">一套 token：保留 NocoBase 的命名，加上 deepset 的「信任层」</h2>
+  <p>分三层：<strong>L1 原始色</strong>（两站 + LinkSense 现有）→ <strong>L2 语义 token</strong>（下表与 <code>tokens.css</code>，一套命名）→ <strong>L3 组件 token</strong>（圆角、阴影、容器、节距，见 2.3）。配套文件：<code>docs/design-reference/tokens.css</code> 与 <code>tokens.json</code>，本页的色卡和组件预览用的就是这套值。</p>
+
+  <h3 id="t-color">2.1 颜色：纸面 → 淡蓝信任层 → 深色收尾</h3>
+  <div class="sw-grid">
+    <div class="sw-card"><span class="bar" style="background:#fbfcfe"></span><code>--paper #fbfcfe</code><span>页面底 · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#f3f6fb"></span><code>--paper-2 #f3f6fb</code><span>交替带 / hover · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#141b2d"></span><code>--ink #141b2d</code><span>标题正文 · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#3b465c"></span><code>--ink-2 #3b465c</code><span>次级正文 · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#6b768c"></span><code>--muted #6b768c</code><span>说明 / 标签 · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#1966e2"></span><code>--brand #1966e2</code><span>主按钮 / 链接 · 保留</span></div>
+    <div class="sw-card"><span class="bar" style="background:#0f52c4"></span><code>--brand-hover #0f52c4</code><span>主按钮 hover</span></div>
+    <div class="sw-card"><span class="bar" style="background:#eaf2ff"></span><code>--brand-tint #eaf2ff</code><span>图标 tile / 高亮底</span></div>
+    <div class="sw-card"><span class="bar" style="background:#e5edff"></span><code>--brand-weak #e5edff</code><span>新增 · deepset 信任面</span></div>
+    <div class="sw-card"><span class="bar" style="background:#f4f7fc"></span><code>--brand-weaker #f4f7fc</code><span>新增 · 故事 / 结论块底</span></div>
+    <div class="sw-card"><span class="bar" style="background:#cad7f8"></span><code>--brand-line-solid #cad7f8</code><span>新增 · 卡片底栏线</span></div>
+    <div class="sw-card"><span class="bar" style="background:#26369e"></span><code>--brand-deep #26369e</code><span>新增 · 淡蓝底上的字</span></div>
+    <div class="sw-card"><span class="bar" style="background:#101a33"></span><code>--deep #101a33</code><span>深色区 · 原草稿</span></div>
+    <div class="sw-card"><span class="bar" style="background:#16182b"></span><code>--deep-night #16182b</code><span>新增 · 深色页脚</span></div>
+    <div class="sw-card"><span class="bar" style="background:#f5f8ff"></span><code>--on-deep #f5f8ff</code><span>深底标题</span></div>
+    <div class="sw-card"><span class="bar" style="background:#15803d"></span><code>--pass #15803d</code><span>成功 / 开源包含</span></div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:21%">Token</th><th style="width:21%">值</th><th style="width:22%">来源</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">--paper</td><td class="mono">#fbfcfe</td><td class="src">LinkSense 草稿（NocoBase <span class="mono">#f8fafc</span>）</td><td>全站页面底</td></tr>
+      <tr><td class="mono">--paper-2</td><td class="mono">#f3f6fb</td><td class="src">草稿</td><td>交替带 / 导航 hover / 表头</td></tr>
+      <tr><td class="mono">--card</td><td class="mono">#ffffff</td><td class="src">两站</td><td>卡片、弹层、输入框底</td></tr>
+      <tr><td class="mono">--surface-1</td><td class="mono">#f6f7f8</td><td class="src">deepset surface-1</td><td>中性灰面（可与 paper-2 二选一）</td></tr>
+      <tr><td class="mono">--surface-2</td><td class="mono">#e4e6ed</td><td class="src">deepset surface-2</td><td>次按钮底 / 关闭态</td></tr>
+      <tr><td class="mono">--surface-3</td><td class="mono">#cfd2e1</td><td class="src">deepset surface-3</td><td>禁用描边、进度底</td></tr>
+      <tr><td class="mono">--brand-weaker</td><td class="mono">#f4f7fc</td><td class="src">deepset brand-weaker</td><td>信任带底、案例结论块、Hero 右面板</td></tr>
+      <tr><td class="mono">--brand-weak</td><td class="mono">#e5edff</td><td class="src">deepset brand-weak</td><td>资源区整屏底、案例 tag、分享 rail</td></tr>
+      <tr><td class="mono">--brand-tint</td><td class="mono">#eaf2ff</td><td class="src">草稿</td><td>图标 tile、小标签底、<code>::selection</code></td></tr>
+      <tr><td class="mono">--brand</td><td class="mono">#1966e2</td><td class="src">草稿（保留主色）</td><td>主按钮、链接、强调字</td></tr>
+      <tr><td class="mono">--brand-hover</td><td class="mono">#0f52c4</td><td class="src">草稿</td><td>主按钮 hover、链接 hover</td></tr>
+      <tr><td class="mono">--brand-deep</td><td class="mono">#26369e</td><td class="src">deepset bright-blue-700</td><td><strong>淡蓝底上的文字</strong>（对比度 8.5，替代 brand）</td></tr>
+      <tr><td class="mono">--brand-soft</td><td class="mono">#6b91ff</td><td class="src">deepset bright-blue-400</td><td>深底上的链接/强调</td></tr>
+      <tr><td class="mono">--ink</td><td class="mono">#141b2d</td><td class="src">草稿</td><td>标题、正文主色</td></tr>
+      <tr><td class="mono">--ink-2</td><td class="mono">#3b465c</td><td class="src">草稿</td><td>正文次级、卡片说明</td></tr>
+      <tr><td class="mono">--muted</td><td class="mono">#6b768c</td><td class="src">草稿</td><td>说明、label 的英文部分、元信息</td></tr>
+      <tr><td class="mono">--rule</td><td class="mono">#e4e9f2</td><td class="src">草稿</td><td>常规分隔线、卡片描边</td></tr>
+      <tr><td class="mono">--rule-2</td><td class="mono">#cfd8e8</td><td class="src">草稿</td><td>节头线、理由栏顶线、表头线</td></tr>
+      <tr><td class="mono">--brand-line</td><td class="mono">rgba(202,215,248,.65)</td><td class="src">deepset borderline-brand</td><td><strong>信任类卡片</strong>（故事/案例/资源）描边</td></tr>
+      <tr><td class="mono">--brand-line-solid</td><td class="mono">#cad7f8</td><td class="src">deepset bright-blue-100</td><td>卡片底栏分隔线、hover 描边</td></tr>
+      <tr><td class="mono">--deep</td><td class="mono">#101a33</td><td class="src">草稿</td><td>部署区 / 深色 CTA 区</td></tr>
+      <tr><td class="mono">--deep-2</td><td class="mono">#172444</td><td class="src">草稿</td><td>深色区渐变高光 / 浮层</td></tr>
+      <tr><td class="mono">--deep-night</td><td class="mono">#16182b</td><td class="src">deepset <span class="mono">#161731</span></td><td>深色页脚、公告条</td></tr>
+      <tr><td class="mono">--deep-line</td><td class="mono">rgba(255,255,255,.12)</td><td class="src">草稿</td><td>深底分隔线</td></tr>
+      <tr><td class="mono">--on-deep / -2</td><td class="mono">#f5f8ff / #a7b5d1</td><td class="src">草稿</td><td>深底标题 / 正文</td></tr>
+      <tr><td class="mono">--deep-accent</td><td class="mono">#a6c3ff</td><td class="src">NocoBase deep-accent</td><td>深底强调字、编号</td></tr>
+      <tr><td class="mono">--pass / -tint</td><td class="mono">#15803d / #eaf8ef</td><td class="src">草稿</td><td>「开源版包含 ✓」、成功态</td></tr>
+      <tr><td class="mono">--risk / -tint</td><td class="mono">#be2f2c / #ffe9e6</td><td class="src">NocoBase</td><td>风险提示（可用于「现状」标签）</td></tr>
+      <tr><td class="mono">--warn / -tint</td><td class="mono">#b45000 / #ffead3</td><td class="src">NocoBase</td><td>提醒</td></tr>
+      <tr><td class="mono">--info / -tint</td><td class="mono">#0065b4 / #dcf2ff</td><td class="src">NocoBase</td><td>信息提示</td></tr>
+      <tr><td class="mono">--agent / -tint</td><td class="mono">#7e4ed7 / #f0eaff</td><td class="src">NocoBase</td><td>Agent 相关标签</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note plain"><span class="nt">实测用色比例（为什么建议「浅色为主」）</span>deepset 首页元素底色计数 Top：白 <strong>13</strong>、<code>#e5edff</code> <strong>12</strong>、<code>#f6f7f8</code> 8、品牌蓝 6、深蓝 4、<code>#161731</code> 4、<code>#f4f7fc</code> 3 —— 淡蓝是「区块底色」，不是点缀。NocoBase 首页几乎全是白 / 纸 / 发丝线，品牌蓝只用于按钮与小图标。建议 LinkSense 的页面面积分配：<strong>纸+白 ~70% · 淡蓝面（weaker/weak）~20% · 深色 + 品牌实色 ~10%</strong>。</div>
+
+  <h4>完整 <code>:root</code>（与 <code>tokens.css</code> 完全一致，可整段复制）</h4>
+  <div class="code"><div class="code-bar"><span>tokens.css · :root</span><button class="copy" type="button">复制</button></div><pre><code>:root{
+  /* ---------- surface ---------- */
+  --paper:#fbfcfe; --paper-2:#f3f6fb; --card:#ffffff;
+  --surface-1:#f6f7f8; --surface-2:#e4e6ed; --surface-3:#cfd2e1;
+  --brand-weaker:#f4f7fc; --brand-weak:#e5edff; --brand-tint:#eaf2ff;
+
+  /* ---------- ink ---------- */
+  --ink:#141b2d; --ink-2:#3b465c; --muted:#6b768c; --on-brand:#ffffff;
+
+  /* ---------- line ---------- */
+  --rule:#e4e9f2; --rule-2:#cfd8e8;
+  --brand-line:rgba(202,215,248,.65); --brand-line-solid:#cad7f8;
+
+  /* ---------- brand ---------- */
+  --brand:#1966e2; --brand-hover:#0f52c4; --brand-deep:#26369e; --brand-soft:#6b91ff;
+
+  /* ---------- deep ---------- */
+  --deep:#101a33; --deep-2:#172444; --deep-night:#16182b;
+  --deep-line:rgba(255,255,255,.12); --deep-grid:rgba(166,195,255,.06);
+  --on-deep:#f5f8ff; --on-deep-2:#a7b5d1; --deep-accent:#a6c3ff;
+
+  /* ---------- status ---------- */
+  --pass:#15803d; --pass-tint:#eaf8ef;
+  --risk:#be2f2c; --risk-tint:#ffe9e6;
+  --warn:#b45000; --warn-tint:#ffead3;
+  --info:#0065b4; --info-tint:#dcf2ff;
+  --agent:#7e4ed7; --agent-tint:#f0eaff;
+
+  /* ---------- type ---------- */
+  --f-sans:"Archivo",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-display:clamp(34px,3.32vw,44px);
+  --fs-h2:clamp(22px,2.2vw,28px);
+  --fs-h3:17px; --fs-lead:17px; --fs-body:16px; --fs-sm:14.5px; --fs-xs:13px;
+
+  /* ---------- layout / space ---------- */
+  --container:1248px; --container-wide:1360px; --gutter:24px;
+  --section-y:clamp(84px,9vw,120px);
+  --section-y-lg:clamp(96px,11vw,160px);
+  --gap-card:18px; --gap-col:38px;
+
+  /* ---------- radius ---------- */
+  --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:14px; --r-pill:999px;
+
+  /* ---------- shadow / motion ---------- */
+  --shadow-color:oklch(25% .05 266 / .2);
+  --shadow-card:0 1px 2px oklch(25% .05 266 / .05),0 12px 28px -14px oklch(25% .06 266 / .2);
+  --shadow-pop:0 18px 40px -18px var(--shadow-color);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-fast:.15s; --dur:.2s; --dur-slow:.3s;
+}</code></pre></div>
+
+  <h3 id="t-type">2.2 字体与字阶：沿用 NocoBase 的中文字阶，只在「大标语」借 deepset</h3>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:17%">角色</th><th style="width:26%">建议</th><th>两站实测（出处）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Display · 中文</strong></td><td class="mono">clamp(34px,3.32vw,44px) / 1.24 / 500 / -0.02em</td><td>NocoBase 中文 Hero H1 原样；草稿的 H1 <code>clamp(40px,5.6vw,72px)</code> 偏大，中文长句更吃力</td></tr>
+      <tr><td><strong>Display · 英文</strong></td><td class="mono">clamp(36px,3.55vw,48px) / 1.09 / 450 / -0.033em</td><td>NocoBase EN H1；deepset 首页做到 78/1.0/500/-0.02em（仅适合 3–5 个词的大标语，可选 <code>--fs-display-xl: clamp(48px,5vw,64px)</code>）</td></tr>
+      <tr><td><strong>H2 区块</strong></td><td class="mono">clamp(22px,2.2vw,28px) / 1.36 / 500 / -0.016em</td><td>NocoBase 所有 section H2；deepset 的 48/64 是整屏大标语，不要用在 21 组功能这种长页</td></tr>
+      <tr><td><strong>H2 大标语（可选）</strong></td><td class="mono">clamp(30px,3.4vw,44px) / 1.2 / 500 / -0.02em</td><td>deepset 案例标题 44/48.4；平台页大标题 64</td></tr>
+      <tr><td><strong>H3 卡片</strong></td><td class="mono">17px / 1.45 / 600</td><td>NocoBase <code>.card h3</code> 16.5–17；deepset 故事卡 20/1.25/500（故事卡可单独用 19–20）</td></tr>
+      <tr><td><strong>Lead</strong></td><td class="mono">17px / 1.6 / 400 · var(--ink-2)</td><td>deepset 18/1.4（rgba(.8)）；NocoBase 15.5/1.75</td></tr>
+      <tr><td><strong>Body</strong></td><td class="mono">16px / 1.75（中文）· 1.65（英文）</td><td>NocoBase 原样；deepset 文章页 17/1.8</td></tr>
+      <tr><td><strong>Small</strong></td><td class="mono">14.5px / 1.7</td><td>NocoBase 卡片说明 14.5/1.65</td></tr>
+      <tr><td><strong>Caption / meta</strong></td><td class="mono">13px / 1.5 · var(--muted)</td><td>两站一致</td></tr>
+      <tr><td><strong>Label / eyebrow</strong></td><td class="mono">14px / 1.5 · 蓝色 b + 1px 竖线 + muted</td><td>NocoBase 全站 label 模式（<code>Why NocoBase | 为什么是 NocoBase</code>）</td></tr>
+      <tr><td><strong>Tag / pill</strong></td><td class="mono">13px / 1.3 / 500 · radius 6 · padding 6 12</td><td>deepset <code>g_tag-pill</code>：<code>#e5edff</code> 底 + <code>#3356f1</code> 字（我们换成 <code>--brand-deep</code> 保证对比度）</td></tr>
+      <tr><td><strong>Mono</strong></td><td class="mono">IBM Plex Mono 12.5–14px</td><td>NocoBase 代码、编号、标签全用 IBM Plex Mono</td></tr>
+    </tbody>
+  </table></div>
+
+  <ul>
+    <li><strong>字距：</strong>中文标题 <code>-0.02em</code>、英文大标题 <code>-0.033em</code>；正文 0；大写小标签加 <code>.04–.06em</code>——<strong>中文永远不加字距</strong>。</li>
+    <li><strong>换行：</strong>标题 <code>text-wrap: balance</code>，摘要 <code>text-wrap: pretty</code>；中文 <code>word-break: normal</code> 保持默认断行，不要 <code>break-all</code>。</li>
+    <li><strong>数字：</strong>统计/编号一律 <code>font-variant-numeric: tabular-nums</code>（NocoBase 的 3 个开源数字实测）。</li>
+    <li><strong>字体获取：</strong>Archivo + IBM Plex Mono 走 <code>miaoda.feishu.cn/fonts/css2</code> 或自托管 woff2；<strong>deepset 的 Haffer 是商业字体，不能直接搬</strong>——英文大标题用 Archivo 500/600 即可接近。中文 fallback 顺序：<code>PingFang SC → Noto Sans SC → Microsoft YaHei</code>（跨平台建议补 Noto Sans SC 400/500/600）。</li>
+  </ul>
+
+  <h3 id="t-layout">2.3 布局 · 间距 · 圆角 · 阴影 · 动效 · 断点</h3>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:21%">项</th><th style="width:24%">Token / 值</th><th>说明（来源）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>页面容器</strong></td><td class="mono">--container: 1248px</td><td>padding-inline 24px（≤600 为 16px）· NocoBase 实测 / 与草稿一致</td></tr>
+      <tr><td><strong>宽容器（可选）</strong></td><td class="mono">--container-wide: 1360px</td><td>deepset：1440 − 2×40；用于通栏图、案例页头</td></tr>
+      <tr><td><strong>节距</strong></td><td class="mono">--section-y: clamp(84px, 9vw, 120px)<br>--section-y-lg: clamp(96px, 11vw, 160px)</td><td>NocoBase：120 / ≤900 时 84；deepset：64 / 80 / 96 / 120 / 160；大面块（资源区/FAQ）用 lg</td></tr>
+      <tr><td><strong>栅格间距</strong></td><td class="mono">--gap-card: 18px · --gap-col: 38px</td><td>卡片网格 18（NocoBase）；理由栏 38（NocoBase）/ 20 + 左描边（deepset）；故事卡 20（deepset）</td></tr>
+      <tr><td><strong>标题→正文</strong></td><td class="mono">44px（section-head → body）· 14–20px（label → H2）</td><td>NocoBase 实测 44 / 32（≤900）；H2 → lead 14</td></tr>
+      <tr><td><strong>卡片内边距</strong></td><td class="mono">22px 24px 24px</td><td>NocoBase <code>.card</code>；deepset 故事卡 body 20px，分栏项 20px</td></tr>
+      <tr><td><strong>导航高度</strong></td><td class="mono">64px（+ 可选公告条 36px）</td><td>NocoBase 64；deepset 68 + 36 公告条（#16182b）</td></tr>
+      <tr><td><strong>按钮高度</strong></td><td class="mono">44 / 40 / 34px</td><td>NocoBase：默认 44、hero 40、导航 CTA 34；deepset：14 18 padding / 15px 500 / radius 8</td></tr>
+      <tr><td><strong>圆角</strong></td><td class="mono">--r-xs 6 · --r-sm 8 · --r-md 10 · --r-lg 12 · --r-xl 14 · pill 999</td><td>6=tag 胶囊（deepset）；8=按钮/输入框/分享块；10=截图框；12=卡片；14=Hero poster（NocoBase）；999=chips</td></tr>
+      <tr><td><strong>描边</strong></td><td class="mono">1px；--rule / --rule-2 / --brand-line / --deep-line</td><td>两站都不靠阴影，靠 1px 线；deepset 连卡片都是 1px 浅蓝线</td></tr>
+      <tr><td><strong>阴影</strong></td><td class="mono">--shadow-card / --shadow-pop</td><td>只用于 hover 提升、下拉、浮层；静态卡片不加阴影</td></tr>
+      <tr><td><strong>动效</strong></td><td class="mono">--dur-fast .15s · --dur .2s · --dur-slow .3s · --ease cubic-bezier(.22,1,.36,1)</td><td>只做 hover 边/影/箭头位移（2–3px）、手风琴、下划线；无滚动大入场；必须写 <code>prefers-reduced-motion</code></td></tr>
+      <tr><td><strong>层级</strong></td><td class="mono">toc/分享 30 · 导航 50 · 弹层 60 · 公告条 55</td><td>草稿与两站均为普通流式布局，z-index 不超过三位数</td></tr>
+      <tr><td><strong>锚点</strong></td><td class="mono">scroll-padding-top: 78px · .ls-fcard{scroll-margin-top:88px}</td><td>NocoBase <code>scroll-padding-top:80px</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>断点（建议 4 档，不用照抄 16 档）</h4>
+  <div class="tbl compact"><table>
+    <thead><tr><th>断点</th><th>NocoBase / deepset 对照</th><th>在这档改什么</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">≤1080px</td><td>NB 1080 · DS 991</td><td>导航菜单收起为抽屉；4 列卡片 → 2 列</td></tr>
+      <tr><td class="mono">≤900px</td><td>NB 900（节距 120→84）· DS 767–991</td><td>节距降到 84；3 列网格 → 2 列或 1 列；Hero 双栏 → 单栏</td></tr>
+      <tr><td class="mono">≤700px</td><td>NB 700–720 · DS 767</td><td>3 列 → 1 列；FAQ 双栏 → 单栏；案例分栏头 → 单栏</td></tr>
+      <tr><td class="mono">≤600px</td><td>NB 600（gutter 24→16）· DS 479</td><td>容器 padding 16；Hero H1 收到 34px；统计 3 列 → 竖向堆叠</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src-link">CSS 变量不能写进 @media 条件，断点只作为约定写在注释里。</p>
+
+  <h3 id="t-contrast">2.4 对比度检查（WCAG 2.1）</h3>
+  <div class="tbl compact"><table>
+    <thead><tr><th>前景 / 背景</th><th>对比度</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw"><span class="dot" style="background:#141b2d"></span>ink / paper</span></td><td class="num">16.7 : 1</td><td>✓ 标题、正文</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#3b465c"></span>ink-2 / paper</span></td><td class="num">9.2 : 1</td><td>✓ 正文、卡片说明</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#6b768c"></span>muted / paper</span></td><td class="num">4.45 : 1</td><td>⚠ 略低于 AA 4.5 —— 只给 ≥14px 辅助文字；白底上 4.57 ✓。想更稳可把 muted 调到 <code>#5f6b82</code></td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#1966e2"></span>brand / paper</span></td><td class="num">5.06 : 1</td><td>✓ 链接、强调字</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#1966e2"></span>白字 / brand 按钮</span></td><td class="num">5.2 : 1</td><td>✓ 主按钮</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#26369e"></span>brand-deep / brand-weak</span></td><td class="num">8.5 : 1</td><td>✓ 淡蓝块上的标签、结论块标题（<strong>不要用 brand 直接压 brand-weak，只有 4.43</strong>）</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#a7b5d1"></span>on-deep-2 / deep</span></td><td class="num">8.4 : 1</td><td>✓ 深底正文</td></tr>
+      <tr><td><span class="sw"><span class="dot" style="background:#f5f8ff"></span>on-deep / deep</span></td><td class="num">16.2 : 1</td><td>✓ 深底标题</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="t-tailwind">2.5 Tailwind v4 映射（linksense-doc 的 Next.js 站点用）</h3>
+  <p>草稿站是纯静态 HTML + <code>:root</code>，直接引用 <code>tokens.css</code> 即可；<code>linksense-doc</code> 用 Tailwind v4，把 token 贴进 <code>@theme</code> 就会生成 <code>bg-paper</code>、<code>text-ink-2</code>、<code>rounded-lg</code>（注意会和 Tailwind 自带 <code>rounded-lg</code> 冲突 → 用 <code>--radius-card</code> 之类命名，见下）。</p>
+  <div class="code"><div class="code-bar"><span>app.css · Tailwind v4 @theme 片段</span><button class="copy" type="button">复制</button></div><pre><code>@import "tailwindcss";
+
+@theme {
+  /* colors — 与 tokens.css 同名，去掉 -- 前缀后自动生成 bg-/text-/border- 工具类 */
+  --color-paper: #fbfcfe;
+  --color-paper-2: #f3f6fb;
+  --color-card: #ffffff;
+  --color-ink: #141b2d;
+  --color-ink-2: #3b465c;
+  --color-muted: #6b768c;
+  --color-rule: #e4e9f2;
+  --color-rule-2: #cfd8e8;
+  --color-brand: #1966e2;
+  --color-brand-hover: #0f52c4;
+  --color-brand-tint: #eaf2ff;
+  --color-brand-weak: #e5edff;
+  --color-brand-weaker: #f4f7fc;
+  --color-brand-line: rgba(202,215,248,.65);
+  --color-brand-line-solid: #cad7f8;
+  --color-brand-deep: #26369e;
+  --color-deep: #101a33;
+  --color-deep-2: #172444;
+  --color-deep-night: #16182b;
+  --color-on-deep: #f5f8ff;
+  --color-on-deep-2: #a7b5d1;
+  --color-pass: #15803d;
+  --color-pass-tint: #eaf8ef;
+
+  /* type */
+  --font-sans: "Archivo", ui-sans-serif, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-display: clamp(34px, 3.32vw, 44px);
+  --text-display--line-height: 1.24;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+  --text-h2: clamp(22px, 2.2vw, 28px);
+  --text-h2--line-height: 1.36;
+  --text-h2--letter-spacing: -0.016em;
+  --text-h2--font-weight: 500;
+  --text-h3: 17px;
+  --text-h3--line-height: 1.45;
+  --text-lead: 17px;
+  --text-lead--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.75;
+  --text-sm: 14.5px;
+  --text-xs: 13px;
+
+  /* layout */
+  --container-page: 1248px;
+  --container-wide: 1360px;
+  --spacing-gutter: 24px;
+  --spacing-section: clamp(84px, 9vw, 120px);
+  --spacing-section-lg: clamp(96px, 11vw, 160px);
+
+  /* radius（避开 Tailwind 自带的 rounded-lg 12px 语义冲突） */
+  --radius-xs: 6px;
+  --radius-btn: 8px;
+  --radius-frame: 10px;
+  --radius-card: 12px;
+  --radius-poster: 14px;
+  --radius-pill: 999px;
+
+  /* shadow / ease */
+  --shadow-card: 0 1px 2px oklch(25% .05 266 / .05), 0 12px 28px -14px oklch(25% .06 266 / .2);
+  --shadow-pop: 0 18px 40px -18px oklch(25% .05 266 / .2);
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+}</code></pre></div>
+  <p class="src-link">若不想动 Tailwind 主题：把 <code>tokens.css</code> 在 <code>globals.css</code> 里 <code>@import</code> 一次，组件里继续用 <code>var(--brand)</code> 也完全可行。</p>
+</section><!-- ============================================================
+     03 · Clone 组件
+     ============================================================ -->
+<section class="blk md" id="components">
+  <div class="sec-kicker"><i></i>03 · Clone 组件库</div>
+  <h2 class="sec">14 个可直接抄的组件：来源 → 规格 → 现场预览 → 代码</h2>
+  <p>每个组件都给出「来自哪站、实测规格、文档内的活预览、可粘贴的 HTML+CSS」。代码里的类名（<code>.ls-*</code>）与本页预览用的是同一套样式；把 <code>tokens.css</code> 引进来即可工作，不依赖任何框架。</p>
+
+  <!-- 3.1 nav -->
+  <h3 id="c-nav">3.1 顶部导航（sticky 90% 纸底 + 模糊）· 可选公告条</h3>
+  <p><strong>来源：</strong>导航 = NocoBase；公告条 = deepset（<code>#16182b</code>，36px，fixed 在导航下方，可关闭）。<strong>规格：</strong>64px 高、底边 1px <code>--rule</code>、背景 <code>--paper/90 + saturate(1.4) blur(10px)</code>；菜单项 36px 高 / 15px / radius 7，hover 用 <code>--paper-2</code>；右侧 CTA 34px 高、radius 7、<code>--ink</code> 底、文字 13.5/500。移动端 ≤1080 隐藏菜单（后续接抽屉）。</p>
+  <div class="demo flush">
+    <header class="ls-nav">
+      <div class="ls-nav-in">
+        <a class="ls-logo" href="#tldr"><span class="mark">LS</span>LinkSense</a>
+        <nav class="ls-menu">
+          <a href="#tldr">产品</a><a href="#tldr">功能</a><a href="#tldr">落地路径</a><a href="#tldr">实践案例</a><a href="#tldr">部署</a><a href="#tldr">文档</a>
+        </nav>
+        <div class="ls-nav-right">
+          <a class="ls-nav-plain" href="#tldr">联系我们</a>
+          <span class="ls-chip" style="padding:6px 10px;font-size:12.5px">★ 541</span>
+          <a class="ls-btn ls-btn-xs" href="#tldr">试用 LinkSense ↗</a>
+        </div>
+      </div>
+    </header>
+  </div>
+  <div class="code"><div class="code-bar"><span>nav.html · 导航 + 公告条</span><button class="copy" type="button">复制</button></div><pre><code>&lt;!-- 可选：发布公告条（deepset，深色 36px） --&gt;
+&lt;div class="ls-announce" role="region" aria-label="公告"&gt;
+  LinkSense 1.0 已发布 · &lt;a href="#"&gt;查看发布说明&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;header class="ls-nav"&gt;
+  &lt;div class="ls-nav-in"&gt;
+    &lt;a class="ls-logo" href="/"&gt;&lt;span class="mark"&gt;LS&lt;/span&gt;LinkSense&lt;/a&gt;
+    &lt;nav class="ls-menu" aria-label="主导航"&gt;
+      &lt;a href="#why"&gt;产品&lt;/a&gt;&lt;a href="features.html"&gt;功能&lt;/a&gt;
+      &lt;a href="#scenarios"&gt;落地路径&lt;/a&gt;&lt;a href="cases.html"&gt;实践案例&lt;/a&gt;
+      &lt;a href="#deploy"&gt;部署&lt;/a&gt;&lt;a href="https://linksense.org/doc/"&gt;文档&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class="ls-nav-right"&gt;
+      &lt;a class="ls-nav-plain" href="contact.html"&gt;联系我们&lt;/a&gt;
+      &lt;!-- 语言切换 / Star 计数组件沿用现有实现 --&gt;
+      &lt;a class="ls-btn ls-btn-xs" href="https://cloud.linksense.org"&gt;试用 LinkSense ↗&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;style&gt;
+.ls-announce{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding:6px 44px;background:var(--deep-night);color:var(--on-deep);font-size:13.5px;line-height:1.5;text-align:center}
+.ls-announce a{color:var(--deep-accent);text-decoration:underline;text-underline-offset:3px}
+
+.ls-nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.ls-nav-in{display:flex;align-items:center;gap:28px;height:64px;max-width:1248px;margin:0 auto;padding:0 24px}
+.ls-logo{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.ls-logo .mark{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font:700 12px/1 var(--f-mono)}
+.ls-menu{display:flex;gap:2px;margin-left:8px}
+.ls-menu a{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:7px;color:var(--ink-2);font-size:15px;text-decoration:none;white-space:nowrap}
+.ls-menu a:hover{color:var(--ink);background:var(--paper-2)}
+.ls-nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ls-nav-plain{display:flex;align-items:center;height:36px;padding:0 10px;border-radius:7px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.ls-nav-plain:hover{background:var(--paper-2);color:var(--ink)}
+.ls-btn-xs{height:34px;padding:0 13px;border-radius:7px;font-size:13.5px;background:var(--ink);color:#fff}
+.ls-btn-xs:hover{background:var(--brand)}
+@media (max-width:1080px){.ls-menu{display:none}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.2 section head -->
+  <h3 id="c-sectionhead">3.2 Label + Section head（NocoBase 的节头三件套）</h3>
+  <p><strong>规格：</strong>label 14px：蓝色粗体 b + 1px 竖线 i + muted 英文；H2 与右侧链接<strong>基线对齐</strong>；正文距标题 44px（≤900 为 32），lead 最大宽 680。这一组是全站节奏的「节拍器」，每个大区块都用它开场。</p>
+  <div class="demo">
+    <div class="ls-label"><b>为什么是 LinkSense</b><i></i><span>Why LinkSense</span></div>
+    <div class="ls-sec-head">
+      <h2 class="ls-h2">四类问题，<span class="brand">大多数企业都有。</span></h2>
+      <a class="ls-link" href="#tldr">看支撑组织提效的产品能力 →</a>
+    </div>
+    <p class="ls-lead">代码不开放、使用分散难管理、部署与模型选择受限、敏感资料外发——这四类，决定了 AI 能不能在组织里跑起来。</p>
+  </div>
+  <div class="code"><div class="code-bar"><span>section-head.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;div class="ls-label"&gt;&lt;b&gt;为什么是 LinkSense&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;Why LinkSense&lt;/span&gt;&lt;/div&gt;
+&lt;div class="ls-sec-head"&gt;
+  &lt;h2 class="ls-h2"&gt;四类问题，&lt;span class="brand"&gt;大多数企业都有。&lt;/span&gt;&lt;/h2&gt;
+  &lt;a class="ls-link" href="#why"&gt;看支撑组织提效的产品能力 →&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="ls-lead"&gt;一句话解释这个区块……&lt;/p&gt;
+
+&lt;style&gt;
+.ls-label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ls-label b{color:var(--brand);font-weight:600}
+.ls-label i{width:1px;height:12px;background:var(--rule-2)}
+.ls-h2{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:500;line-height:1.36;letter-spacing:-.016em;color:var(--ink);text-wrap:balance}
+.ls-h2 .brand{color:var(--brand)}
+.ls-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.ls-link{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.ls-link:hover{text-decoration:underline;text-underline-offset:3px}
+.ls-lead{max-width:680px;margin:14px 0 0;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.3 hero -->
+  <h3 id="c-hero">3.3 Hero A / Hero B：NocoBase 双栏 + 16:9 poster；deepset 分栏 + 蓝图面板</h3>
+  <p><strong>Hero A（推荐给 LinkSense 首页）：</strong>NocoBase 的 50/50 双栏——左 H1 两行、第二行 <code>--brand</code>；右 pitch（≤475px）+ 双 CTA，下方 16:9 poster（现有宣传视频封面直接放这里，<code>#demo</code> 一屏就可以合并掉）。Padding：<code>clamp(76px,9vw,138px) 0 62px</code>；H1 中文 <code>clamp(34px,3.32vw,44px)/1.24/500</code>。</p>
+  <div class="demo">
+    <div class="ls-hero">
+      <div class="ls-hero-grid">
+        <div>
+          <h1>企业级 AI 工作空间<span>开源自托管，治理全开源</span></h1>
+        </div>
+        <div class="ls-hero-pitch">
+          <p>40+ 项企业级治理能力全部开源，可部署在自有服务器或私有云。</p>
+          <p class="muted">内置 5 种 Agent（Codex、Pi、DeepSeek Harness 等），敏感任务自动分流到本地模型；知识库、技能与应用开箱可用。</p>
+          <div class="ls-actions">
+            <a class="ls-btn ls-btn-sm ls-btn-pri" href="#tldr">立即在线体验 ↗</a>
+            <a class="ls-btn ls-btn-sm ls-btn-sec" href="#tldr">自行部署 ↓</a>
+          </div>
+        </div>
+      </div>
+      <figure class="ls-poster"><span class="play">▶</span><span class="cap">16:9 · 产品视频 poster / 截图</span></figure>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>hero-a.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;section class="ls-hero"&gt;
+  &lt;div class="ls-hero-grid"&gt;
+    &lt;h1&gt;企业级 AI 工作空间&lt;span&gt;开源自托管，治理全开源&lt;/span&gt;&lt;/h1&gt;
+    &lt;div class="ls-hero-pitch"&gt;
+      &lt;p&gt;40+ 项企业级治理能力全部开源，可部署在自有服务器或私有云。&lt;/p&gt;
+      &lt;p class="muted"&gt;内置 5 种 Agent（Codex、Pi、DeepSeek Harness 等），敏感任务自动分流到本地模型。&lt;/p&gt;
+      &lt;div class="ls-actions"&gt;
+        &lt;a class="ls-btn ls-btn-sm ls-btn-pri" href="https://cloud.linksense.org"&gt;立即在线体验 ↗&lt;/a&gt;
+        &lt;a class="ls-btn ls-btn-sm ls-btn-sec" href="#deploy"&gt;自行部署 ↓&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;figure class="ls-poster"&gt;视频 poster / 截图（16:9）&lt;/figure&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.ls-hero{max-width:1248px;margin:0 auto;padding:0 24px}
+.ls-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5%;align-items:center;padding:clamp(76px,9vw,138px) 0 62px}
+.ls-hero h1{margin:0;font-size:clamp(34px,3.32vw,44px);font-weight:500;line-height:1.24;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.ls-hero h1 span{display:block;color:var(--brand)}
+.ls-hero-pitch{max-width:475px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.ls-hero-pitch p{margin:0}
+.ls-hero-pitch .muted{margin-top:6px;color:var(--muted)}
+.ls-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ls-poster{display:grid;place-items:center;aspect-ratio:16/9;margin:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper-2)}
+@media (max-width:640px){.ls-hero-grid{grid-template-columns:1fr;row-gap:22px}}
+&lt;/style&gt;</code></pre></div>
+
+  <p style="margin-top:24px"><strong>Hero B（deepset 的「蓝图面板」）：</strong>左文案 + 右淡蓝 <code>--brand-weaker</code> 面板（40px 网格线 + 一张浮动白卡）。如果想让首屏更「企业信任感」、又不想用深紫背景，用这个；公告条 + 双 logo 也来自 deepset。</p>
+  <div class="demo soft">
+    <div class="ls-hero-b">
+      <div class="copy">
+        <div class="ls-label" style="margin-bottom:14px"><b>Sovereign AI</b><i></i><span>self-hosted</span></div>
+        <h1>把 AI 能力，<span>装进自己的基础设施</span></h1>
+        <p class="lead">开源、可自托管、治理内置——数据留在你的服务器，选择和迁移权都在团队手里。</p>
+        <div class="ls-actions" style="margin-top:22px">
+          <a class="ls-btn ls-btn-pri" href="#tldr">立即体验</a>
+          <a class="ls-btn ls-btn-sec" href="#tldr">预约演示</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="sheet">
+          <b>部署检查清单</b>
+          <span><em>运行时</em><em>Docker · 自有服务器</em></span>
+          <span><em>模型</em><em>云端 / 本地分流</em></span>
+          <span><em>身份</em><em>SSO · 人员与组织同步</em></span>
+          <span><em>审计</em><em>操作 · 登录 · 调用</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>hero-b.html · deepset 分栏 + 面板</span><button class="copy" type="button">复制</button></div><pre><code>&lt;section class="ls-hero-b"&gt;
+  &lt;div class="copy"&gt;
+    &lt;h1&gt;把 AI 能力，&lt;span&gt;装进自己的基础设施&lt;/span&gt;&lt;/h1&gt;
+    &lt;p class="lead"&gt;开源、可自托管、治理内置……&lt;/p&gt;
+    &lt;div class="ls-actions"&gt;
+      &lt;a class="ls-btn ls-btn-pri" href="#"&gt;立即体验&lt;/a&gt;
+      &lt;a class="ls-btn ls-btn-sec" href="#"&gt;预约演示&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="panel"&gt;
+    &lt;div class="sheet"&gt;浮动白卡（清单 / 指标 / 截图）&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.ls-hero-b{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:520px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
+.ls-hero-b .copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,64px)}
+.ls-hero-b h1{margin:0;font-size:clamp(30px,3.6vw,52px);font-weight:500;line-height:1.08;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.ls-hero-b h1 span{display:block;color:var(--brand)}
+.ls-hero-b .lead{max-width:440px;margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2)}
+.ls-hero-b .panel{display:grid;place-items:center;padding:24px;background-color:var(--brand-weaker);background-image:linear-gradient(var(--brand-line) 1px,transparent 1px),linear-gradient(90deg,var(--brand-line) 1px,transparent 1px);background-size:40px 40px}
+.ls-hero-b .sheet{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);padding:18px;border:1px solid var(--brand-line);border-radius:12px;background:#fff;box-shadow:0 18px 40px -24px rgba(38,54,158,.35)}
+.ls-hero-b .sheet b{font-size:13px;font-weight:600;color:var(--brand-deep)}
+.ls-hero-b .sheet span{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.ls-hero-b .sheet span:last-child{border-bottom:0}
+@media (max-width:900px){.ls-hero-b{grid-template-columns:1fr}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.4 reasons -->
+  <h3 id="c-reasons">3.4 Why 理由栏：NocoBase 3 栏顶线 / deepset 4 列左描边</h3>
+  <p><strong>选哪个：</strong>「四类问题」是 4 项 → 用 deepset 的 4 列左描边（325px 宽、4 列 gap 20、每列 <code>border-left:1px var(--brand-line)</code>、padding 20）；如果以后是 3 项 → 用 NocoBase 3 栏（<code>border-top:1px var(--rule-2)</code>、padding-top 24、gap 38）。两个样式都在下面的代码里。</p>
+  <div class="demo">
+    <div class="ls-label"><b>为什么是 LinkSense</b><i></i><span>Why LinkSense</span></div>
+    <h2 class="ls-h2" style="max-width:720px">四类问题，<span class="brand">大多数企业都有。</span></h2>
+    <div class="ls-why4">
+      <div><h3><span class="n">01</span>技术自主与维护</h3><p>代码不开放，只能依赖厂商排期；出问题改不了、也查不清。</p></div>
+      <div><h3><span class="n">02</span>使用与管理混乱</h3><p>工具、账号和资料散在个人手里，公司看不清谁在用什么。</p></div>
+      <div><h3><span class="n">03</span>部署与模型受限</h3><p>只能用厂商云端，模型、额度和数据流向都不由自己。</p></div>
+      <div><h3><span class="n">04</span>敏感资料外发</h3><p>合同与客户数据上传到公有云模型，授权范围说不清。</p></div>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>reasons.html · 4 列（deepset）与 3 栏（NocoBase）</span><button class="copy" type="button">复制</button></div><pre><code>&lt;!-- deepset 4 列：用于「四类问题」 --&gt;
+&lt;div class="ls-why4"&gt;
+  &lt;div&gt;&lt;h3&gt;&lt;span class="n"&gt;01&lt;/span&gt;技术自主与维护&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;&lt;span class="n"&gt;02&lt;/span&gt;使用与管理混乱&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;&lt;span class="n"&gt;03&lt;/span&gt;部署与模型受限&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;&lt;span class="n"&gt;04&lt;/span&gt;敏感资料外发&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- NocoBase 3 栏：用于 3 条理由 --&gt;
+&lt;div class="ls-why3"&gt;
+  &lt;div&gt;&lt;h3&gt;为组织而不是个人&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;为隐私安全而生&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;开放、可持续&lt;/h3&gt;&lt;p&gt;……&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ls-why4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin-top:20px}
+.ls-why4 &gt; div{padding:20px;border-left:1px solid var(--brand-line)}
+.ls-why4 h3{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-why4 .n{flex:none;font:600 12px/1 var(--f-mono);color:var(--brand)}
+.ls-why4 p{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+
+.ls-why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 38px;margin-top:26px}
+.ls-why3 &gt; div{border-top:1px solid var(--rule-2);padding-top:24px}
+.ls-why3 h3{margin:0;font-size:17px;font-weight:500;line-height:1.5;color:var(--ink);text-wrap:balance}
+.ls-why3 p{margin:10px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+
+@media (max-width:900px){
+  .ls-why4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ls-why4 &gt; div:nth-child(odd){border-left:0}
+}
+@media (max-width:640px){
+  .ls-why4,.ls-why3{grid-template-columns:1fr}
+  .ls-why4 &gt; div{border-left:0;border-top:1px solid var(--brand-line);padding:16px 0}
+}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.5 card -->
+  <h3 id="c-card">3.5 Card 卡片（NocoBase <code>.card</code> · 6 个价值点用 3×2）</h3>
+  <p><strong>规格：</strong>白底 · 1px <code>--rule</code> · radius 12 · padding 22 24 24；图标 tile 36×36 radius 9（<code>--brand-tint</code> 底）；h3 16.5/600；p 14.5/1.7；hover <strong>只</strong>改 border → <code>--rule-2</code> + <code>0 12px 28px -18px var(--shadow-color)</code>。别给静态卡片加阴影（两站都不加）。</p>
+  <div class="demo">
+    <div class="ls-grid3">
+      <a class="ls-card" href="#tldr">
+        <span class="ic">◎</span>
+        <h3>组织记忆，用得越久越值钱</h3>
+        <p>组织记忆保留业务上下文，个人记忆单独存放；把一个人的做法变成组织内共享的技能和插件。</p>
+        <span class="more">了解更多 →</span>
+      </a>
+      <a class="ls-card" href="#tldr">
+        <span class="ic">⇄</span>
+        <h3>接入业务系统和数据</h3>
+        <p>通过 MCP 接入 CRM、ERP、数据库与内部 API，连接 OneDrive、SharePoint、Gmail 与 Outlook。</p>
+        <span class="more">了解更多 →</span>
+      </a>
+      <a class="ls-card" href="#tldr">
+        <span class="ic">▤</span>
+        <h3>部署成本低，起步不用买 GPU</h3>
+        <p>用现有服务器或私有云搭配云端模型起步；按模型、用途、应用、用户或用户组查看用量与估算费用。</p>
+        <span class="more">了解更多 →</span>
+      </a>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>card.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;div class="ls-grid3"&gt;
+  &lt;a class="ls-card" href="#why-1"&gt;
+    &lt;span class="ic" aria-hidden="true"&gt;◎&lt;/span&gt;   &lt;!-- 建议换成 18px lucide 图标 --&gt;
+    &lt;h3&gt;组织记忆，用得越久越值钱&lt;/h3&gt;
+    &lt;p&gt;组织记忆保留业务上下文，个人记忆单独存放……&lt;/p&gt;
+    &lt;span class="more"&gt;了解更多 →&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;!-- 再放 2–5 张 --&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ls-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ls-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px 24px 24px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+a.ls-card:hover{border-color:var(--rule-2);box-shadow:0 12px 28px -18px var(--shadow-color)}
+.ls-card .ic{display:grid;place-items:center;width:36px;height:36px;margin-bottom:6px;border-radius:9px;background:var(--brand-tint);color:var(--brand)}
+.ls-card h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.ls-card p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.ls-card .more{margin-top:auto;padding-top:12px;font-size:13px;font-weight:500;color:var(--brand)}
+.ls-card-soft{border-color:var(--brand-line)}   /* 信任类卡片可换浅蓝描边 */
+@media (max-width:900px){.ls-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ls-grid3{grid-template-columns:1fr}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.6 stack -->
+  <h3 id="c-stack">3.6 Stack 清单 + chips（NocoBase 开放生态 / 六层生态）</h3>
+  <p><strong>规格：</strong>整块 <code>border-top:1px solid var(--rule-2)</code>，每行 <code>grid-template-columns: 8.5em 1fr</code>、padding 18 0、行间 <code>--rule-2</code>；左侧 dt 14px muted，右侧 chips：radius 999、padding 8 12、14px、1px <code>--rule</code>、白底。LinkSense 的六层生态用：编号 + 组名 + 一句说明（dt），右侧 60px logo 框（可直接用 12px radius 白卡替代 chips）。</p>
+  <div class="demo">
+    <dl class="ls-stack">
+      <div><dt>01 · 消息与协作渠道</dt><dd><span class="ls-chip">微信</span><span class="ls-chip">飞书</span><span class="ls-chip">钉钉</span><span class="ls-chip">企业微信</span><span class="ls-chip">Teams</span></dd></div>
+      <div><dt>02 · 身份与权限</dt><dd><span class="ls-chip">SSO</span><span class="ls-chip">OIDC</span><span class="ls-chip">LDAP</span><span class="ls-chip">人员与组织同步</span></dd></div>
+      <div><dt>03 · 模型接入</dt><dd><span class="ls-chip">云端模型</span><span class="ls-chip">本地模型</span><span class="ls-chip">OpenAI 兼容</span></dd></div>
+    </dl>
+  </div>
+  <div class="code"><div class="code-bar"><span>stack.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;dl class="ls-stack"&gt;
+  &lt;div&gt;
+    &lt;dt&gt;01 · 消息与协作渠道&lt;/dt&gt;
+    &lt;dd&gt;&lt;span class="ls-chip"&gt;微信&lt;/span&gt;&lt;span class="ls-chip"&gt;飞书&lt;/span&gt;&lt;span class="ls-chip"&gt;钉钉&lt;/span&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;dt&gt;02 · 身份与权限&lt;/dt&gt;
+    &lt;dd&gt;&lt;span class="ls-chip"&gt;SSO&lt;/span&gt;&lt;span class="ls-chip"&gt;OIDC&lt;/span&gt;&lt;span class="ls-chip"&gt;LDAP&lt;/span&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;
+
+&lt;style&gt;
+.ls-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap}
+.ls-stack{margin:0;border-top:1px solid var(--rule-2)}
+.ls-stack &gt; div{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule-2)}
+.ls-stack dt{font-size:14px;color:var(--muted)}
+.ls-stack dd{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+@media (max-width:640px){.ls-stack &gt; div{grid-template-columns:1fr;gap:8px}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.7 stats -->
+  <h3 id="c-stats">3.7 Stats 数字带（NocoBase 开源数据 · 3 列）</h3>
+  <p><strong>规格：</strong>3 列，每列 <code>border-left:1px solid var(--rule)</code> + <code>padding-left:16%</code>（首列除外）；数字 <code>clamp(32px,3.2vw,46px)/1.15/550/-0.035em/tabular-nums</code>；下方 15px 说明。放在首页 Hero 下方做「事实带」，正好替代你没有的客户 Logo 墙。</p>
+  <div class="demo">
+    <div class="ls-counts">
+      <a href="#tldr"><strong>40+</strong><span>项企业级治理能力</span></a>
+      <a href="#tldr"><strong>5</strong><span>种 Agent 运行时</span></a>
+      <a href="#tldr"><strong>93</strong><span>项开源功能 · 21 组</span></a>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>counts.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;div class="ls-counts"&gt;
+  &lt;a href="features.html"&gt;&lt;strong&gt;40+&lt;/strong&gt;&lt;span&gt;项企业级治理能力&lt;/span&gt;&lt;/a&gt;
+  &lt;a href="features.html#g-agent"&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;span&gt;种 Agent 运行时&lt;/span&gt;&lt;/a&gt;
+  &lt;a href="features.html"&gt;&lt;strong&gt;93&lt;/strong&gt;&lt;span&gt;项开源功能 · 21 组&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ls-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ls-counts &gt; a{padding-left:16%;border-left:1px solid var(--rule);color:inherit;text-decoration:none}
+.ls-counts &gt; a:first-child{padding-left:0;border-left:0}
+.ls-counts strong{display:block;font-size:clamp(32px,3.2vw,46px);font-weight:550;line-height:1.15;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ls-counts span{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:15px;color:var(--ink-2)}
+@media (max-width:640px){
+  .ls-counts{grid-template-columns:1fr;gap:14px}
+  .ls-counts &gt; a{padding-left:0;padding-top:14px;border-left:0;border-top:1px solid var(--rule)}
+  .ls-counts &gt; a:first-child{padding-top:0;border-top:0}
+}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.8 faq -->
+  <h3 id="c-faq">3.8 FAQ 两栏手风琴（NocoBase，原生 <code>details</code>）</h3>
+  <p><strong>规格：</strong>外层 <code>grid-template-columns:1fr 2fr; gap:32px</code>；左列放 label + H2，右列 <code>max-width:820px</code> + <code>border-top:1px solid var(--rule-2)</code>；每项 <code>border-bottom:1px solid var(--rule)</code>，summary 16/500、padding 18 4，左侧 chevron 用 CSS mask 换色 <code>--brand</code>，展开旋转 -90°→0°；答案 14.5/1.75，左缩进 28。</p>
+  <div class="demo">
+    <div class="ls-faq">
+      <div>
+        <div class="ls-label"><b>FAQ</b></div>
+        <h2 class="ls-h2">常见问题</h2>
+      </div>
+      <div class="ls-faq-acc">
+        <details open>
+          <summary>LinkSense 和 ChatGPT Enterprise 有什么区别？</summary>
+          <p class="ls-faq-ans">一句话：LinkSense 的代码、治理能力和扩展点全部开源，可装在你的服务器或私有云里；数据、模型和权限都由你自己掌握。</p>
+        </details>
+        <details>
+          <summary>私有化部署需要什么配置？需要 GPU 吗？</summary>
+          <p class="ls-faq-ans">起步不需要 GPU：用现有服务器或私有云搭配云端模型即可；需要本地推理时再接自建 GPU。</p>
+        </details>
+        <details>
+          <summary>LinkSense 是开源软件，为什么还有付费版本？</summary>
+          <p class="ls-faq-ans">开源版功能完整；付费版提供企业级治理、支持服务与合规审计能力。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>faq.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;div class="ls-faq"&gt;
+  &lt;div&gt;
+    &lt;div class="ls-label"&gt;&lt;b&gt;FAQ&lt;/b&gt;&lt;/div&gt;
+    &lt;h2 class="ls-h2"&gt;常见问题&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="ls-faq-acc"&gt;
+    &lt;details open&gt;
+      &lt;summary&gt;LinkSense 和 ChatGPT Enterprise 有什么区别？&lt;/summary&gt;
+      &lt;p class="ls-faq-ans"&gt;……&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;details&gt;
+      &lt;summary&gt;私有化部署需要什么配置？需要 GPU 吗？&lt;/summary&gt;
+      &lt;p class="ls-faq-ans"&gt;……&lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ls-faq{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.ls-faq-acc{max-width:820px;border-top:1px solid var(--rule-2)}
+.ls-faq-acc details{border-bottom:1px solid var(--rule)}
+.ls-faq-acc summary{display:flex;align-items:center;gap:12px;padding:18px 4px;font-size:16px;font-weight:500;line-height:1.5;color:var(--ink);cursor:pointer;list-style:none}
+.ls-faq-acc summary::-webkit-details-marker{display:none}
+.ls-faq-acc summary::before{content:"";flex:none;width:1em;height:1em;rotate:-90deg;background:var(--brand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate .2s}
+.ls-faq-acc details[open] summary::before{rotate:0deg}
+.ls-faq-ans{margin:0;padding:0 4px 18px 28px;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+@media (max-width:900px){.ls-faq{grid-template-columns:1fr}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.9 story -->
+  <h3 id="c-story">3.9 Story 卡（deepset 信任带 · 给三个实践案例用）</h3>
+  <p><strong>规格：</strong>卡片 1px <code>--brand-line</code> + radius 12 + 白底；媒体区 170–224px 高（<code>--brand-weak → --brand-weaker</code> 渐变 + 32px 网格线，左上角白底行业 tag）；正文 20px padding，kicker 12.5 蓝、H3 19/500、摘要 14.5、事实 chips；底部通栏 CTA 行（上边框 <code>--brand-line-solid</code>、13px/500、箭头 hover 右移 3px）。<strong>没有真实客户时：媒体区不要放公司 Logo，放行业标签或抽象图形。</strong></p>
+  <div class="demo soft">
+    <div class="ls-stories">
+      <a class="ls-story" href="#c-case">
+        <div class="ls-story-media"><span class="ls-story-tag">消费电子方案商</span></div>
+        <div class="ls-story-body">
+          <span class="ls-story-kicker">案例 01 · 约 20 人团队</span>
+          <h3>进销存数据，不再手动导出核对</h3>
+          <p>内网部署 LinkSense，连上 ERP 与共享盘，用对话直接查库存、订单和报价，数据不出内网。</p>
+          <div class="ls-story-facts"><span>内网部署</span><span>本地模型</span><span>进销存核对</span></div>
+        </div>
+        <span class="ls-story-cta">查看完整案例 <span>→</span></span>
+      </a>
+      <a class="ls-story" href="#c-case">
+        <div class="ls-story-media"><span class="ls-story-tag">国际学校</span></div>
+        <div class="ls-story-body">
+          <span class="ls-story-kicker">案例 02 · 统一部署</span>
+          <h3>教师、班级、岗位，各看各的资料</h3>
+          <p>学校统一部署，按教师、班级与岗位共享知识库；薪资与学生信息只对授权成员可见。</p>
+          <div class="ls-story-facts"><span>统一部署</span><span>按角色共享</span><span>学生信息授权</span></div>
+        </div>
+        <span class="ls-story-cta">查看完整案例 <span>→</span></span>
+      </a>
+      <a class="ls-story" href="#c-case">
+        <div class="ls-story-media"><span class="ls-story-tag">制造业</span></div>
+        <div class="ls-story-body">
+          <span class="ls-story-kicker">案例 03 · 两三百名成员</span>
+          <h3>几十万份网盘资料，直接问出答案</h3>
+          <p>接上企业网盘，几十万份工艺与设备资料由 DeepSeek Harness 理解，新人也能快速查资料。</p>
+          <div class="ls-story-facts"><span>网盘接入</span><span>DeepSeek Harness</span><span>几十万份资料</span></div>
+        </div>
+        <span class="ls-story-cta">查看完整案例 <span>→</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>story-card.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;a class="ls-story" href="cases.html#case-01"&gt;
+  &lt;div class="ls-story-media"&gt;&lt;span class="ls-story-tag"&gt;消费电子方案商&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="ls-story-body"&gt;
+    &lt;span class="ls-story-kicker"&gt;案例 01 · 约 20 人团队&lt;/span&gt;
+    &lt;h3&gt;进销存数据，不再手动导出核对&lt;/h3&gt;
+    &lt;p&gt;内网部署 LinkSense，连上 ERP 与共享盘，用对话直接查库存、订单和报价。&lt;/p&gt;
+    &lt;div class="ls-story-facts"&gt;&lt;span&gt;内网部署&lt;/span&gt;&lt;span&gt;本地模型&lt;/span&gt;&lt;span&gt;进销存核对&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;span class="ls-story-cta"&gt;查看完整案例 &lt;span&gt;→&lt;/span&gt;&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;style&gt;
+.ls-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ls-story{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--brand-line);border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .3s}
+.ls-story:hover{box-shadow:0 18px 40px -26px rgba(38,54,158,.35)}
+.ls-story-media{position:relative;height:180px;background:linear-gradient(135deg,var(--brand-weak) 0%,var(--brand-weaker) 62%,#fff 100%)}
+.ls-story-media::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--brand-line) 1px,transparent 1px),linear-gradient(90deg,var(--brand-line) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.ls-story-tag{position:absolute;left:16px;top:16px;z-index:1;padding:8px 12px;border-radius:8px;background:#fff;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--brand-deep)}
+.ls-story-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:20px 20px 12px}
+.ls-story-kicker{font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:.02em;color:var(--brand)}
+.ls-story h3{margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-story p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.ls-story-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ls-story-facts span{padding:4px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);font-size:12px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
+.ls-story-cta{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--brand-line-solid);font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--brand)}
+.ls-story-cta span{transition:transform .2s}
+.ls-story:hover .ls-story-cta span{transform:translateX(3px)}
+@media (max-width:900px){.ls-stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ls-stories{grid-template-columns:1fr}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.10 fcard -->
+  <h3 id="c-fcard">3.10 Feature 分组卡 + 索引（NocoBase <code>/features/</code> 翻译给 21 组 93 项）</h3>
+  <p><strong>规格：</strong>顶部 21 组索引 = 4 列 <code>.ls-index</code> 小卡（编号 mono 蓝 + 名称，点击跳到锚点）；每组 = <code>.ls-fcard</code>（白卡 1px rule、radius 12、padding 0 22），头部 <code>28px</code> 编号块 + 组名 17/600 + 右侧「n 项」；行 <code>1fr auto</code>、padding 11 0、下边 1px <code>--rule</code>、右端绿色 ✓（<code>--pass</code>）。锚点 <code>scroll-margin-top:88px</code>。完整蓝图见 <a href="#features-blueprint">4.3</a>。</p>
+  <div class="demo">
+    <div class="ls-index">
+      <a href="#c-fcard"><b>01</b>Agent 原生工作空间</a>
+      <a href="#c-fcard"><b>02</b>文件与产物</a>
+      <a href="#c-fcard"><b>03</b>组织记忆</a>
+      <a href="#c-fcard"><b>04</b>技能与插件</a>
+    </div>
+    <div style="height:12px"></div>
+    <div class="ls-fcard" id="demo-fcard-01">
+      <div class="ls-fcard-head">
+        <span class="ls-fnum">01</span>
+        <h3>Agent 原生工作空间</h3>
+        <span class="ls-fcount">5 项</span>
+      </div>
+      <ul class="ls-flist">
+        <li><span>对话式完成任务与文件交付</span><span class="ok">✓</span></li>
+        <li><span>多轮追问、修订与任务继续</span><span class="ok">✓</span></li>
+        <li><span>个人任务与团队共享任务</span><span class="ok">✓</span></li>
+        <li><span>任务过程与产物可追溯</span><span class="ok">✓</span></li>
+        <li><span>多 Agent 运行时切换</span><span class="ok">✓</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>feature-group.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;!-- 页头索引：21 组，4 列 --&gt;
+&lt;nav class="ls-index" aria-label="功能分组"&gt;
+  &lt;a href="#g1"&gt;&lt;b&gt;01&lt;/b&gt;Agent 原生工作空间&lt;/a&gt;
+  &lt;a href="#g2"&gt;&lt;b&gt;02&lt;/b&gt;文件与产物&lt;/a&gt;
+  &lt;!-- …共 21 个 --&gt;
+&lt;/nav&gt;
+
+&lt;!-- 每一组 --&gt;
+&lt;section class="ls-fcard" id="g1"&gt;
+  &lt;div class="ls-fcard-head"&gt;
+    &lt;span class="ls-fnum"&gt;01&lt;/span&gt;
+    &lt;h3&gt;Agent 原生工作空间&lt;/h3&gt;
+    &lt;span class="ls-fcount"&gt;5 项&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;ul class="ls-flist"&gt;
+    &lt;li&gt;&lt;span&gt;对话式完成任务与文件交付&lt;/span&gt;&lt;span class="ok"&gt;✓&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;多轮追问、修订与任务继续&lt;/span&gt;&lt;span class="ok"&gt;✓&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.ls-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ls-index a{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:12.5px;line-height:1.4;color:var(--ink-2);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-index a b{font:600 10.5px/1 var(--f-mono);color:var(--brand)}
+.ls-index a:hover{border-color:var(--rule-2);color:var(--ink)}
+
+.ls-fcard{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:0 22px;scroll-margin-top:88px}
+.ls-fcard-head{display:flex;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.ls-fnum{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:7px;background:var(--brand-tint);color:var(--brand-hover);font:600 12px/1 var(--f-mono)}
+.ls-fcard-head h3{flex:1;margin:0;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink)}
+.ls-fcount{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ls-flist{list-style:none;margin:0;padding:0}
+.ls-flist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.ls-flist li:last-child{border-bottom:0}
+.ls-flist .ok{color:var(--pass);font-weight:600}
+@media (max-width:900px){.ls-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ls-index{grid-template-columns:1fr}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.11 case -->
+  <h3 id="c-case">3.11 编辑式案例头 + 正文版心（deepset 案例模板，给 cases.html 详情）</h3>
+  <p><strong>规格：</strong>顶部 1px <code>--ink</code> 线分栏（<code>1fr 200px</code>，右栏底对齐「4–6 分钟」）；CASE STUDY 胶囊 <code>.ls-tag</code>（brand-weak 底、brand-deep 字、radius 6）；H1 <code>clamp(28px,3vw,44px)/1.1/500/-0.02em</code>；lead 18/1.5 最大 640；正文 <code>max-width:760px</code> + 左 44px sticky 分享 rail（40px 方块 <code>--brand-weak</code> 底）；H2 30/1.3；段落 17/1.8；结论块 <code>.ls-whybox</code> 用 <code>--brand-weaker</code> 底 + 1px <code>--brand-line</code>。</p>
+  <div class="demo">
+    <div class="ls-case-head">
+      <div class="main">
+        <span class="ls-tag">实践案例 · CASE STUDY</span>
+        <h2 class="ls-case-title">消费电子方案商：进销存数据，不再手动导出核对</h2>
+        <p class="ls-case-lead">约 20 人的团队，在企业内网部署 LinkSense，连上 ERP 与共享盘，用对话直接查库存、订单和报价。</p>
+      </div>
+      <div class="side">阅读约 4 分钟<br>2026-12</div>
+    </div>
+    <div class="ls-case-body">
+      <div class="ls-share" aria-hidden="true"><span>链</span><span>↗</span></div>
+      <div>
+        <h2>主要痛点</h2>
+        <p>进销存数据散在 ERP、Excel 和每个人的电脑里；每次核对库存或报价，都要先从系统导出再手工比对。数据不能出内网，公共 AI 工具用不上。</p>
+        <div class="ls-whybox">
+          <h4>为什么适合 LinkSense</h4>
+          <p>私有化部署让数据留在企业内网，本地模型承接敏感数据；通过 MCP 接入 ERP 与共享盘，销售不必学新系统，直接问就能拿到答案。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>case-article.html · deepset 编辑式</span><button class="copy" type="button">复制</button></div><pre><code>&lt;header class="ls-case-head"&gt;
+  &lt;div class="main"&gt;
+    &lt;span class="ls-tag"&gt;实践案例 · CASE STUDY&lt;/span&gt;
+    &lt;h2 class="ls-case-title"&gt;消费电子方案商：进销存数据，不再手动导出核对&lt;/h2&gt;
+    &lt;p class="ls-case-lead"&gt;约 20 人的团队，在企业内网部署 LinkSense……&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="side"&gt;阅读约 4 分钟&lt;br&gt;2026-12&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class="ls-case-body"&gt;
+  &lt;div class="ls-share" aria-hidden="true"&gt;
+    &lt;span&gt;链&lt;/span&gt;&lt;span&gt;↗&lt;/span&gt;   &lt;!-- 复制链接 / 回到顶部 --&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h2&gt;主要痛点&lt;/h2&gt;
+    &lt;p&gt;……正文段落 17/1.8……&lt;/p&gt;
+    &lt;div class="ls-whybox"&gt;
+      &lt;h4&gt;为什么适合 LinkSense&lt;/h4&gt;
+      &lt;p&gt;……结论段……&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.ls-tag{display:inline-block;padding:6px 12px;border-radius:6px;background:var(--brand-weak);color:var(--brand-deep);font-size:13px;font-weight:500;line-height:1.3}
+.ls-case-head{display:grid;grid-template-columns:minmax(0,1fr) 200px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ls-case-head .main{padding:24px 28px 24px 0}
+.ls-case-head .side{display:flex;align-items:flex-end;padding:24px 0 24px 20px;border-left:1px solid var(--ink);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.ls-case-title{margin:14px 0 10px;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.ls-case-lead{max-width:640px;margin:0;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.ls-case-body{display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px;max-width:760px;margin-top:24px}
+.ls-share{position:sticky;top:86px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.ls-share span{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--brand-weak);color:var(--brand-deep);font-size:13px;font-weight:500}
+.ls-case-body h2{margin:26px 0 10px;font-size:30px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.ls-case-body p{margin:0 0 14px;font-size:17px;line-height:1.8;color:var(--ink-2)}
+.ls-whybox{padding:20px 22px;border:1px solid var(--brand-line);border-radius:12px;background:var(--brand-weaker)}
+.ls-whybox h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--brand-deep)}
+.ls-whybox p{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+@media (max-width:900px){
+  .ls-case-head{grid-template-columns:1fr}
+  .ls-case-head .side{align-items:flex-start;padding:12px 0 16px;border-left:0;border-top:1px solid var(--ink)}
+}
+@media (max-width:640px){.ls-case-body{grid-template-columns:1fr}.ls-share{position:static;flex-direction:row}}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.12 resource -->
+  <h3 id="c-res">3.12 Resource 卡（deepset 资源区，给「落地服务」三张卡）</h3>
+  <p><strong>规格：</strong>整块放在 <code>--brand-weak</code> 浅蓝底上；卡片内部：顶部 150–180px 实色蓝渐变媒体区（左上 kicker + 标题）→ 白底正文（H3 19/500 + 摘要）→ 底部通栏 CTA 行（<code>--brand-line-solid</code> 线 + 品牌蓝）。三列 gap 18–20。</p>
+  <div class="demo soft">
+    <div class="ls-grid3">
+      <a class="ls-res" href="#tldr">
+        <div class="ls-res-media"><span class="k">SERVICE · 01</span><span class="t">私有化部署支持</span></div>
+        <div class="ls-res-body"><h3>装在你自己的基础设施上</h3><p>环境评估、Docker 部署、模型接入与权限初始化，交付可用的自托管实例。</p></div>
+        <span class="ls-res-cta">了解服务 <span>→</span></span>
+      </a>
+      <a class="ls-res" href="#tldr">
+        <div class="ls-res-media" style="background:linear-gradient(135deg,#2b55e8 0%,#172444 100%)"><span class="k">SERVICE · 02</span><span class="t">定制开发</span></div>
+        <div class="ls-res-body"><h3>把流程做成 Agent 技能</h3><p>对接内部系统与数据，定制工作流、技能和插件，把常用流程固化下来。</p></div>
+        <span class="ls-res-cta">了解服务 <span>→</span></span>
+      </a>
+      <a class="ls-res" href="#tldr">
+        <div class="ls-res-media" style="background:linear-gradient(135deg,#3d63f2 0%,#26369e 100%)"><span class="k">SERVICE · 03</span><span class="t">系统集成与培训</span></div>
+        <div class="ls-res-body"><h3>接进门户与日常工具</h3><p>接入现有门户、消息渠道与身份系统，为管理员和一线团队做上手培训。</p></div>
+        <span class="ls-res-cta">了解服务 <span>→</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="code"><div class="code-bar"><span>resource-card.html</span><button class="copy" type="button">复制</button></div><pre><code>&lt;section class="ls-res-band"&gt;   &lt;!-- background: var(--brand-weak); padding: var(--section-y) 0 --&gt;
+  &lt;div class="ls-grid3"&gt;
+    &lt;a class="ls-res" href="contact.html#service-1"&gt;
+      &lt;div class="ls-res-media"&gt;&lt;span class="k"&gt;SERVICE · 01&lt;/span&gt;&lt;span class="t"&gt;私有化部署支持&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="ls-res-body"&gt;&lt;h3&gt;装在你自己的基础设施上&lt;/h3&gt;&lt;p&gt;环境评估、Docker 部署、模型接入与权限初始化。&lt;/p&gt;&lt;/div&gt;
+      &lt;span class="ls-res-cta"&gt;了解服务 &lt;span&gt;→&lt;/span&gt;&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.ls-res{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .3s}
+.ls-res:hover{box-shadow:0 18px 40px -26px rgba(38,54,158,.35)}
+.ls-res-media{display:flex;flex-direction:column;justify-content:space-between;height:150px;padding:18px 20px;background:linear-gradient(135deg,#3f63ff 0%,#26369e 100%);color:#fff}
+.ls-res-media .k{font:500 11.5px/1.4 var(--f-mono);letter-spacing:.06em;opacity:.85}
+.ls-res-media .t{font-size:15px;font-weight:500;line-height:1.4}
+.ls-res-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:18px 20px 10px}
+.ls-res h3{margin:0;font-size:19px;font-weight:500;line-height:1.3;color:var(--ink)}
+.ls-res p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.ls-res-cta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:14px 20px;border-top:1px solid var(--brand-line-solid);font-size:13px;font-weight:500;letter-spacing:.05em;color:var(--brand)}
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.13 footer -->
+  <h3 id="c-footer">3.13 Footer 两种：NocoBase 浅色 5 列 / deepset 深色订阅</h3>
+  <p><strong>推荐：</strong>用 deepset 的深色页脚（<code>--deep-night</code>）呼应第 9 屏深色部署区，形成「浅 → 深 → 浅 → 深」收束；若想更克制就用 NocoBase 浅色 5 列。两套的列结构一致：品牌列（1.5fr）+ 3–4 个链接列（1fr），底栏版权 + 社交。</p>
+  <div class="demo flush">
+    <footer class="ls-foot-dark">
+      <div class="ls-foot-cols">
+        <div>
+          <a class="ls-logo" style="color:#fff" href="#tldr"><span class="mark">LS</span>LinkSense</a>
+          <p style="margin:10px 0 0;font-size:13px;line-height:1.6;max-width:260px">开源、可自托管的企业级 AI 工作空间。</p>
+        </div>
+        <div><h4>产品</h4><a href="#tldr">功能总览</a><a href="#tldr">实践案例</a><a href="#tldr">落地路径</a></div>
+        <div><h4>开发者</h4><a href="#tldr">文档</a><a href="#tldr">部署指南</a><a href="#tldr">GitHub</a></div>
+        <div><h4>联系</h4><a href="#tldr">联系我们</a><a href="#tldr">合作</a></div>
+      </div>
+      <div class="ls-foot-bar"><span>© 2026 LinkSense</span><span>开源 · 可自托管</span></div>
+    </footer>
+  </div>
+  <div class="code"><div class="code-bar"><span>footer.html · 深色（左）与浅色（右）</span><button class="copy" type="button">复制</button></div><pre><code>&lt;footer class="ls-foot-dark"&gt;
+  &lt;div class="ls-foot-cols"&gt;
+    &lt;div&gt;
+      &lt;a class="ls-logo" style="color:#fff" href="/"&gt;&lt;span class="mark"&gt;LS&lt;/span&gt;LinkSense&lt;/a&gt;
+      &lt;p style="margin:10px 0 0;font-size:13px;line-height:1.6;max-width:260px"&gt;开源、可自托管的企业级 AI 工作空间。&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div&gt;&lt;h4&gt;产品&lt;/h4&gt;&lt;a href="features.html"&gt;功能总览&lt;/a&gt;&lt;a href="cases.html"&gt;实践案例&lt;/a&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;h4&gt;开发者&lt;/h4&gt;&lt;a href="https://linksense.org/doc/"&gt;文档&lt;/a&gt;&lt;a href="#deploy"&gt;部署指南&lt;/a&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;h4&gt;联系&lt;/h4&gt;&lt;a href="contact.html"&gt;联系我们&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="ls-foot-bar"&gt;&lt;span&gt;© 2026 LinkSense&lt;/span&gt;&lt;span&gt;开源 · 可自托管&lt;/span&gt;&lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;style&gt;
+.ls-foot-dark{padding:34px 24px 26px;background:var(--deep-night);color:var(--on-deep-2)}
+.ls-foot-cols{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:24px;max-width:1248px;margin:0 auto}
+.ls-foot-cols h4{margin:0 0 8px;font:500 12px/1.4 var(--f-sans);letter-spacing:.04em;color:var(--on-deep-2)}
+.ls-foot-cols a{display:block;padding:3px 0;font-size:13.5px;color:var(--on-deep-2);text-decoration:none}
+.ls-foot-cols a:hover{color:#fff}
+.ls-foot-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1248px;margin:22px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px}
+/* 浅色变体：.ls-foot-light{border-top:1px solid var(--rule);color:var(--muted)}，h4 → var(--muted)，链接 → var(--ink-2)，底栏 → var(--rule) */
+&lt;/style&gt;</code></pre></div>
+
+  <!-- 3.14 micro -->
+  <h3 id="c-micro">3.14 微细节清单：两站都做对、但很容易漏的 14 件小事</h3>
+  <ul class="check">
+    <li><b>线比影重要。</b>静态卡片只有 1px 线；阴影只在 hover / 浮层出现（NocoBase <code>0 12px 28px -18px</code>）。</li>
+    <li><b>hover 只动三样：</b>边框、阴影、箭头位移 2–3px。别放大卡片、别改字号。</li>
+    <li><b>section-head 基线对齐：</b>H2 与右侧「全部功能 →」用 <code>align-items: baseline</code>。</li>
+    <li><b>中文单独一套字阶：</b>H1 34–44、行高 1.24、字重 500；别把英文 48/1.09 硬套中文。</li>
+    <li><b>标题换行控制：</b><code>text-wrap: balance</code>；摘要 <code>text-wrap: pretty</code>。</li>
+    <li><b>数字等宽：</b>统计、价格、编号 → <code>tabular-nums</code>。</li>
+    <li><b>锚点偏移：</b><code>html{scroll-padding-top:78px}</code> + 卡片 <code>scroll-margin-top:88px</code>。</li>
+    <li><b>淡蓝底上不用 brand 蓝字：</b>用 <code>--brand-deep #26369e</code>（对比度 8.5 vs 4.43）。</li>
+    <li><b>focus-visible：</b>2px <code>--brand</code> 外描边 + offset 2px，不要 outline:none。</li>
+    <li><b>reduced-motion：</b>全局把 transition/animation 降到 0.01ms、scroll-behavior 改 auto。</li>
+    <li><b>selection：</b><code>::selection{background:var(--brand-tint);color:var(--brand-hover)}</code>。</li>
+    <li><b>深色区网格底：</b>56px 间距、<code>rgba(166,195,255,.06)</code> 的 1px 网格（草稿现有，保留）。</li>
+    <li><b>卡片可点击时整卡是链接：</b>用 <code>&lt;a class="ls-card"&gt;</code> 包整卡，内层不再套 <code>&lt;a&gt;</code>。</li>
+    <li><b>数字与事实不夸张：</b>每个数字可核对；没有真实数据就写成能力陈述（两站都没用形容词堆。</li>
+  </ul>
+  <div class="code"><div class="code-bar"><span>micro.css · 细节三件套</span><button class="copy" type="button">复制</button></div><pre><code>/* 1) 焦点可见 */
+:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* 2) 减少动效 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* 3) 深色区网格底（部署区 / 深色 CTA） */
+.ls-bggrid-dark{
+  background-color:var(--deep);
+  background-image:linear-gradient(var(--deep-grid) 1px,transparent 1px),linear-gradient(90deg,var(--deep-grid) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+
+/* 4) 选中文字 */
+::selection{background:var(--brand-tint);color:var(--brand-hover)}</code></pre></div>
+</section><!-- ============================================================
+     04 · 页面重构蓝图
+     ============================================================ -->
+<section class="blk md" id="blueprints">
+  <div class="sec-kicker"><i></i>04 · 页面重构蓝图</div>
+  <h2 class="sec">把两站翻译给 LinkSense 的 4 个页面（草稿 2026-12-24 版）</h2>
+  <p>以下只改「风格 / 编排 / 排版」，<strong>内容与约束沿用 README 定稿</strong>：9 屏结构的内容全保留（合并第 1、2 屏的可视化处理见下）、三个实践案例全文不动、features.html 独立成页且 21 组 / 93 项 / 分组顺序不变、所有锚点与 <code>&lt;t-en&gt;/&lt;t-zh&gt;</code> 机制不动。</p>
+
+  <h3 id="bp-home">4.1 首页：12 屏骨架（NocoBase 节奏 + deepset 信任层）</h3>
+  <div class="wires">
+    <div class="wirebox wide">
+      <div class="wire-title">LinkSense 首页 · 重构后屏序 <span>1248 容器 · 节距 120 · 浅色为主</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>导航</em> · sticky 64 · 菜单 6 + 语言 + Star + 试用 <span class="src">NocoBase · 3.1</span></div>
+        <div class="w hero"><b>02</b><em>Hero A</em> · H1 两行（第二行 brand）+ 右 pitch + 2 CTA → 16:9 视频 poster <span class="src">NocoBase · 3.3 · #start</span></div>
+        <div class="w new"><b>03</b><em>事实带</em> · 40+ 治理能力 / 5 种 Agent / 93 项开源功能 / 21 组 <span class="src">NocoBase counts · 3.7</span></div>
+        <div class="w"><b>04</b><em>四类问题</em> · deepset 4 列（01–04 编号 + 3 条 bullet）· 2×2 ≤1000 <span class="src">deepset why4 · 3.4 · #problem</span></div>
+        <div class="w"><b>05</b><em>6 个产品价值</em> · 3×2 卡片 + 36px 图标 tile + 现有 6 张配图 <span class="src">NocoBase card · 3.5 · #why</span></div>
+        <div class="w"><b>06</b><em>六层生态</em> · stack 行 01–06：组名+说明 / 右侧 logo 框 <span class="src">NocoBase stack · 3.6</span></div>
+        <div class="w"><b>07</b><em>实践案例</em> · 3 张 story 卡 + 1 张征集卡 · 全部案例 → <span class="src">deepset stories · 3.9 · #cases</span></div>
+        <div class="w"><b>08</b><em>落地路径</em> · 保留现有 2 列交互，只换皮（选中 = brand-tint + brand） <span class="src">现有交互 · #scenarios</span></div>
+        <div class="w deep"><b>09</b><em>部署</em> · 唯一深色区：--deep + 网格 + 终端卡（radius 12） <span class="src">现有 + 3.14 · #deploy</span></div>
+        <div class="w"><b>10</b><em>FAQ</em> · 左 label+H2 / 右手风琴 820 <span class="src">NocoBase faq · 3.8 · #faq</span></div>
+        <div class="w"><b>11</b><em>服务 + 联系入口</em> · 3 张 resource 卡（--brand-weak 带） <span class="src">deepset res · 3.12 · #contact</span></div>
+        <div class="w deep"><b>12</b><em>Footer</em> · --deep-night 深色页脚，呼应第 9 屏 <span class="src">deepset footer · 3.13</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:4%">#</th><th style="width:12%">区块 · 锚点</th><th style="width:13%">借自</th><th>具体改法（对照现有草稿）</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">01</td><td><strong>导航</strong></td><td>NocoBase</td><td>深色紫导航 → <code>--paper/90</code> + 模糊 + 1px <code>--rule</code> 底边，64px；菜单 15px / 36px 高 / radius 7；保留语言开关与 Star；试用按钮改 <code>--ink</code> 底 34px（hover <code>--brand</code>）。</td></tr>
+      <tr><td class="mono">02</td><td><strong>Hero</strong> · <code>#start</code></td><td>NocoBase Hero A</td><td>去掉深紫渐变，改纸面双栏：左 H1（<code>clamp(34px,3.32vw,44px)/1.24/500</code>，第二行 <code>--brand</code>），右 pitch（≤475px，16/1.75）+ 两个 40px 按钮。下方放 16:9 poster：<strong>用现宣传视频的封面图</strong>（保留原 <code>&lt;video id="introVideo"&gt;</code>，点播放再挂载/显示）。</td></tr>
+      <tr><td class="mono">03</td><td><strong>事实带</strong>（新增）</td><td>NocoBase counts</td><td>紧接 poster 下方，放 Hero 与「四类问题」之间（= 两站 Trusted by 的位置）。3–4 个数字：<code>40+</code> 企业级治理能力 · <code>5</code> 种 Agent 运行时 · <code>93</code> 项开源功能 · <code>21</code> 组。别放客户 Logo。可加 <code>border-top:1px var(--rule-2)</code> 或整条 <code>--brand-weaker</code> 淡蓝带。</td></tr>
+      <tr><td class="mono">04</td><td><strong>四类问题</strong> · <code>#problem</code></td><td>deepset why4</td><td>4 张圆角卡 → 4 列左描边（<code>border-left:1px var(--brand-line)</code>、padding 20、gap 20；≤1000 变 2×2、≤640 单列）。每列：01–04 mono 编号 + 19px 标题 + 3 条 bullet（<strong>原 12 条文案不动</strong>，14.5/1.7）。删掉「现状」小标签——label 已交代语境。</td></tr>
+      <tr><td class="mono">05</td><td><strong>6 个产品价值</strong> · <code>#why</code></td><td>NocoBase card</td><td>保持 3×2。卡片回到 3.5 的 <code>.ls-card</code> 规格（白底 1px rule 12 圆角 22/24 padding）；右上角 01–06 水印编号可留可去，建议换成 36px 图标 tile（<code>--brand-tint</code> 底 + 18px 线性图标）提高扫读；保留 6 张配图在卡底，hover 时 <code>opacity/ saturate</code> 还原到 1（NocoBase 做法）。</td></tr>
+      <tr><td class="mono">06</td><td><strong>六层生态</strong>（#why 内）</td><td>NocoBase stack</td><td>沿用现有 6 行（消息与协作 / 身份与权限 / 模型接入 / 数据与业务系统 / 知识库与技能 / 嵌入与渠道）。行改成 <code>.ls-stack</code>：顶线 + 行间 <code>--rule-2</code>、<code>8.5em 1fr</code>、组名 14px muted、右侧 60px logo 框（radius 12、1px rule、白底）。≤640 一组两行。</td></tr>
+      <tr><td class="mono">07</td><td><strong>实践案例</strong> · <code>#cases</code></td><td>deepset stories</td><td>label「实践案例」+ H2 + 右侧「全部案例 →」。3 张 <code>.ls-story</code>（3.9）+ 第 4 张「也想成为案例？」（静态 <code>.ls-card-soft</code>，<code>--brand-weak</code> 底）。卡内容见 4.2 的事实表。</td></tr>
+      <tr><td class="mono">08</td><td><strong>落地路径</strong> · <code>#scenarios</code></td><td>换皮</td><td>交互不动（左 9 阶段 rail + 右面板）。换 token：选中项 <code>--brand-tint</code> 底 + <code>--brand</code> 字（左 2px 竖线），未选中 <code>--ink-2</code>；右面板白卡 1px <code>--rule</code> + radius 12；步骤编号 mono <code>--brand</code>。</td></tr>
+      <tr><td class="mono">09</td><td><strong>部署</strong> · <code>#deploy</code></td><td>保留 + 网格底</td><td><strong>唯一允许的大深色区</strong>：<code>--deep</code> + <code>.ls-bggrid-dark</code>（56px 网格）+ 终端卡（radius 12、<code>--deep-line</code> 描边）；label 用 <code>--deep-accent</code>；主按钮 <code>--brand</code>、次按钮 transparent + <code>--deep-line</code>；命令行与三步说明原文不动。</td></tr>
+      <tr><td class="mono">10</td><td><strong>FAQ</strong> · <code>#faq</code></td><td>NocoBase faq</td><td>1fr:2fr 两栏（左 label「FAQ」+ H2，右 820 宽手风琴）。现有 8 组问答原文不动；summary 16/500、答案 14.5/1.75；箭头用 <code>--brand</code> mask。</td></tr>
+      <tr><td class="mono">11</td><td><strong>服务 + 联系</strong> · <code>#contact</code></td><td>deepset res</td><td>整屏 <code>--brand-weak</code> 淡蓝带 + 3 张 <code>.ls-res</code>（对应「我们是谁 / 三种服务 / 合作伙伴」）；底部接现有「直接联系」文案与按钮（如条件允许再放一个简单表单，样式见 4.4）。</td></tr>
+      <tr><td class="mono">12</td><td><strong>Footer</strong></td><td>deepset dark</td><td><code>--deep-night</code> 深底，列结构照现有 footer（产品 / 快速上手 / 资源 / 联系）。<code>--on-deep-2</code> 链接、hover 白；底部版权条 <code>--deep-line</code> 线。与第 9 屏形成「深→浅→深」收尾。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><span class="nt">保守方案（如果想保留深色 Hero）</span>把深紫渐变换成 <code>--deep</code>（去掉紫色），并让后面 2–12 屏按上表走浅色——视觉上仍然「两站合体」。但不建议：两站的共同点就是<strong>浅色开场</strong>。</div>
+
+  <h3 id="cases-blueprint">4.2 cases.html：deepset 编辑式案例 + 匿名但不失真的写法</h3>
+  <p>现状：3 个实践案例，每篇固定 5 栏（团队背景 / 主要痛点 / 如何使用 LinkSense / 可以完成的任务 / 为什么适合 LinkSense），正文已定稿。改造目标：<strong>看着像一份被认真写过、可核对的实践记录</strong>，而不是「三个编出来的客户故事」。</p>
+
+  <h4>① 先定性：叫什么、不叫什么</h4>
+  <div class="tbl compact"><table>
+    <thead><tr><th style="width:50%">✓ 用这种写法</th><th>✗ 不要这种写法</th></tr></thead>
+    <tbody>
+      <tr><td>「<strong>实践案例</strong> / 场景样本 / Practice」；<code>案例 01 · 约 20 人团队</code></td><td>「客户案例 / Customer Story / 成功案例」</td></tr>
+      <tr><td>「按团队类型整理，隐去名称与可识别信息」</td><td>「某世界 500 强 / 某知名品牌 / 头部企业」</td></tr>
+      <tr><td>事实标签：规模、部署方式、模型/运行时、资料量、共享方式、权限范围</td><td>效果数字：「效率提升 40%」「成本下降 30%」——没有原始数据就不要写</td></tr>
+      <tr><td>「可以完成的任务」条目化（来自现有文案）</td><td>伪造客户 Logo、伪造引言/证言、伪造奖牌或媒体引用</td></tr>
+      <tr><td>日期用月份（<code>2026-12</code>）或干脆不写</td><td>假装有实名公司、落款 CEO 姓名职务</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src-link">等拿到真实团队授权，再把同一套模板的标签从「实践案例」升级成「客户案例」，加 Logo 与证言——版式一行都不用重做。</p>
+
+  <h4>② 三个案例的「事实标签」（全部来自现有文案，可直接放进卡片与案例头）</h4>
+  <div class="tbl compact"><table>
+    <thead><tr><th style="width:10%">案例</th><th style="width:15%">团队类型</th><th style="width:13%">规模</th><th style="width:15%">部署</th><th style="width:17%">模型 / 运行时</th><th>关键事实</th></tr></thead>
+    <tbody>
+      <tr><td><strong>01</strong></td><td>消费电子方案商</td><td>约 20 人</td><td>企业内网</td><td>本地模型</td><td>连 ERP 与共享盘 · 进销存/报价核对 · 数据不出内网</td></tr>
+      <tr><td><strong>02</strong></td><td>国际学校</td><td>教师 / 班级 / 岗位</td><td>学校统一部署</td><td>按角色可见的知识库</td><td>学生信息在授权范围 · 薪资仅授权成员可见 · 作业/评语/家长沟通</td></tr>
+      <tr><td><strong>03</strong></td><td>制造业企业</td><td>两三百名成员</td><td>自托管</td><td>DeepSeek Harness</td><td>企业网盘 · 几十万份资料 · 从未整理 · 按部门/角色共享</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>③ 页面结构（索引 → 三篇）</h4>
+  <div class="wires">
+    <div class="wirebox">
+      <div class="wire-title">cases.html 索引区 <span>2×2 网格</span></div>
+      <div class="wire">
+        <div class="w hero"><b>01</b><em>页头</em> label「PRACTICE」+ H1「真实团队，把 AI 用进了日常。」+ 引导句<span class="src">H1 44/1.15</span></div>
+        <div class="w"><b>02</b><em>汇总 chips</em> 3 个案例 · 3 类团队 · 私有化部署<span class="src">--brand-weak 胶囊</span></div>
+        <div class="w"><b>03</b><em>索引卡 01–03</em> 行业 tag + 编号 + 标题 + 3 事实 + 阅读时长 + CTA 行<span class="src">ls-story 同款 · 2×2</span></div>
+        <div class="w new"><b>04</b><em>第 4 格</em>「想让你的团队也成一个案例？」→ contact.html<span class="src">--brand-weak 底</span></div>
+      </div>
+    </div>
+    <div class="wirebox">
+      <div class="wire-title">cases.html#case-0x 正文 <span>deepset 案例版心</span></div>
+      <div class="wire">
+        <div class="w"><b>01</b><em>工具行</em> ← 返回全部案例（左）+ 阅读约 4 分钟（右）<span class="src">sticky 4px 进度条可选</span></div>
+        <div class="w hero"><b>02</b><em>case-head</em> 胶囊 + H1 + 导语 ｜ 右栏：阅读时长 / 2026-12<span class="src">ls-case-head · 1px 墨线</span></div>
+        <div class="w"><b>03</b><em>头图（可选）</em> 16:9 蓝图插画 / 截图，--brand-weak 底<span class="src">无圆角 · 通栏 1248</span></div>
+        <div class="w"><b>04</b><em>正文</em> 44px 分享 rail + 760 正文列：5 个 H2 原样<span class="src">ls-case-body · 17/1.8</span></div>
+        <div class="w"><b>05</b><em>任务区</em>「可以完成的任务」→ 2×2 小卡或 4 行 hairline<span class="src">任务名 15/600 + 一句 13.5</span></div>
+        <div class="w new"><b>06</b><em>结论块</em>「为什么适合 LinkSense」→ --brand-weaker + 浅蓝描边<span class="src">ls-whybox</span></div>
+        <div class="w"><b>07</b><em>页尾</em> 相关实践 3 列（ls-story）+ 征集 CTA<span class="src">NocoBase post-more 位置</span></div>
+      </div>
+    </div>
+  </div>
+
+  <ul>
+    <li><strong>标题句式统一：</strong><code>团队类型：一句具体结果</code>（例：<em>消费电子方案商：进销存数据，不再手动导出核对</em>）。三篇字数接近（700–900 中文字），H2 一律 30px/500，副标题统一「阅读约 4 分钟」。</li>
+    <li><strong>五个 H2 全篇一致：</strong>团队背景 / 主要痛点 / 如何使用 LinkSense / 可以完成的任务 / 为什么适合 LinkSense。目录（可选）用 NocoBase 的右侧 240px sticky TOC；正文加 <code>id</code> 即可。</li>
+    <li><strong>「主要痛点」</strong>写成 3 条 hairline 行（粗体关键词 + 一句），「可以完成的任务」写成 2×2 小卡；「团队背景」「如何使用」保留段落——这样比全篇段落更容易扫读，也显得更「记录」。</li>
+    <li><strong>每张索引卡的 CTA 行：</strong>「查看完整案例 →」；卡片不用公司 Logo，左上角放<strong>行业 tag</strong>（消费电子 / 国际学校 / 制造业）。</li>
+    <li><strong>阅读进度条（可选）：</strong>页面顶部 4px <code>--brand</code> 进度（deepset 案例页同款），滚动宽度映射 —— 15 行 JS 即可。</li>
+  </ul>
+
+  <h4>④ 「专业、真实」复核清单（发布前逐条打勾）</h4>
+  <ul class="check">
+    <li><b>名称克制：</b>全页无「客户案例 / Customer Story / 成功案例」字样（除非已获授权）。</li>
+    <li><b>不造证据：</b>没有真实 Logo、没有虚构公司名、没有客户证言、没有未提供的百分比。</li>
+    <li><b>事实一致：</b>每篇的规模 / 部署 / 模型 / 资料量与定稿文字逐字对得上。</li>
+    <li><b>结构一致：</b>三篇都是同一套 5 个 H2 + 同样的段落节奏。</li>
+    <li><b>标题克制：</b>无「颠覆 / 赋能 / 极致 / 领先」等营销词；用动词和名词。</li>
+    <li><b>碎片统一：</b>三篇都带「事实标签」3 个，用语来自同一词表（如 内网部署 / 统一部署 / 自托管）。</li>
+    <li><b>视觉统一：</b>索引卡 1px <code>--brand-line</code>、圆角 12；案例头 1px <code>--ink</code> 线；正文 760 列。</li>
+    <li><b>日期与阅读时长：</b>只写月份 / 估算时长（400–450 中文字/分钟），不精确到日。</li>
+    <li><b>可核对入口：</b>文末「想看这套做法在你团队里怎么用 → 预约演示」；所有数字可在 features.html 找到对应功能。</li>
+    <li><b>双语成对：</b>每处 <code>&lt;t-en&gt;</code> 都有对应 <code>&lt;t-zh&gt;</code>，两个语言下案例结构一致。</li>
+  </ul>
+
+  <h3 id="features-blueprint">4.3 features.html：独立成页保留 · 21 组平铺 · 93 项不动</h3>
+  <p><strong>定稿约束（README）：</strong>独立页面 + 21 组平铺（不套能力域）+ 各组条目数与顺序锁定 + H1 用「全部功能，都在开源代码里。」+ 现有左侧吸顶目录 / 分组 / 底部 FAQ 全保留。改造只做三件事：<strong>页头 + 索引</strong>（NocoBase <code>/features/</code>）、<strong>分组卡</strong>（<code>.ls-fcard</code>）、<strong>底部 FAQ 换皮</strong>（NocoBase faq）。</p>
+
+  <div class="wirebox md" style="margin-top:12px">
+    <div class="wire-title">features.html · 重构后结构 <span>≥1080 双栏：TOC 240 + 内容</span></div>
+    <div class="wire">
+      <div class="w"><b>01</b><em>导航</em>（与首页一致）<span class="src">sticky 64</span></div>
+      <div class="w hero"><b>02</b><em>页头</em> label「全部功能」+ H1 44「全部功能，都在开源代码里。」+ 导语 + 统计 chips「21 组 · 93 项 · 100% 开源」<span class="src">NocoBase features 页头</span></div>
+      <div class="w"><b>03</b><em>布局</em> 左 240 sticky TOC（21 组：编号 + 组名 + n 项）｜右单列 21 张分组卡<span class="src">grid: 240px 1fr · gap 32</span></div>
+      <div class="w"><b>04</b><em>移动端</em> 左侧 TOC 隐藏 → 顶部 <code>.ls-index</code> 21 组索引（2 列 → 1 列）横向/纵向<span class="src">NocoBase fd-index</span></div>
+      <div class="w"><b>05</b><em>每组</em> <code>.ls-fcard</code>：28px 编号 + 组名 17/600 + 「n 项」+ 行（1fr auto，✓ 绿色）<span class="src">ls-fcard · 组间距 14</span></div>
+      <div class="w"><b>06</b><em>锚点</em> #g1–#g21 保持；组卡 <code>scroll-margin-top:88px</code>；TOC 高亮当前组<span class="src">IntersectionObserver</span></div>
+      <div class="w"><b>07</b><em>页尾</em> 现有 FAQ（换 3.8）→ CTA → Footer（换 3.13）<span class="src">原内容不动</span></div>
+    </div>
+  </div>
+
+  <div class="tbl compact"><table>
+    <thead><tr><th style="width:22%">检查</th><th>做法</th></tr></thead>
+    <tbody>
+      <tr><td><strong>21 组 / 93 项</strong></td><td>TOC 条目数 = <code>.ls-fcard</code> 数 = 21；<code>.ls-flist li</code> 总数 = 93。发布前在 Console 跑一次：
+        <div class="code" style="margin:8px 0 0"><div class="code-bar"><span>verify.js</span><button class="copy" type="button">复制</button></div><pre><code>const groups = document.querySelectorAll('.ls-fcard').length;
+const rows   = document.querySelectorAll('.ls-flist li').length;
+const toc    = document.querySelectorAll('.ls-toc-list a').length;
+console.assert(groups === 21 &amp;&amp; rows === 93 &amp;&amp; toc === 21,
+  'features mismatch', { groups, rows, toc });</code></pre></div>
+      </td></tr>
+      <tr><td><strong>不新增层级</strong></td><td>不要照抄 NocoBase 的 6 个能力域：21 组平铺是定稿。索引只是锚点，不做二级折叠。</td></tr>
+      <tr><td><strong>✓ 列固定</strong></td><td>行模板 <code>grid-template-columns:minmax(0,1fr) 32px</code>，✓ 用 <code>--pass</code>，右对齐；去掉现有表格的整行双列表头，组头已说明。</td></tr>
+      <tr><td><strong>数字口径</strong></td><td>页头 chips 的 93 = 各组 n 项之和；改任何一组条目要同步页头与 TOC 的「n 项」。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="bp-contact">4.4 contact.html：小改即可</h3>
+  <ul>
+    <li><strong>页头：</strong>label「联系我们」+ H1 44 + 现有导语；服务三卡用 <code>.ls-card</code>（3 列），合作伙伴用 <code>.ls-card-soft</code>（2 列，浅蓝描边）。</li>
+    <li><strong>表单控件：</strong>输入框 44px 高、radius 8、1px <code>#c9cce5</code> 边、padding 0 14、16px 字；focus 时 <code>border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-tint)</code>；label 13.5/500 <code>--ink</code>。</li>
+    <li><strong>顺序不变：</strong>我们是谁 → 三种服务 → 寻找合作伙伴 → 直接联系。</li>
+  </ul>
+
+  <h3>4.5 给 linksense-doc（Next.js + Tailwind v4）的接入备注</h3>
+  <ul>
+    <li>把 <code>docs/design-reference/tokens.css</code> 的内容 <code>@import</code> 进 <code>src/app/globals.css</code>；或在 <code>@theme</code> 里按 2.5 的片段映射（推荐后者，能得到工具类）。</li>
+    <li>现有 marketing 区的深色「Clay Keys」是另一套品牌语言，和本次浅色参考不冲突：要么整体切换，要么只把站点营销页（<code>(website)</code> 路由）换成新 token，别两套混在同一页。</li>
+    <li>草稿（Downloads 的静态 HTML）与 Next 站共用同一份 token 命名即可，后续迁移时类名可以一一对应（<code>.ls-card</code> → <code>Card</code> 组件）。</li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     05 · 迁移顺序与 QA
+     ============================================================ -->
+<section class="blk md" id="migration">
+  <div class="sec-kicker"><i></i>05 · 落地</div>
+  <h2 class="sec">迁移顺序：先 token → 再首页 → 再两个内页 → 最后 QA</h2>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:8%">阶段</th><th style="width:36%">做什么</th><th style="width:20%">文件</th><th>验收</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">0</td><td>把 <code>tokens.css</code> 写进共享 <code>:root</code>（或 <code>&lt;link&gt;</code>）；新增的只有 deepset 那 7 个变量 + 圆角/节距 token</td><td><code>index.html</code> · <code>features.html</code> · <code>cases.html</code> · <code>contact.html</code> · <code>tokens.css</code></td><td>页面颜色无跳变（现有值大多已一致）</td></tr>
+      <tr><td class="mono">1</td><td>首页按 4.1 的 12 屏逐屏替换（nav → hero+poster → 事实带 → 问题 → 价值卡 → 生态 → 案例 → 路径 → 部署 → FAQ → 服务 → footer）</td><td><code>index.html</code></td><td>锚点 <code>#start #demo #problem #why #cases #scenarios #deploy #faq #contact</code> 全在；1440 / 390 无横向滚动</td></tr>
+      <tr><td class="mono">2</td><td><code>cases.html</code>：页头 + 索引 2×2 → 三篇 <code>case-head / case-body / whybox</code> → 相关 + CTA</td><td><code>cases.html</code></td><td>5 个 H2 三篇一致；无假证据；<code>t-en/t-zh</code> 成对</td></tr>
+      <tr><td class="mono">3</td><td><code>features.html</code>：页头 + TOC + 21 张 <code>.ls-fcard</code> + FAQ 换皮</td><td><code>features.html</code></td><td>21 组 / 93 项校验通过；#g1–#g21 可跳</td></tr>
+      <tr><td class="mono">4</td><td>统一 QA（见下）</td><td>4 个页面</td><td>清单全绿再交</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>交付前 QA 清单</h4>
+  <ul class="check">
+    <li><b>双语文案成对：</b><code>t-en</code> 与 <code>t-zh</code> 数量一致（沿用 README 的验收项）。</li>
+    <li><b>锚点与滚动：</b>所有 <code>href="#..."</code> 有对应 id；<code>scroll-padding-top:78px</code> 生效。</li>
+    <li><b>功能页计数：</b>21 组 / 93 项 / 21 个 TOC 链接。</li>
+    <li><b>响应式：</b>1440 与 390 宽下均无横向滚动；Hero、四类问题、卡片、FAQ 按断点收拢。</li>
+    <li><b>对比度：</b><code>--muted</code> 只做辅助；淡蓝底上的字用 <code>--brand-deep</code>。</li>
+    <li><b>键盘与焦点：</b>Tab 可走完导航 / 卡片 / 手风琴；<code>focus-visible</code> 2px 可见。</li>
+    <li><b>动效降级：</b><code>prefers-reduced-motion</code> 下无过渡。</li>
+    <li><b>深色区：</b>只用第 9 屏 + footer；确认 <code>--on-deep-2</code> 文本对比度 8.4。</li>
+    <li><b>文案口径：</b>全站无「客户案例 / 成功案例」误用；无未给出的数字或百分比。</li>
+    <li><b>图片与字体：</b>图片有 alt；Archivo / IBM Plex Mono 只加载用到的字重（或自托管）。</li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     06 · 证据附录
+     ============================================================ -->
+<section class="blk md" id="evidence">
+  <div class="sec-kicker"><i></i>06 · 证据附录</div>
+  <h2 class="sec">怎么测的、测到了什么、哪里不确定</h2>
+  <p><strong>方法：</strong>无头 Chrome（1440×900，DPR 1）逐页加载 → 滚动整页触发懒加载 → 读取 <code>getComputedStyle</code> / DOM 几何 / 样式表；同时直接下载两站的 CSS 文件核对 token 名与 @media。所有截图与 JSON 原始数据保存在本地临时目录，如需复核可重跑。</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th style="width:24%">页面</th><th style="width:32%">URL</th><th>采到的关键事实（示例）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NocoBase 首页 EN</strong></td><td class="src">https://www.nocobase.com/</td><td>全页 ~6.1K px；nav 64；容器 1248；H1 48/52.3 w450；卡片 12 圆角 + 1px rule；3 列 18 gap</td></tr>
+      <tr><td><strong>NocoBase 首页 中文</strong></td><td class="src">https://www.nocobase.com/zh-CN/</td><td>H1 clamp(34,3.32vw,44)/1.24 w500；正文 16/1.75；其余同 EN</td></tr>
+      <tr><td><strong>NocoBase /features/</strong></td><td class="src">https://www.nocobase.com/features/</td><td>H1 36/46.8；6 域索引高 188；4 列卡 286 宽 gap 18；卡内 4 条 hairline 行</td></tr>
+      <tr><td><strong>NocoBase /customers/</strong></td><td class="src">https://www.nocobase.com/customers/</td><td>phero padding-top 72；特色大卡 + 3 列网格（384 宽，gap 40/24）</td></tr>
+      <tr><td><strong>NocoBase 客户故事</strong></td><td class="src">https://www.nocobase.com/customers/sungrow/</td><td>post-hero 880；封面 1200×390；正文 896 + TOC 240（sticky）+ gap 64；文末 3 列</td></tr>
+      <tr><td><strong>deepset 首页</strong></td><td class="src">https://www.deepset.ai/</td><td>全页 ~5.8K px；nav 68 + 公告 36；容器 1440/40；节距 64–160；故事卡 433×379；why 4×325 左描边</td></tr>
+      <tr><td><strong>deepset /case-studies</strong></td><td class="src">https://www.deepset.ai/case-studies</td><td>H1 80/72 w500；2 列 1px 线框网格；卡片 = 缩略图 + tag + 标题</td></tr>
+      <tr><td><strong>deepset 案例详情</strong></td><td class="src">https://www.deepset.ai/case-studies/european-commission-deepset</td><td>H1 44/48.4；H2 32/41.6；正文列 ~680；share rail 40px；7 min read 右栏；4px 进度条</td></tr>
+      <tr><td><strong>deepset 平台页</strong></td><td class="src">https://www.deepset.ai/haystack-platform</td><td>Bento 面板 + pill tab（15px）；整屏 #e5edff 区块；4 个能力卡带指标</td></tr>
+      <tr><td><strong>deepset 企业方案</strong></td><td class="src">https://www.deepset.ai/solutions/enterprise</td><td>5 步流程 + 3 列服务卡（图标 40 圆角 8 + 18px 标题）+ 合规 chips（SOC 2 / ISO / GDPR / HIPAA）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>核心 token 的原始来源</h4>
+  <ul>
+    <li><strong>NocoBase</strong>：<code>site.zHxSchWi.css</code>（共享 token/组件）与 <code>home.DpafWXeJ.css</code>（首页组件）；<code>:root</code> 用 oklch，本手册换算为 sRGB 近似值（如 <code>oklch(52% .2 266) → #325bda</code>）。</li>
+    <li><strong>deepset</strong>：Webflow 共享样式表 <code>deepset-c915ca.shared.ab559e858.css</code>（站点变量 <code>--_colorsystem---*</code> / <code>--_typeset---*</code> / <code>--_layout---*</code>）与页面计算样式。</li>
+    <li><strong>LinkSense 草稿</strong>：<code>Downloads/2026-12-24-17-32-49/{index,features,cases,contact}.html</code> 的 <code>:root</code> 与内联样式；与 NocoBase 的 token 同名同角色（见 1.3）。</li>
+  </ul>
+
+  <h4>不确定 / 留意</h4>
+  <ul>
+    <li>两站会改版：以上为 <strong>2026-12-25</strong> 的快照，数值会漂移。</li>
+    <li>deepset 的 <strong>Haffer 是商业字体</strong>：可参考字号/字重/字距，不要直接取用字体文件；替代方案见 2.2。</li>
+    <li>本次为 1440 桌面实测 + CSS 断点核对，<strong>没有逐页跑 390 移动端</strong>；断点行为来自样式表中的媒体查询与响应式规则。</li>
+    <li>案例 / 功能页的「事实标签」全部取自现有 README 文案，没有新增任何数字或客户信息。</li>
+  </ul>
+
+  <footer class="doc-footer">
+    LinkSense · Design Reference · NocoBase × deepset · 2026-12-25 · 配套文件：<code>tokens.css</code> · <code>tokens.json</code> · 本页
+  </footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  // copy buttons (with fallback)
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); resolve(); } catch(e){ reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll('.code').forEach(function(box){
+    var btn = box.querySelector('.copy');
+    var code = box.querySelector('pre code');
+    if(!btn || !code) return;
+    btn.addEventListener('click', function(){
+      copyText(code.innerText).then(function(){
+        btn.textContent = '已复制';
+        setTimeout(function(){ btn.textContent = '复制'; }, 1400);
+      }).catch(function(){
+        btn.textContent = '复制失败';
+        setTimeout(function(){ btn.textContent = '复制'; }, 1400);
+      });
+    });
+  });
+
+  // TOC scroll highlight
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){ var id = (a.getAttribute('href')||'').slice(1); if(id) map[id] = a; });
+  var targets = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var active = null;
+  function setActive(){
+    var cur = targets[0];
+    for(var i=0;i<targets.length;i++){
+      if(targets[i].getBoundingClientRect().top <= 120) cur = targets[i];
+    }
+    var a = cur && map[cur.id];
+    if(a && a !== active){
+      links.forEach(function(l){ l.classList.remove('on'); });
+      a.classList.add('on');
+      active = a;
+    }
+  }
+  var raf = 0;
+  window.addEventListener('scroll', function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; setActive(); });
+  }, {passive:true});
+  setActive();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "title": "Features | LinkSense",
+    "description": "Explore the 93 open-source LinkSense capabilities for agent work, knowledge, integrations, and team governance."
+  },
+  "title": "Explore LinkSense features",
+  "lead": "Find what you need to run agent tasks, connect your data and tools, and manage how your team uses them.",
+  "tocCap": "Feature groups",
+  "groups": [
+    {
+      "id": "g1",
+      "title": "Agent workspace",
+      "items": [
+        "Run multistep tasks with Codex app-server, including tool calls, commands, code, browsing, file handling, and data analysis. Switch among Codex, Pi, DeepSeek Harness (DSH), Claude Agent (Claude Code), and AI SDK. Durable harness sessions are enabled by default.",
+        "Continue conversations and review plans, tool activity, subagent status, generated files, and external sources.",
+        "Each member has a personal worker on the deployment. Their files and runtime configuration can be reused across tasks.",
+        "Generate and deliver Word, Excel, PowerPoint, PDF, HTML, images, and archives."
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "Model connections and configuration",
+      "items": [
+        "Configure each model channel's base URL, API key, model ID, context length, reasoning effort, and pricing in one place.",
+        "Connect cloud services or compatible self-hosted endpoints through native Responses, Responses tool compatibility, or Chat Completions conversion.",
+        "Fetch available models, add them manually, and test text replies. Validate tool calls and image understanding with a task that uses them.",
+        "Assign separate models for chat, task naming, memory extraction, embeddings, reranking, document image understanding, speech transcription, and image generation."
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "Plan mode and ongoing goals",
+      "items": [
+        "Use Plan mode to analyze a request, ask clarifying questions, and draft a plan for approval before work begins.",
+        "Run multistep work toward an ongoing goal and see elapsed time, token use, and budget status.",
+        "Edit, pause, and resume goals or stop the current run.",
+        "Add guidance during a run or queue follow-up requests."
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "Projects and task context",
+      "items": [
+        "Group work into projects. Tasks in the same project share files so work can continue across conversations.",
+        "Branch a task from an earlier reply and retain the conversation and context up to that point.",
+        "Search, pin, sort, archive, restore, and delete tasks, or share a historical snapshot.",
+        "View context usage and compress it when needed. The task state is restored after a refresh or reconnect."
+      ]
+    },
+    {
+      "id": "g5",
+      "title": "File previews and revision comments",
+      "items": [
+        "Upload office documents, PDFs, images, text, spreadsheets, and archives as task materials.",
+        "Preview supported formats with pages, zoom, worksheet switching, slides, and audio or video playback.",
+        "Select content in Word, Excel, PowerPoint, and HTML previews, add revision instructions, and submit them to the agent together.",
+        "Find, preview, and download task outputs from a central library by task name, filename, or file type.",
+        "Render Mermaid diagrams and export them to PNG. Publish HTML outputs as public static sites."
+      ]
+    },
+    {
+      "id": "g6",
+      "title": "Image generation and voice input",
+      "items": [
+        "Generate and save images as outputs once an image model is configured and enabled. Editing from references requires a model with image editing support.",
+        "Request transparency, dimensions, and a number of images. Output specifications, reference limits, and mask support depend on the provider and model.",
+        "Transcribe microphone input into an editable draft to review before sending a task.",
+        "Configure services and credentials for image generation, image understanding, and speech transcription separately."
+      ]
+    },
+    {
+      "id": "g7",
+      "title": "Skills and plugins",
+      "items": [
+        "Author a SKILL.md or import a skill or plugin ZIP with scripts, templates, and resources.",
+        "Install, enable, disable, update, uninstall, and download complete skill packages.",
+        "Edit a skill while preserving its resources, or replace it with a ZIP. Review changes and risk notices before submitting the update.",
+        "View and manage personal skills in chat, or have the agent generate one for you to review and install.",
+        "Browse, install, and update personal skills from ClawHub."
+      ]
+    },
+    {
+      "id": "g8",
+      "title": "Publishing and team reuse",
+      "items": [
+        "Submit a personal plugin or skill as an immutable release snapshot. The snapshot under review stays fixed as the personal copy changes.",
+        "Administrators can review the manifest, skill instructions, file list, content hashes, and declared external access.",
+        "Review each release separately. Approved releases enter the plugin center for members to install or update.",
+        "Withdraw, list, unlist, disable for risk, or restore releases, with a history of publishing and governance actions."
+      ]
+    },
+    {
+      "id": "g9",
+      "title": "MCP and business system connections",
+      "items": [
+        "Connect Streamable HTTP and STDIO MCP servers.",
+        "Configure HTTP MCP with no authentication, a bearer token, or an API key. Set command, args, and env for STDIO.",
+        "Test connections, discover tools, and configure startup and tool-call timeouts.",
+        "Connect OneDrive, SharePoint, Google Docs, Gmail, and Outlook. Available actions depend on the connector and authorized scope.",
+        "Connect CRM, ERP, databases, and internal APIs through MCP and expose their operations as agent tools."
+      ]
+    },
+    {
+      "id": "g10",
+      "title": "Knowledge bases and hybrid retrieval",
+      "items": [
+        "Import files and folders containing PDFs, Office or OpenDocument files, Markdown, HTML, CSV, and several image formats.",
+        "Full includes document parsing and retrieval components. After configuring an embedding model, you can parse, chunk, embed, and index documents and see processing status. Image understanding is optional. Core ships without the built-in components.",
+        "Combine BM25 and vector search with RRF, with an optional reranker.",
+        "Sync SharePoint folders, including additions, content edits, renames, and remote deletions.",
+        "Retry failed jobs, reprocess documents, and rebuild the full index."
+      ]
+    },
+    {
+      "id": "g11",
+      "title": "Knowledge sharing and source citations",
+      "items": [
+        "Share knowledge bases with users or groups and set separate permissions for use, document management, sharing settings, and ownership.",
+        "Select one or more authorized knowledge bases for each turn. LinkSense checks permissions and resource status before the run.",
+        "Citations point to the document version used in the answer. See cited passages and page numbers where reliable, and open that version when access and retention allow.",
+        "Replace versions, manage folders, archive, restore, disable, and transfer ownership."
+      ]
+    },
+    {
+      "id": "g12",
+      "title": "Application composition and distribution",
+      "items": [
+        "Compose a reusable app from a model, fixed instructions, plugins, skills, knowledge bases, and MCP tools.",
+        "Distribute a regular app as a LinkSense installation package. Each user maintains their own copy and configures credentials, knowledge bases, and external connections as needed.",
+        "Publish an app as an online service. The creator maintains its resources and credentials, and authorized members use it in their own task contexts.",
+        "Share apps with users or groups, or submit them for review in the app center.",
+        "Manage service access separately from access to the creator's instructions, credentials, and original knowledge files."
+      ]
+    },
+    {
+      "id": "g13",
+      "title": "Conversational app development and JavaScript SDK",
+      "items": [
+        "Build interactive apps in natural language, preview them, run debug tasks, and inspect error logs in the same workspace.",
+        "Click or draw a selection in the preview, then send revision instructions to the agent.",
+        "Import app packages containing manifest.json, index.html, and static assets.",
+        "Use the JavaScript SDK to start or stop tasks, subscribe to status, upload attachments, read authorized resources, and control the chat area.",
+        "Define business events with JSON Schema so task results can update a custom interface. Replay events to restore earlier results."
+      ]
+    },
+    {
+      "id": "g14",
+      "title": "Embedded apps and public Q&A",
+      "items": [
+        "Embed apps in a portal or business system with an iframe and specify exact allowed origins.",
+        "Use an App ID and App Secret on the business backend to request a short-lived, single-use ticket for a user already signed in to the business system.",
+        "Scope task context to the external user, tenant, and app, and pass controlled business session credentials downstream through the HTTP MCP proxy.",
+        "Combine knowledge, models, instructions, and skills into a public Q&A app with configurable session lifetime, concurrency, and citation visibility."
+      ]
+    },
+    {
+      "id": "g15",
+      "title": "Scheduled automation",
+      "items": [
+        "Set an hourly, daily, weekly, or monthly schedule with an interval, time zone, and expiration date.",
+        "Attach a schedule to an existing task or create a fixed task for reports, checks, and summaries.",
+        "Specify the model and its reasoning effort, and run, pause, resume, edit, or delete a schedule.",
+        "Keep run history and outputs, with notifications when a run completes or fails."
+      ]
+    },
+    {
+      "id": "g16",
+      "title": "Web and messaging channels",
+      "items": [
+        "Start tasks on the web or from WeChat, Feishu, WeCom, DingTalk, or Microsoft Teams.",
+        "Associate task context with the member and chat. Platform permissions, model settings, concurrency, and quotas still apply.",
+        "Channels primarily return the final text. Open the web task to see the full run and output files.",
+        "Message types, group chat support, and network requirements vary. For example, Feishu bots support one-to-one text with the creator, and Microsoft Teams requires a public HTTPS callback."
+      ]
+    },
+    {
+      "id": "g17",
+      "title": "Members, identity, and permissions",
+      "items": [
+        "Create members, import them in bulk from Excel, edit details, assign groups, and enable or disable accounts.",
+        "Use member and administrator roles. Each member can belong to multiple user groups.",
+        "Use local passwords, OIDC, SAML 2.0, Microsoft Teams sign-in, or third-party providers such as Google, Apple, Microsoft, Facebook, and GitHub.",
+        "The backend checks identity, ownership, and sharing permissions. Administrative rights and access to users' content are controlled separately."
+      ]
+    },
+    {
+      "id": "g18",
+      "title": "Quotas, usage, and costs",
+      "items": [
+        "Set default weekly member quotas and change credit limits for individual users or in bulk.",
+        "After a quota is exhausted, users cannot start tasks, send follow-ups, or transcribe audio. Existing runs continue, so final consumption can exceed the limit.",
+        "Track calls, tokens, estimated costs, and trends by model, purpose, app, user, or group, with Excel export.",
+        "Record call costs at the price in effect at the time. Summarize monthly usage by model and export a PDF bill. Price changes apply to subsequent calls."
+      ]
+    },
+    {
+      "id": "g19",
+      "title": "Data isolation and security auditing",
+      "items": [
+        "Route sensitive requests to a self-hosted local model and use cloud models for routine work. Standard execution can access the internet. Data goes to external models or services according to your configuration.",
+        "In Docker deployments, work runs in isolated user workers. Tasks by the same user can reuse personal files and runtime settings. Task processes run without elevated privileges, outside the database and Redis service networks, and without a Docker socket mount. Resource limits are configurable.",
+        "Managed credentials and designated sensitive settings are encrypted using AES-256-GCM. Passwords are hashed using Argon2id.",
+        "Validate file paths and resource access, and redact sensitive log fields.",
+        "Record member, authorization, credential, release, and governance actions, with filtering and export.",
+        "Set retention and cleanup rules by data type, including task history, outputs, knowledge versions, audits, and backups."
+      ]
+    },
+    {
+      "id": "g20",
+      "title": "Self-hosting and operations",
+      "items": [
+        "Deploy on Linux or macOS with Docker, using the Core or Full configuration.",
+        "Use local storage or MinIO and connect external model APIs or compatible self-hosted models. External models, connectors, and MCP services receive data according to your settings.",
+        "Configure system-wide concurrency, per-user task process limits, and worker resource limits.",
+        "Monitor health, container resources, and disk usage. Retry failed cleanup, rebuild indexes, and plan maintenance.",
+        "Check for new versions and upgrade from the host. Save a verified PostgreSQL backup automatically before database migrations."
+      ]
+    },
+    {
+      "id": "g21",
+      "title": "Personalization and memory",
+      "items": [
+        "Customize instructions, automatic task naming, and how much of the execution process is shown.",
+        "Personal memory is off by default. Users can turn it on for eligible follow-up tasks, disable it, or reset it.",
+        "Choose from interface languages including Simplified Chinese and English, light, dark, and system themes, and UI text sizes.",
+        "Install the workspace from the browser to the desktop or home screen and open it in its own window."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the enterprise governance features open source?",
+      "a": "Yes. Access control, credential protection, quotas, resource limits, and audit records are part of the open-source code. LinkSense code is under CPAL-1.0 and the upstream Codex runtime is under Apache-2.0."
+    },
+    {
+      "q": "Do we need a GPU to get started?",
+      "a": "You can start on an existing server or private cloud with cloud models. Add local models as your tasks and data policies require."
+    },
+    {
+      "q": "How do Core and Full differ?",
+      "a": "Both configurations run the same product code. Full bundles Elasticsearch and Docling for knowledge-base parsing, indexing, and retrieval. Core ships without the bundled knowledge-base services."
+    },
+    {
+      "q": "How does LinkSense protect and isolate user data?",
+      "a": "Each user's worker is the execution boundary. Tasks by the same user can access their shared files. Authorized connections let members use external services without holding their credentials, and sensitive requests can route to local models. Review the security policy before exposing a deployment externally."
+    }
+  ],
+  "cta": {
+    "title": "Start with a real task",
+    "body": "Try LinkSense online or evaluate it on your own infrastructure.",
+    "actions": [
+      "Try LinkSense",
+      "Self-host",
+      "Contact us"
+    ]
+  }
+}

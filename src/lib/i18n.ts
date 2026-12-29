@@ -37,12 +37,8 @@ export function formatMessage(
   )
 }
 
-export function homePath(lang: string) {
-  return lang === 'en' ? '/' : `/${lang}/`
-}
-
-export function selfHostedPath(lang: string) {
-  return lang === 'en' ? '/self-hosted/' : `/${lang}/self-hosted/`
+export function homePath(lang?: string) {
+  return lang === 'zh' ? '/zh/' : '/'
 }
 
 export function docsPath(lang: string, path = '') {

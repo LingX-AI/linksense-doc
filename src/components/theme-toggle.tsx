@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/cn'
@@ -8,14 +9,23 @@ import { cn } from '@/lib/cn'
  * Light/dark switch with a sliding active block. The thumb position is driven
  * by the `.dark` class (next-themes), so it renders correctly before hydration.
  */
-export function ThemeToggle({ className }: { className?: string }) {
-  const { setTheme } = useTheme()
+export function ThemeToggle({
+  className,
+  label = 'Toggle Theme',
+}: {
+  className?: string
+  label?: string
+}) {
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   return (
     <button
       type="button"
       data-theme-toggle=""
-      aria-label="Toggle Theme"
+      aria-label={label}
+      aria-pressed={mounted ? resolvedTheme === 'dark' : undefined}
       onClick={() => {
         const dark = document.documentElement.classList.contains('dark')
         setTheme(dark ? 'light' : 'dark')

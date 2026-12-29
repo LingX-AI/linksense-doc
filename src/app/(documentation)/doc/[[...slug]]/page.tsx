@@ -27,20 +27,18 @@ export const dynamicParams = false
 
 export function generateStaticParams() {
   return docsI18n.languages.flatMap((lang) =>
-    source
-      .getPages(lang)
-      .flatMap((page) =>
-        lang === 'en'
-          ? [{ slug: page.slugs }, { slug: ['en-US', ...page.slugs] }]
-          : [
-              {
-                slug: [
-                  homeLocales[lang as keyof typeof homeLocales],
-                  ...page.slugs,
-                ],
-              },
-            ],
-      ),
+    source.getPages(lang).flatMap((page) =>
+      lang === 'en'
+        ? [{ slug: page.slugs }, { slug: ['en-US', ...page.slugs] }]
+        : [
+            {
+              slug: [
+                homeLocales[lang as keyof typeof homeLocales],
+                ...page.slugs,
+              ],
+            },
+          ],
+    ),
   )
 }
 
@@ -77,6 +75,7 @@ export default async function Page({
   const installEdition = isInstallPage ? (slugs[1] as Edition) : null
   return (
     <DocsPage
+      container={{ tabIndex: -1 }}
       toc={page.data.toc}
       full={page.data.full}
       tableOfContent={{ style: 'clerk', enabled: !page.data.full }}

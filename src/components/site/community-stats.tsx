@@ -2,11 +2,8 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { useState, useSyncExternalStore } from 'react'
-import {
-  createStatsFeed,
-  statsOrigin,
-  type StatsSnapshot,
-} from '@/lib/community-stats'
+import { createStatsFeed, type StatsSnapshot } from '@/lib/community-stats'
+import { dashboardPath } from '@/lib/statistics/paths'
 import { homeLocales } from '@/lib/i18n'
 import type { HomeCopy, SiteLang } from '@/content/site'
 import { SiteLink } from './site-link'
@@ -133,7 +130,7 @@ export function CommunityStats({ stats, lang }: StatsProps) {
   const data = typeof view === 'object' ? view : null
   const latest = data?.days.at(-1)
   const code = homeLocales[lang]
-  const url = statsOrigin + '?lang=' + lang
+  const url = dashboardPath + '?lang=' + lang
   return (
     <section
       id="community-stats"

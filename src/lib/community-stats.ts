@@ -1,6 +1,5 @@
 import { z } from 'zod'
-
-export const statsOrigin = 'https://stats.linksense.org/'
+import { endpoints } from './statistics/paths'
 
 const count = z.int().nonnegative()
 const day = z.strictObject({
@@ -54,7 +53,7 @@ export async function readStats(
 ): Promise<View> {
   const last = typeof previous === 'object' ? previous : null
   try {
-    const response = await fetch(statsOrigin + 'api/v1/trends?range=30d', {
+    const response = await fetch(endpoints.trends + '?range=30d', {
       signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
       redirect: 'error',
       referrerPolicy: 'no-referrer',

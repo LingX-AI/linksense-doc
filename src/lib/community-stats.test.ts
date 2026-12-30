@@ -42,7 +42,7 @@ test('D05 fetches one anonymous snapshot on subscription and cancels on unmount'
   stop()
   assert.equal(request.mock.callCount(), 1)
   const [url, options] = request.mock.calls[0].arguments
-  assert.equal(url, 'https://stats.linksense.org/api/v1/trends?range=30d')
+  assert.equal(url, '/api/stats/v1/trends/?range=30d')
   assert.ok(options?.signal)
   assert.deepEqual(options, {
     signal: options.signal,

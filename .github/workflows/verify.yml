@@ -1,0 +1,46 @@
+name: Self-hosted website
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and test the standalone website
+        run: docker build -t linksense-doc:test .
+      - name: Check the non-root runtime and SQLite volume
+        env:
+          LINKSENSE_DOC_IMAGE: linksense-doc:test
+          LINKSENSE_DOC_PORT: '39031'
+        run: |
+          set -eu
+          umask 077
+          export LINKSENSE_DOC_ENV_FILE="$RUNNER_TEMP/stats.env"
+          trap 'docker compose down --volumes && rm -f "$LINKSENSE_DOC_ENV_FILE"' EXIT
+          {
+            printf 'STATS_SIGNING_KEY=%s\n' "$(openssl rand -hex 32)"
+            printf 'STATS_IMPORT_TOKEN=%s\n' "$(openssl rand -hex 32)"
+            printf 'STATS_REQUEST_LIMIT=30\nSTATS_DAILY_LIMIT=10\n'
+          } > "$LINKSENSE_DOC_ENV_FILE"
+          docker compose up -d --no-build
+          check_site() {
+            curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:39031/api/stats/v1/summary/ | jq -e '.status == "ok" and .total == 0'
+            docker compose exec -T site sh -c 'test "$(id -u)" != 0 && test -s /data/statistics.sqlite && test -w /data'
+          }
+          check_site
+          docker compose exec -T site touch /data/volume-check
+          docker compose up -d --force-recreate --no-build
+          check_site
+          docker compose exec -T site test -f /data/volume-check

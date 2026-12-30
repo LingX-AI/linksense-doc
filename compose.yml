@@ -1,0 +1,15 @@
+services:
+  site:
+    image: ${LINKSENSE_DOC_IMAGE:?Set an approved website image}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LINKSENSE_DOC_PORT:?Set a free loopback port}:3000"
+    env_file:
+      - ${LINKSENSE_DOC_ENV_FILE:?Set the path of a private statistics env file}
+    environment:
+      STATS_DATABASE_PATH: /data/statistics.sqlite
+    volumes:
+      - statistics:/data
+
+volumes:
+  statistics:

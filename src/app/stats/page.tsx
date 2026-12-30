@@ -1,4 +1,3 @@
-import { headers } from 'next/headers'
 import type { Metadata } from 'next'
 import { StatisticsPage } from '@/components/stats/Statistics'
 import {
@@ -6,8 +5,6 @@ import {
   language,
   pageLink,
   pageTitle,
-  type GuidePage,
-  type Language,
   statisticsPage,
   zh,
 } from '@/components/stats/labels'
@@ -17,25 +14,19 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-async function readPage({
+export async function generateMetadata({
   searchParams,
-}: Props): Promise<{ initial: Language; guide: GuidePage | null }> {
+}: Props): Promise<Metadata> {
   const { lang, page } = await searchParams
+  const locale = language(lang)
+  const guide = statisticsPage(page)
+  const t = locale === 'en' ? en : zh
   return {
-    initial: language(lang, (await headers()).get('accept-language')),
-    guide: statisticsPage(page),
-  }
-}
-
-export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { initial, guide } = await readPage(props)
-  const t = initial === 'en' ? en : zh
-  return {
-    ...pageMetadata(initial, pageTitle(t, guide), t.scope, pageLink(t, guide)),
+    ...pageMetadata(locale, pageTitle(t, guide), t.scope, pageLink(t, guide)),
     referrer: 'no-referrer',
   }
 }
 
-export default async function Page(props: Props) {
-  return <StatisticsPage {...await readPage(props)} />
+export default async function Page({ searchParams }: Props) {
+  return <StatisticsPage guide={statisticsPage((await searchParams).page)} />
 }

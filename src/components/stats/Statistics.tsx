@@ -36,7 +36,7 @@ import {
   sourceCode,
   zh,
 } from './labels'
-import type { Labels, Language, GuidePage } from './labels'
+import type { Labels, GuidePage } from './labels'
 import { snapshotQuery } from './query'
 
 const tiles = {
@@ -200,19 +200,13 @@ function Dashboard({ t }: { t: Labels }) {
   )
 }
 
-function useLabels(preferred: Language): Labels {
-  const lang = language(useSearchParams().get('lang') ?? undefined, preferred)
+function useLabels(): Labels {
+  const lang = language(useSearchParams().get('lang'))
   return lang === 'en' ? en : zh
 }
 
-export function StatisticsDocument({
-  preferred,
-  children,
-}: {
-  preferred: Language
-  children: ReactNode
-}) {
-  const t = useLabels(preferred)
+export function StatisticsDocument({ children }: { children: ReactNode }) {
+  const t = useLabels()
   return (
     <html lang={t.locale}>
       <body>{children}</body>
@@ -220,15 +214,9 @@ export function StatisticsDocument({
   )
 }
 
-export function StatisticsPage({
-  initial,
-  guide,
-}: {
-  initial: Language
-  guide: GuidePage | null
-}) {
+export function StatisticsPage({ guide }: { guide: GuidePage | null }) {
   const [client] = useState(() => new QueryClient())
-  const t = useLabels(initial)
+  const t = useLabels()
   const toggle = () => {
     const next = t === zh ? en : zh
     const url = new URL(window.location.href)

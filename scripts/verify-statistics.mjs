@@ -121,6 +121,20 @@ try {
     }
   })
   await run(config, async () => {
+    for (const [query, locale, heading] of [
+      ['', 'en-US', 'Open Statistics'],
+      ['?lang=&page=privacy', 'en-US', 'Privacy policy'],
+      ['?lang=zh', 'zh-CN', '开源社区统计'],
+    ]) {
+      const response = await request('/stats/' + query, {
+        headers: { 'Accept-Language': 'zh-CN' },
+      })
+      assert.equal(response.status, 200)
+      const page = await response.text()
+      assert.ok(page.includes(`<html lang="${locale}">`), query || '/stats/')
+      assert.ok(page.includes(`<title>${heading} · LinkSense</title>`))
+      assert.ok(page.includes(`>${heading}</h1>`))
+    }
     const home = await request('/stats/?lang=en')
     assert.equal(home.status, 200)
     const html = await home.text()

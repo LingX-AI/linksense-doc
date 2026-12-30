@@ -154,16 +154,12 @@ export function statisticsPage(page: unknown): GuidePage | null {
   return guidePages.find((name) => name === page) ?? null
 }
 
-export type Language = 'en' | 'zh'
-
 export function language(
-  lang: string | string[] | undefined,
-  preferred: string | null,
-): Language {
+  lang: string | string[] | null | undefined,
+): 'en' | 'zh' {
   // Next exposes repeated parameters as arrays. Match URLSearchParams.get on the client.
   const explicit = Array.isArray(lang) ? lang[0] : lang
-  if (explicit !== undefined) return explicit === 'en' ? 'en' : 'zh'
-  return /^en(?:[-,;]|$)/i.test(preferred ?? '') ? 'en' : 'zh'
+  return explicit === 'zh' ? 'zh' : 'en'
 }
 
 export function pageTitle(t: Labels, guide: GuidePage | null): string {

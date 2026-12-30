@@ -8,7 +8,7 @@ const guides = {
     zh: [
       [
         '哪些部署参与统计？',
-        '仅统计明确同意并完成登记的 LinkSense 实例。一个共享登记状态的多副本部署计为一套。检查更新、下载管理器和拉取镜像都不会自动登记。',
+        '仅统计已启用社区统计并完成登记的 LinkSense 实例。共享登记状态的多个副本只计一次。检查更新、下载管理器和拉取镜像都不会自动登记。',
       ],
       [
         '如何计算新增和累计？',
@@ -26,7 +26,7 @@ const guides = {
     en: [
       [
         'Which deployments count?',
-        'Only LinkSense deployments that explicitly opt in and complete registration count. Replicas sharing one registration count once. Checking for updates, downloading the installer and pulling an image do not register a deployment.',
+        'Only LinkSense deployments that enable statistics and complete registration count. Replicas sharing one registration count once. Checking for updates, downloading the installer and pulling an image do not register a deployment.',
       ],
       [
         'How do totals work?',
@@ -45,12 +45,12 @@ const guides = {
   privacy: {
     zh: [
       [
-        '自愿参与',
-        '登记由实例管理员决定，默认关闭。此看板只读，不会为访问者登记或发送心跳。管理员可在实例的系统设置中查看发送内容并撤回。',
+        '如何选择是否参与',
+        '新安装时，若部署策略允许，初始化页面会预选社区统计。只有在提交时选择参与且管理员创建成功后，实例才会登记。登记后约每 24 小时上报一次，无需管理员登录。升级不改变原有选择。管理员可随时在系统设置中查看发送内容并撤回。访问此看板不会触发登记或上报。',
       ],
       [
         '接收的信息',
-        '登记和约每日一次的心跳仅提供随机实例 UUID、版本、部署类型、运行架构和宿主系统。凭据和许可用于校验授权。服务端记录接收时间。请勿发送账号、组织、对话、文件或模型配置。',
+        '登记和心跳仅提供随机实例 UUID、版本、部署类型、运行架构和宿主系统。凭据和许可用于校验授权。服务端记录接收时间。请勿发送账号、组织、对话、文件或模型配置。',
       ],
       [
         '保存与删除',
@@ -64,11 +64,11 @@ const guides = {
     en: [
       [
         'Participation is optional',
-        'The deployment administrator decides whether to opt in. The default is off. This read-only dashboard never registers visitors or sends heartbeats. Administrators can review fields and withdraw in their own system settings.',
+        'On new installations where reporting is allowed, setup preselects community statistics. A deployment registers only if reporting is selected on the submitted form and the administrator account is created successfully. It then reports about every 24 hours, even without an administrator signed in. Upgrades keep existing choices. Administrators can review the data and withdraw in system settings. Visiting this dashboard never triggers registration or reporting.',
       ],
       [
         'What the service receives',
-        'Registration and roughly daily heartbeats carry a random deployment UUID, version, edition, runtime architecture and host OS. Credentials and permits verify authorization. The service records receipt times. Do not send accounts, organizations, chats, files or model settings.',
+        'Registration and heartbeats carry a random deployment UUID, version, edition, runtime architecture and host OS. Credentials and permits verify authorization. The service records receipt times. Do not send accounts, organizations, chats, files or model settings.',
       ],
       [
         'Retention and withdrawal',

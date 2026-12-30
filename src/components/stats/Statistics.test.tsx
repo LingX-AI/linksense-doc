@@ -92,14 +92,26 @@ it.each(['zh', 'en'] as const)(
 )
 
 it.each(['zh', 'en'] as const)(
-  'D06 describes voluntary participation, cleanup and backup retention in %s',
+  'D06 explains the setup choice, unattended reporting and withdrawal in %s',
   (initial) => {
     params.set('lang', initial)
     const html = renderToStaticMarkup(<StatisticsPage guide="privacy" />)
     for (const fact of initial === 'zh'
-      ? ['默认关闭', '系统设置', '撤回', '90 天', '备份保留期']
+      ? [
+          '预选社区统计',
+          '提交时选择参与',
+          '无需管理员登录',
+          '24 小时',
+          '系统设置',
+          '撤回',
+          '90 天',
+          '备份保留期',
+        ]
       : [
-          'default is off',
+          'preselects community statistics',
+          'submitted form',
+          'without an administrator signed in',
+          '24 hours',
           'system settings',
           'withdraw',
           '90 days',

@@ -850,6 +850,23 @@
         "href": "/self-hosted/"
       }
     },
+    "stats": {
+      "title": "社区部署统计",
+      "scope": "仅统计自愿参与的 LinkSense 实例。",
+      "dashboard": "查看公开看板",
+      "total": "累计自愿登记",
+      "running": "近 30 天运行",
+      "trend": "累计登记趋势 · 近 30 天",
+      "loading": "正在加载统计数据…",
+      "unavailable": "统计服务暂不可用",
+      "empty": "暂无数据",
+      "waiting": "等待首批社区实例参与",
+      "stale": "数据更新延迟",
+      "updated": "更新于",
+      "method": "统计说明",
+      "privacy": "隐私政策",
+      "api": "统计 API"
+    },
     "openSource": {
       "title": [
         { "t": "我们热爱", "a": false },
@@ -1813,6 +1830,23 @@
         "label": "Compare Core and Full",
         "href": "/self-hosted/"
       }
+    },
+    "stats": {
+      "title": "Community deployments",
+      "scope": "Only LinkSense deployments that opted in are counted.",
+      "dashboard": "View dashboard",
+      "total": "Total opt-ins",
+      "running": "Running in the last 30 days",
+      "trend": "Total opt-ins over 30 days",
+      "loading": "Loading statistics…",
+      "unavailable": "Statistics temporarily unavailable",
+      "empty": "No data yet",
+      "waiting": "Waiting for the first deployments to opt in",
+      "stale": "Updates delayed",
+      "updated": "Updated",
+      "method": "Methodology",
+      "privacy": "Privacy policy",
+      "api": "Statistics API"
     },
     "openSource": {
       "title": [

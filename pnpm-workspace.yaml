@@ -1,2 +1,9 @@
 patchedDependencies:
   next-themes@0.4.6: patches/next-themes@0.4.6.patch
+ignoredBuiltDependencies:
+  - better-sqlite3
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12

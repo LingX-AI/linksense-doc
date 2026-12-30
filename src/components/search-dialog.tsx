@@ -26,7 +26,7 @@ export default function LocalSearchDialog(props: SharedProps) {
   const { locale, text } = useI18n()
   const { search, setSearch, query } = useDocsSearch({
     type: 'static',
-    from: `/api/search-index/${locale ?? 'en'}`,
+    from: `/api/search-index/${locale ?? 'en'}/`,
     locale,
     initOrama,
   })

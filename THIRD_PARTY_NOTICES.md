@@ -23,3 +23,7 @@ The marketing site layout references the public design patterns of [deerflow.tec
 LinkSense text, documentation, logos, screenshots, connectors, and video assets remain the property of their respective rights holders. Their inclusion does not relicense them under the upstream MIT or CC0 licenses. No New API logos, partner logos, adoption statistics, documentation prose, or product recordings were imported.
 
 The public `new-api-docs-v1` home page uses a grain-gradient hero; this implementation no longer includes that animation. It is a different source project from the black-hole marketing site at `www.newapi.ai`; this implementation does not claim access to that marketing site's original source.
+
+## LinkSense community statistics
+
+The registration protocol, schema, reports, dashboard and their tests were adapted from [LingX-AI/linksense-stats at cd6e539](https://github.com/LingX-AI/linksense-stats/tree/cd6e539c3393c0beb5d6377bc206e294e6259631). The [CPAL-1.0 license](licenses/linksense-stats.LICENSE) is preserved. The adapted code runs in Next.js with local SQLite and Drizzle. The dashboard links to its public source.

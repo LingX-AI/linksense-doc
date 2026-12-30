@@ -1,5 +1,7 @@
 # Verification
 
+Current self-hosted checks are tracked in [the statistics acceptance record](statistics/acceptance.md). The historical export and hosting checks below apply to earlier revisions.
+
 ## Unified Next.js marketing migration — local verification
 
 The unified export now includes the six marketing locales (`en`, `zh`, `es`,

@@ -1,75 +1,33 @@
-# LinkSense DevOps
+# LinkSense 官网与文档自部署
 
-## 生产拓扑
+一个 Next.js 进程同时提供官网、文档、`/stats/` 看板、`/stats/badges/` 和 `/api/stats/v1/`。统计启用时使用一份本机 SQLite 文件。无需另建域名、定时服务或数据库容器。下面描述目标配置，现网尚未切换。
 
-| 项目       | 值                                                 |
-| ---------- | -------------------------------------------------- |
-| 域名       | `https://linksense.org`                            |
-| 服务器     | `47.239.171.167`（SSH 别名 `c-ciss-prod-server`）  |
-| 部署目录   | `/root/devops/linksense-site`                      |
-| 静态产物   | `/root/devops/linksense-site/site`                 |
-| 容器       | `linksense-site-web`（`nginx:1.27-alpine`）        |
-| 容器监听   | `127.0.0.1:39031 -> 80`                            |
-| 宿主 Nginx | `/www/server/panel/vhost/nginx/linksense.org.conf` |
-| 证书目录   | `/www/server/panel/vhost/cert/linksense.org/`      |
+## 运行条件
 
-站点是 Next.js 静态导出（`output: 'export'`）。服务器不拉代码、不构建镜像；镜像直接使用 Docker Hub 官方 `nginx:1.27-alpine`，只读挂载静态产物和 Nginx 配置。
+- 使用 Node 24 和锁定的 pnpm 版本。`pnpm install --frozen-lockfile` 后运行 `pnpm typecheck`、`pnpm lint`、`pnpm test`、`pnpm build`、`pnpm verify:static` 和 `pnpm verify:server`。后两项分别检查预渲染内容和临时生产包。原生驱动自带 x64、ARM64 的预编译文件，镜像在目标架构上构建和验证。
+- [PR 工作流](.github/workflows/verify.yml)在 x64 和 ARM64 临时 Linux 运行器上构建、验证镜像。合并后从 `main` 手动运行 [Publish website image](.github/workflows/publish-image.yml)，发布 `linux/amd64` 镜像 `ghcr.io/lingx-ai/linksense-doc-site:sha-<完整提交号>`。工作流不切换线上服务。
+- 核对发布日志中的摘要。目标服务器按 `ghcr.io/lingx-ai/linksense-doc-site@sha256:<摘要>` 拉取已审核镜像，使用 [compose.yml](compose.yml) 启动。不要上传源码或把旧的静态目录挂到应用上。
+- 主机给 Compose 提供 `LINKSENSE_DOC_IMAGE`（审核过的不可变镜像引用）、`LINKSENSE_DOC_PORT`（独立的回环端口）和 `LINKSENSE_DOC_ENV_FILE`（受控配置文件的绝对路径）。运行配置文件放在代码和镜像之外，只允许服务运维账号读取。不要把配置值写入命令、日志、前端变量或构建参数。
+- 使用稳定的 Compose 项目名和本地命名卷。容器以 `node` 用户运行，卷挂在 `/data`，仅此用户有读写权限。SQLite 主文件、WAL、共享内存文件必须在同一目录。预发布、开发和线上使用不同的卷、密钥和来源地址。不要让多台主机通过网络文件系统写同一个库。
 
-生产宿主 Nginx 只把 `/doc/`、`/_next/`、`/api/`、`/markdown/`、`/llms.txt`、`/help/`、`/favicon.svg` 和 `/doc-sitemap.xml` 代理到 `127.0.0.1:39031`；`/` 及其它官网路由代理到 `127.0.0.1:39032` 的官网容器。`/brand/` 和 `/media/` 由官网容器提供，因此官网与文档共用同一份 Logo 和社交预览资源。
+## 统计配置
 
-## 发布流程
+| 运行时变量 | 约束 |
+| --- | --- |
+| `STATS_DATABASE_PATH` | 绝对路径，Compose 固定为 `/data/statistics.sqlite`。必须在 Web 根目录之外。 |
+| `STATS_SIGNING_KEY` | 独立生成并安全保存的 32 字节随机值，按 64 位小写十六进制编码。变更会使历史回执无法验证。 |
+| `STATS_IMPORT_TOKEN` | 同格式的另一随机值，仅提供给可信下载汇总导入方。不得与签名密钥共用。 |
+| `STATS_REQUEST_LIMIT`、`STATS_DAILY_LIMIT` | 1 至 9 位正整数，分别限制每分钟写入和 UTC 日首次登记数。删除单列每分钟额度。 |
+| `STATS_TRUST_PROXY` | 默认 `false`，使用共享限额。仅当服务只允许可信反代访问且反代强制覆写 `X-Real-IP` 时设为 `true`。 |
 
-使用 Node 24.22.1 和 pnpm 10.34.6，固定生产域名为 `https://linksense.org`。
+直接运行 Next.js 时，不提供任何 `STATS_*` 配置可仅启动官网和文档，统计接口返回 503。启用时缺项或格式错误会中止启动。目录暂不可用时官网继续工作，统计定时任务下一轮重试。首次打开时 Drizzle 应用 [已提交的迁移](migrations/)，启动时和之后每 15 分钟清理失效数据并发布快照。保留旧库时先核对迁移记录。严禁将示例数据写入正式库。旧独立实现没有已确认的生产数据，本次未导入任何历史明细。
 
-### 1. 本地构建
+## 接入与核验
 
-```sh
-eval "$(fnm env --shell zsh)"
-fnm use
-SITE_URL=https://linksense.org pnpm build
-```
-
-### 2. 上传到临时目录
-
-```sh
-COPYFILE_DISABLE=1 tar --no-xattrs -C out -czf - . \
-  | ssh c-ciss-prod-server 'set -eu; cd /root/devops/linksense-site; rm -rf site.new; mkdir site.new; tar -xzf - -C site.new; chown -R root:root site.new'
-```
-
-### 3. 切换并启动
-
-```sh
-ssh c-ciss-prod-server 'set -eu; cd /root/devops/linksense-site; docker compose stop web; rm -rf site.old; mv site site.old; mv site.new site; ./sync.sh'
-```
-
-`sync.sh` 会从 `site/_redirects` 重新生成 `nginx/redirects.conf`，然后启动并重启容器。
-
-### 4. 验证
-
-```sh
-curl -sI https://linksense.org/ | head -1
-curl -s https://linksense.org/ | grep -o 'rel="canonical"[^>]*'
-curl -s -o /dev/null -w '%{http_code}\n' https://linksense.org/doc/zh-CN/
-curl -sI https://linksense.org/help/x | grep -i '^location'
-ssh c-ciss-prod-server 'docker inspect -f "{{.State.Health.Status}}" linksense-site-web'
-```
-
-### 5. 清理旧版本
-
-确认容器 healthy 且页面正常后再删除：
-
-```sh
-ssh c-ciss-prod-server 'rm -rf /root/devops/linksense-site/site.old'
-```
-
-回滚：在删除 `site.old` 前，停容器，把当前 `site` 移走，把 `site.old` 换回 `site`，再执行 `./sync.sh`。
-
-## 服务器侧文件
-
-- `docker-compose.yml`：Nginx 服务，端口 `127.0.0.1:39031:80`，只读挂载 `site/`、`nginx/default.conf`、`nginx/redirects.conf`。
-- `nginx/default.conf`：静态文件、gzip、长缓存、404、目录尾斜杠 301。
-- `nginx/redirects.conf`：由 `sync.sh` 从 `site/_redirects` 生成，不要手改。
-- `sync.sh`：生成重定向规则，`docker compose up -d`，再 `docker compose restart web`。
+1. 上线前在独立环境以独立卷核验 `docker compose config --quiet`，拉取获准的镜像，再通过 `docker compose up -d --no-build` 启动。先核对 `/api/stats/v1/summary/` 返回的 `status` 和 `as_of`，再核对中英文官网、看板、两枚 SVG、搜索及旧链接。重建后必须读到原库。生产验收只做只读核对。
+2. 旧拓扑将文档和官网分流到不同容器。切换时将两者、`/_next/`、`/brand/`、`/fonts/`、`/media/`、`/stats/` 和统计 API 一并转到同一 Next.js 服务。保留 `/raw/`、`/hf/`、`/manager/` 等现有独立分发规则及证书校验路径。先核对冲突和目标端口，不修改其他站点。
+3. 反代保留 Host、HTTPS 和方法，原样转发统计路径及授权头，禁止缓存写请求、缓存错误和跨域跳转。写接口必须带尾斜杠。禁止为统计 API 留存原始地址、头、查询、请求体、令牌、追踪或错误转储。核对主机和外部平台策略后方可放行。
+4. 按[协议](docs/statistics/protocol.md)核实备份窗口与恢复演练。必须先隔离核验，避免已撤回的记录恢复参与。只有可信分发层能导入四平台单日汇总，缺失值保持未知。
 
 ## 静态镜像与反向代理
 
@@ -91,16 +49,3 @@ Full 安装使用的 5 个 tokenizer 文件（`Qwen/Qwen3-Embedding-4B`，约 16
 - 某个 revision 尚未同步时，安装器会自动回退 HuggingFace / hf-mirror，不会安装失败。
 
 查看状态：`systemctl list-timers linksense-tokenizer-sync.timer`、`systemctl status linksense-tokenizer-sync.service`、`tail /www/wwwroot/linksense-static/sync.log`。
-
-## 域名与证书
-
-- GoDaddy DNS：`linksense.org` 和 `www.linksense.org` 的 A 记录指向 `47.239.171.167`。
-- 宿主 Nginx：80 端口保留 ACME 验证目录，其余 301 到 HTTPS；443 反代 `127.0.0.1:39031`；`www` 301 到 apex。
-- 证书：Let's Encrypt，由 `acme.sh` 自动续期，证书安装在 `/www/server/panel/vhost/cert/linksense.org/`，续期后自动 reload Nginx。
-- 旧域名：`linksense.guygubaby.top` 通过 Cloudflare `guygubaby.top` 区域的 Redirect Rule 301 到 `https://linksense.org`，保留路径和查询参数。
-
-## 注意
-
-- 本项目固定使用 `127.0.0.1:39031`，不要占用或影响服务器上的其他服务。
-- 不要修改其他站点 vhost 或其他项目的容器。
-- 当前没有 CI/CD；发布依赖本机构建和上述手工步骤。

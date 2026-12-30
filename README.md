@@ -2,13 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-The LinkSense website and documentation use one Next.js/Fumadocs project. The marketing site (home, features, cases, contact), its brand assets, product video, connector logos, and 27 documentation topics are built together into one static output.
+The LinkSense website, documentation in six languages and community dashboard share one self-hosted Next.js / Fumadocs application. The website and docs are pre-rendered at build time. Statistics run in the same Node.js process.
 
 ## Technology and sources
 
 - Next.js 16.4.6, React 19.2.9, Fumadocs UI/Core 16.0.10, Fumadocs MDX 13.0.7, and Tailwind CSS v4.
 - Marketing pages use a light theme with Noto Sans, Noto Sans SC for Simplified Chinese, IBM Plex Mono for code, and `#1966e2` brand blue. The design reference is in `docs/design-reference/`. English is the default on the website, and the language dropdown links to the Chinese homepage at `/zh/`. Other marketing pages switch languages in place and remember your selection.
-- One root project, one pnpm lockfile, and one Next.js build, with static output in `out/`.
+- Statistics use SQLite, Drizzle, Zod, TanStack Query and Recharts. Visiting the site never registers a deployment.
 - Upstream commit: `d254f1842dc3d08d60f2269e2c9d4c9876a3dfbc`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [original license](licenses/new-api-docs-v1.LICENSE) for the MIT notice. LinkSense's own text and branding are not relicensed under MIT or CC0.
 
 The public upstream home page belongs to the New API documentation portal and uses a gradient hero. No confirmed public source repository has been found for the black-hole marketing page at `www.newapi.ai`; this project does not claim to use its original source. See the [source investigation](docs/newapi-reference.md).
@@ -29,7 +29,7 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` compiles the website, multilingual MDX, and static search index into `out/`, then generates and validates the deployment package with Cloudflare's official tools. `pnpm preview` serves the complete static output. Use `pnpm typecheck`, `pnpm test`, and `pnpm lint` for their respective checks.
+`pnpm build` assembles `.next/standalone` with pre-rendered pages, search indexes, assets and migrations. `pnpm preview` listens on loopback. Without statistics configuration, the site works and shows no statistics. Run `pnpm verify:static` to check the built pages and links and `pnpm verify:server` to exercise the production bundle, restart and withdrawal against disposable storage.
 
 ## Routes and content
 
@@ -41,6 +41,7 @@ pnpm preview
 | `/cases/`                                                  | Three editorial practice cases (background, pain points, usage, tasks, fit)             |
 | `/self-hosted/`                                            | Core and Full, the installer, and the team rollout walkthrough                        |
 | `/contact/`                                                | About, services, partnerships, contact (forms open a prefilled `mailto:`)               |
+| `/stats/` (English by default), `/stats/?lang=zh` (Chinese) | Opt-in counts, trends, distributions, downloads, methodology, privacy and public APIs |
 | `/doc/`                                                    | English documentation (default)                                                         |
 | `/doc/zh-CN/`                                              | Chinese documentation                                                                   |
 | `/doc/es-ES/`, `/doc/pt-BR/`, `/doc/fr-FR/`, `/doc/ja-JP/` | Spanish, Brazilian Portuguese, French, and Japanese documentation                       |
@@ -60,12 +61,8 @@ The plain text used by “Copy Markdown” is also exported from the same MDX at
 
 `/llms.txt` is generated from the current documentation directory. It lists the topics in the sidebar without duplicating hidden legacy deployment reference pages. The website and documentation footers link to it, and page headers reference the same index via `rel="describedby"`.
 
-## Deployment
+## Self-hosting
 
-The existing Cloudflare Worker, domain, and observability configuration are retained, with `out/` as the static directory. `pnpm deploy` first builds Next.js and validates the deployment package, then runs `cf deploy --prebuilt` to avoid publishing the wrong content because of framework detection or an old build directory. Set `SITE_URL` to change the canonical domain; the default is `https://linksense.org`.
+Use the [operations guide](devops.md) for the single container, persistent SQLite volume and proxy requirements. `SITE_URL` sets the canonical domain at build time and defaults to `https://linksense.org`. Next.js reads `public/_redirects` to resolve legacy documentation, case and installation links.
 
-Cloudflare's `public/_redirects` permanently redirects legacy `/help/…` URLs to their corresponding `/doc/…` pages. The legacy use-case and installation routes point to `/cases/` and the matching homepage deployment section. `public/_headers` declares the JSON content type for the static search database. The exported `404.html` handles missing pages.
-
-This project does not include login, a database, an AI search backend, or New API's plugin marketplace, user feedback API, or analytics accounts.
-
-This migration is currently local only. Production still uses the existing Nginx split and has not been switched to this build.
+The [registration protocol](docs/statistics/protocol.md) covers fields, retention, withdrawal and measurement limits. The [acceptance record](docs/statistics/acceptance.md) distinguishes isolated test results from outstanding live checks.

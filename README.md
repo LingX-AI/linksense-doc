@@ -41,7 +41,7 @@ pnpm preview
 | `/cases/`                                                  | Three editorial practice cases (background, pain points, usage, tasks, fit)             |
 | `/self-hosted/`                                            | Core and Full, the installer, and the team rollout walkthrough                        |
 | `/contact/`                                                | About, services, partnerships, contact (forms open a prefilled `mailto:`)               |
-| `/stats/?lang=en`, `/stats/?lang=zh` | Opt-in counts, trends, distributions, downloads, methodology, privacy and public APIs |
+| `/stats/` (English by default), `/stats/?lang=zh` (Chinese) | Opt-in counts, trends, distributions, downloads, methodology, privacy and public APIs |
 | `/doc/`                                                    | English documentation (default)                                                         |
 | `/doc/zh-CN/`                                              | Chinese documentation                                                                   |
 | `/doc/es-ES/`, `/doc/pt-BR/`, `/doc/fr-FR/`, `/doc/ja-JP/` | Spanish, Brazilian Portuguese, French, and Japanese documentation                       |

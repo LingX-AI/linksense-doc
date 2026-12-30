@@ -5,7 +5,8 @@
 ## 运行条件
 
 - 使用 Node 24 和锁定的 pnpm 版本。`pnpm install --frozen-lockfile` 后运行 `pnpm typecheck`、`pnpm lint`、`pnpm test`、`pnpm build`、`pnpm verify:static` 和 `pnpm verify:server`。后两项分别检查预渲染内容和临时生产包。原生驱动自带 x64、ARM64 的预编译文件，镜像在目标架构上构建和验证。
-- [PR 工作流](.github/workflows/verify.yml)仅在临时 Linux 运行器上构建、验证镜像。发布需另行授权并确认镜像仓库。目标服务器只拉取已审核镜像，使用 [compose.yml](compose.yml) 启动。不要上传源码或把旧的静态目录挂到应用上。
+- [PR 工作流](.github/workflows/verify.yml)在 x64 和 ARM64 临时 Linux 运行器上构建、验证镜像。合并后从 `main` 手动运行 [Publish website image](.github/workflows/publish-image.yml)，发布 `linux/amd64` 镜像 `ghcr.io/lingx-ai/linksense-doc-site:sha-<完整提交号>`。工作流不切换线上服务。
+- 核对发布日志中的摘要。目标服务器按 `ghcr.io/lingx-ai/linksense-doc-site@sha256:<摘要>` 拉取已审核镜像，使用 [compose.yml](compose.yml) 启动。不要上传源码或把旧的静态目录挂到应用上。
 - 主机给 Compose 提供 `LINKSENSE_DOC_IMAGE`（审核过的不可变镜像引用）、`LINKSENSE_DOC_PORT`（独立的回环端口）和 `LINKSENSE_DOC_ENV_FILE`（受控配置文件的绝对路径）。运行配置文件放在代码和镜像之外，只允许服务运维账号读取。不要把配置值写入命令、日志、前端变量或构建参数。
 - 使用稳定的 Compose 项目名和本地命名卷。容器以 `node` 用户运行，卷挂在 `/data`，仅此用户有读写权限。SQLite 主文件、WAL、共享内存文件必须在同一目录。预发布、开发和线上使用不同的卷、密钥和来源地址。不要让多台主机通过网络文件系统写同一个库。
 

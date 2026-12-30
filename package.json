@@ -14,8 +14,9 @@
     "preview": "pnpm start",
     "postinstall": "fumadocs-mdx",
     "typecheck": "fumadocs-mdx && tsc --noEmit",
-    "test": "node --import tsx --test src/lib/*.test.ts && vitest run test/statistics",
+    "test": "node --import tsx --test src/lib/*.test.ts && vitest run test/statistics src/components/stats",
     "verify:static": "node --import tsx scripts/verify-static-output.mjs",
+    "verify:server": "node scripts/verify-statistics.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

@@ -203,7 +203,7 @@ it('D01 serves matching UTC counters, history, distributions, downloads and badg
     expect((await get(db, path)).status).toBe(400)
   }
   for (const [name, text] of [
-    ['installations', 'Opt-in installs: 5'],
+    ['installations', 'Registrations: 5'],
     ['running', 'Running · 30d: 4'],
   ]) {
     const response = await get(db, '/stats/badges/' + name + '.svg')

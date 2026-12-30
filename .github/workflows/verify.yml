@@ -36,7 +36,8 @@ jobs:
           } > "$LINKSENSE_DOC_ENV_FILE"
           docker compose up -d --no-build
           check_site() {
-            curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:39031/api/stats/v1/summary/ | jq -e '.status == "ok" and .total == 0'
+            # The Docker proxy can reset connections before Next.js is listening.
+            curl --retry 10 --retry-delay 1 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:39031/api/stats/v1/summary/ | jq -e '.status == "ok" and .total == 0'
             docker compose exec -T site sh -c 'test "$(id -u)" != 0 && test -s /data/statistics.sqlite && test -w /data'
           }
           check_site

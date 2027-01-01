@@ -15,6 +15,7 @@ const GITHUB_LATEST_RELEASE_URL =
 const GITHUB_API_VERSION = '2022-11-28'
 const GITHUB_RESPONSE_MAX_BYTES = 1_000_000
 const CACHE_TTL_SECONDS = 5 * 60
+const STALE_IF_ERROR_SECONDS = 5 * 60
 const REQUEST_TIMEOUT_MS = 5_000
 export const updateCheckPath = '/api/update/check/'
 
@@ -121,9 +122,16 @@ async function latestRelease(
   options: Options,
   now: number,
 ): Promise<UpdateRelease> {
-  const fallback = () => {
-    if (!options.cache.release) throw new UpdateCheckError(503, 'unavailable')
-    return options.cache.release
+  const fallback = (cause: unknown = new UpdateCheckError(503, 'unavailable')) => {
+    const { release, expiresAt } = options.cache
+    if (
+      !release ||
+      expiresAt === undefined ||
+      options.now() > expiresAt + STALE_IF_ERROR_SECONDS
+    ) {
+      throw cause
+    }
+    return release
   }
   if (
     options.cache.release &&
@@ -145,8 +153,7 @@ async function latestRelease(
     })
     .catch((cause: unknown) => {
       options.cache.retryAt = now + 30
-      if (options.cache.release) return options.cache.release
-      throw cause
+      return fallback(cause)
     })
     .finally(() => {
       if (options.cache.inFlight === task) options.cache.inFlight = undefined

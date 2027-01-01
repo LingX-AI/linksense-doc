@@ -382,7 +382,7 @@ it('maps upstream GitHub failures and oversized responses without leaking bodies
   expect(JSON.stringify(await unavailable.json())).not.toContain('secret')
 })
 
-it('backs off briefly after an upstream outage instead of hammering GitHub', async () => {
+it('backs off on outage and never returns a release older than ten minutes', async () => {
   const fetch = vi
     .fn()
     .mockResolvedValueOnce(github())
@@ -392,6 +392,12 @@ it('backs off briefly after an upstream outage instead of hammering GitHub', asy
   api.at(start + 600)
   expect((await api.send()).status).toBe(200)
   api.at(start + 620)
-  expect((await api.send()).status).toBe(200)
+  expect((await api.send()).status).toBe(503)
   expect(fetch).toHaveBeenCalledTimes(2)
+  api.at(start + 630)
+  expect((await api.send()).status).toBe(503)
+  expect(fetch).toHaveBeenCalledTimes(3)
+  api.at(start + 660)
+  fetch.mockResolvedValueOnce(github())
+  expect((await api.send()).status).toBe(200)
 })

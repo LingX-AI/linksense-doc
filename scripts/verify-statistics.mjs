@@ -50,9 +50,20 @@ const stats = {
   arch: 'arm64',
   os: 'macos',
 }
+async function checkUpdate() {
+  const response = await request('/api/update/check/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, ...stats }),
+  })
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type'), /application\/json/)
+  assert.equal((await response.json()).version, 'v0.4.0')
+}
 let output = ''
 async function run(env, verify) {
-  const child = spawn(process.execPath, ['.next/standalone/server.js'], {
+  const args = ['--import', './test/statistics/standalone-release.mjs', '.next/standalone/server.js']
+  const child = spawn(process.execPath, args, {
     env: {
       HOSTNAME: host,
       PORT: String(port),
@@ -91,13 +102,7 @@ try {
   await run({}, async () => {
     assert.equal((await request(api + 'summary/')).status, 503)
     assert.equal((await send('POST', 'permits')).status, 503)
-    const updateOnly = await request('/api/update/check/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: randomUUID(), ...stats }),
-    })
-    assert.ok([200, 429, 502, 503].includes(updateOnly.status), updateOnly.status)
-    assert.match(updateOnly.headers.get('content-type'), /application\/json/)
+    await checkUpdate()
     assert.equal((await request('/stats/badges/running.svg')).status, 503)
     assert.equal((await request('/zh/')).status, 200)
     for (const line of readFileSync('public/_redirects', 'utf8')
@@ -126,6 +131,10 @@ try {
       assert.match(response.headers.get('content-type'), /application\/json/)
       assert.deepEqual(Object.keys((await response.json()).data), [locale])
     }
+  })
+  await run({ ...config, STATS_REQUEST_LIMIT: '0' }, async () => {
+    assert.equal((await request(api + 'summary/')).status, 503)
+    await checkUpdate()
   })
   await run(config, async () => {
     for (const [query, locale, heading] of [
@@ -224,6 +233,17 @@ try {
       ),
       true,
     )
+    await checkUpdate()
+    await checkUpdate()
+    const db = new Database(config.STATS_DATABASE_PATH, { readonly: true })
+    try {
+      const rows = db.prepare('SELECT id FROM installations').pluck().all()
+      assert.equal(rows.length, 1)
+      assert.match(rows[0], /^[0-9a-f]{64}$/)
+      assert.deepEqual(db.prepare('SELECT id FROM update_dedup').pluck().all(), rows)
+    } finally {
+      db.close()
+    }
   })
   for (const sensitive of [
     id,
@@ -233,7 +253,7 @@ try {
   ])
     assert.ok(!output.includes(sensitive))
   console.log(
-    'Standalone HTTP passed: redirects, search, disabled mode, assets, registration, restart, reports, badges, stale fallback and withdrawal.',
+    'Standalone HTTP passed for redirects, search, disabled mode, assets, registration, restart, reports, badges, stale fallback, withdrawal and update checks.',
   )
 } finally {
   rmSync(directory, { recursive: true, force: true })

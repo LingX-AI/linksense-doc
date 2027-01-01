@@ -8,7 +8,7 @@ import {
   type UpdateCheckCache,
 } from '../../src/lib/update-check'
 import { DAY } from '../../src/lib/statistics/time'
-import { testDatabase } from './db'
+import { temporaryFile, testDatabase } from './db'
 
 const start = Date.UTC(2026, 1, 1, 12) / 1000
 const instanceId = 'c5a38276-8ade-4ead-bb42-f3262f73dc89'
@@ -297,6 +297,36 @@ it('still serves update checks when rate limited, storage is broken or config is
   expect(
     noConfig.db?.$client.prepare('SELECT count(*) FROM installations').raw().get(),
   ).toEqual([0])
+})
+
+it.each([
+  ['STATS_REQUEST_LIMIT', '0'],
+  ['STATS_SIGNING_KEY', '中'.repeat(64)],
+])('serves updates with statistics disabled when Next starts with invalid %s', async (setting, value) => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+  try {
+    vi.resetModules()
+    vi.stubGlobal('linkSenseStatistics', {})
+    vi.stubGlobal('fetch', vi.fn(async () => github()))
+    vi.stubEnv('NEXT_RUNTIME', 'nodejs')
+    vi.stubEnv('STATS_DATABASE_PATH', temporaryFile())
+    for (const [key, value] of Object.entries(config)) {
+      vi.stubEnv('STATS_' + key, value)
+    }
+    vi.stubEnv(setting, value)
+    const { register } = await import('../../src/instrumentation')
+    await register()
+    const { statisticsRequest, updateCheckRequest } =
+      await import('../../src/lib/statistics/runtime')
+    const summary = new Request('https://linksense.org/api/stats/v1/summary/')
+    expect((await statisticsRequest(summary)).status).toBe(503)
+    expect((await updateCheckRequest(request(info))).status).toBe(200)
+    expect(log.mock.calls).toEqual([['Invalid statistics configuration']])
+  } finally {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+    log.mockRestore()
+  }
 })
 
 it('maps upstream GitHub failures and oversized responses without leaking bodies', async () => {

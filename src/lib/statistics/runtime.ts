@@ -40,8 +40,10 @@ export async function startStatistics(): Promise<void> {
     ['public', '.next'].some((dir) =>
       resolve(file).startsWith(resolve(dir) + sep),
     )
-  )
-    throw new Error('Invalid statistics configuration')
+  ) {
+    console.error('Invalid statistics configuration')
+    return
+  }
   const refresh = async () => {
     try {
       runtime.db ??= openDatabase(file)

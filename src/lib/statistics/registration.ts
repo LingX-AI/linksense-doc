@@ -29,9 +29,9 @@ function sign(key: string, value: string): string {
 }
 
 export function matches(actual: string, expected: string): boolean {
-  if (actual.length !== expected.length) return false
-  const encoder = new TextEncoder()
-  return timingSafeEqual(encoder.encode(actual), encoder.encode(expected))
+  const left = Buffer.from(actual)
+  const right = Buffer.from(expected)
+  return left.length === right.length && timingSafeEqual(left, right)
 }
 
 export function allowed(

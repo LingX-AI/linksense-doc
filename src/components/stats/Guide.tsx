@@ -8,7 +8,7 @@ const guides = {
     zh: [
       [
         '哪些部署参与统计？',
-        '统计启用了自动检查更新并完成实例检查的 LinkSense 部署。同一实例多次检查只计一次。下载管理器和拉取镜像不计入实例数。',
+        '自动和手动检查更新都可计入统计。同一实例多次检查只计一次。看板也包含旧客户端自愿登记的部署。下载管理器和拉取镜像不计入实例数。',
       ],
       [
         '如何计算新增和累计？',
@@ -16,7 +16,7 @@ const guides = {
       ],
       [
         '“运行”代表什么？',
-        '自动或手动检查更新均算一次联系。近 7 天或 30 天按最后一次联系距快照时间严格小于相应天数的实例去重。该指标只反映一段时间内运行过的实例，无法推算实时在线人数。每日趋势保留最后一次采样，缺少采样时折线断开。',
+        '近 7 天或 30 天按最后一次联系距快照时间严格小于相应天数的实例去重。新版由管理员使用网页时触发检查，长期无人访问的运行实例可能未计入。该指标不能推算实时在线人数。每日趋势保留最后一次采样，缺少采样时折线断开。',
       ],
       [
         '分布和下载如何解读？',
@@ -26,7 +26,7 @@ const guides = {
     en: [
       [
         'Which deployments count?',
-        'LinkSense deployments with automatic update checks enabled count after a check reaches the service. Repeated checks from one instance count once. Installer downloads and image pulls do not count as deployments.',
+        'Both automatic and manual update checks count. Repeated checks from one instance count once. Totals also include voluntary registrations from older clients. Installer downloads and image pulls do not count as deployments.',
       ],
       [
         'How do totals work?',
@@ -34,7 +34,7 @@ const guides = {
       ],
       [
         'What does running mean?',
-        'A deployment counts if its last update check was less than 7 or 30 days before the snapshot. This measures activity during that period and cannot tell you how many people are online now. Daily trends show the last sample of each day. Missing samples leave gaps.',
+        'A deployment counts if its last contact was less than 7 or 30 days before the snapshot. New versions check when an administrator uses the web app, so unattended deployments may be missing. These figures do not measure live users. Daily trends show the last sample of each day. Missing samples leave gaps.',
       ],
       [
         'How are breakdowns and downloads calculated?',
@@ -46,7 +46,7 @@ const guides = {
     zh: [
       [
         '如何选择是否参与',
-        '新版本默认开启自动检查更新，初始化和管理员设置页不再单独显示统计选项。自动检查开启时，检查请求同时用于实例计数；管理员在“系统更新”页关闭“自动检查更新”后，不再发送自动检查。访问此看板不会触发登记或上报。',
+        '新版本默认开启自动检查更新，初始化和管理员设置页不再单独显示统计选项。在“系统更新”页关闭“自动检查更新”后，自动请求停止，手动检查仍会计入统计。访问此看板不会触发登记或上报。',
       ],
       [
         '接收的信息',
@@ -64,7 +64,7 @@ const guides = {
     en: [
       [
         'How participation works',
-        'Automatic update checks are enabled by default, with no separate statistics checkbox during setup or in system settings. Update check requests also supply deployment counts. Turning off automatic update checks on the System update page stops automatic requests. Visiting this dashboard never triggers a check or a count.',
+        'Automatic update checks are enabled by default, with no separate statistics checkbox during setup or in system settings. Turning off automatic update checks on the System update page stops automatic requests. Manual checks still count. Visiting this dashboard never triggers a check or a count.',
       ],
       [
         'What the service receives',

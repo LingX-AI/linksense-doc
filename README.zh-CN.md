@@ -41,7 +41,7 @@ pnpm preview
 | `/cases/`                                                  | 三篇编辑式实践案例（背景、痛点、如何使用、任务、适配原因）  |
 | `/self-hosted/`                                            | Core 与 Full 对比、终端安装命令、团队上线步骤                    |
 | `/contact/`                                                | 关于我们、服务、伙伴招募、直接联系（表单通过预填 `mailto:` 发送） |
-| `/stats/`（默认英文）、`/stats/?lang=zh`（中文） | 自愿登记、运行趋势、分布、下载、统计说明、隐私和公开接口 |
+| `/stats/`（默认英文）、`/stats/?lang=zh`（中文） | 部署数量、运行趋势、分布、下载、统计说明、隐私和公开接口 |
 | `/doc/`                                                    | 英文文档（默认）                                                  |
 | `/doc/zh-CN/`                                              | 中文文档                                                          |
 | `/doc/es-ES/`、`/doc/pt-BR/`、`/doc/fr-FR/`、`/doc/ja-JP/` | 西班牙语、巴西葡萄牙语、法语和日语文档                            |
@@ -65,4 +65,4 @@ pnpm preview
 
 [运行说明](devops.md)涵盖单容器启动、独立的 SQLite 持久卷与反向代理要求。构建时可用 `SITE_URL` 指定 canonical 域名，默认为 `https://linksense.org`。Next.js 读取 `public/_redirects` 处理旧文档、案例和安装地址。
 
-部署规模通过自动检查更新汇总，[自动检查更新统计协议](docs/statistics/update-check.md)列出字段、去重、保留期限与隐私边界。旧版[自愿登记协议](docs/statistics/protocol.md)仅为旧客户端保留。[验收记录](docs/statistics/acceptance.md)区分隔离测试与待核实的线上数据。
+自动和手动检查更新均计入部署统计。[更新检查统计协议](docs/statistics/update-check.md)列出字段、去重、保留期限与隐私边界。旧版[自愿登记协议](docs/statistics/protocol.md)仅为旧客户端保留。[验收记录](docs/statistics/acceptance.md)区分隔离测试与待核实的线上数据。

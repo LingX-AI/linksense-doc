@@ -102,6 +102,7 @@ it.each(['zh', 'en'] as const)(
           '不再单独显示统计选项',
           '管理员设置页',
           '关闭“自动检查更新”',
+          '手动检查仍会计入统计',
           '90 天',
           '备份保留期',
         ]
@@ -110,6 +111,7 @@ it.each(['zh', 'en'] as const)(
           'no separate statistics checkbox',
           'System update',
           'Turning off automatic update checks',
+          'Manual checks still count',
           '90 days',
           'retention period',
         ]) {

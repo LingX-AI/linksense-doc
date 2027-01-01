@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { handle, tick } from '../../src/lib/statistics/api'
+import { handleUpdateCheck, updateCheckPath } from '../../src/lib/update-check'
 
 import { token } from '../../src/lib/statistics/registration'
 import { DAY, utcDay } from '../../src/lib/statistics/time'
@@ -409,13 +410,31 @@ it('A05 clears a 90-day record and its still-valid permits at the exact boundary
   )
 })
 
-it('A05 rebuilds from a quarantined pre-withdrawal backup using historical aggregates only', async () => {
+it.each(['v1', 'mixed'])('A05 restores a quarantined %s backup without reviving withdrawn rows', async (source) => {
   const api = await service()
+  const mixed = source === 'mixed'
+  const id = crypto.randomUUID()
+  const check = (target: typeof api, now: number) =>
+    handleUpdateCheck(
+      new Request('https://stats.invalid' + updateCheckPath, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ id, ...info }),
+      }),
+      target.db,
+      {
+        now: () => now,
+        config: target.env,
+        cache: {},
+        fetch: async () => new Response(null, { status: 503 }),
+      },
+    )
   const a = client()
   const grant = await api.permit(a)
   expect((await api.commit(a, grant)).status).toBe(200)
   const waiting = client()
   const pending = await api.permit(waiting)
+  if (mixed) expect((await check(api, start)).status).toBe(503)
   const counts = {
     'linux-amd64': 1,
     'linux-arm64': 0,
@@ -438,18 +457,24 @@ it('A05 rebuilds from a quarantined pre-withdrawal backup using historical aggre
     'snapshot',
     'limits',
   ]
+  if (mixed) tables.push('update_dedup')
   const image = api.db.transaction(() =>
-    tables.map((t) =>
-      api.db.$client
-        .prepare<[], Record<string, string | number>>('SELECT * FROM ' + t)
-        .all(),
+    Object.fromEntries(
+      tables.map((t) => [
+        t,
+        api.db.$client
+          .prepare<[], Record<string, string | number>>('SELECT * FROM ' + t)
+          .all(),
+      ] as const),
     ),
   )
-  expect(image[3]).toMatchObject([{ id: a.id }])
-  expect(image[4]).toMatchObject([{ id: waiting.id }])
-  expect(image[5]).toHaveLength(1)
+  expect(image.installations).toHaveLength(mixed ? 2 : 1)
+  expect(image.installations).toContainEqual(expect.objectContaining({ id: a.id }))
+  expect(image.permits).toMatchObject([{ id: waiting.id }])
+  expect(image.snapshot).toHaveLength(1)
   const backup = JSON.stringify(image)
   for (const value of [
+    id,
     address,
     a.bearer,
     grant,
@@ -466,13 +491,19 @@ it('A05 rebuilds from a quarantined pre-withdrawal backup using historical aggre
   const restored = await service()
   restored.env.SIGNING_KEY = api.env.SIGNING_KEY
   restored.at(DAY)
-  const [daily, samples, downloads] = image
-  if (!daily || !samples || !downloads) {
+  const { daily, samples, downloads } = image
+  const dedup = mixed ? image.update_dedup : []
+  if (!daily || !samples || !downloads || !dedup) {
     throw new Error('Incomplete backup')
   }
   const db = restored.db
   db.transaction(() =>
     [
+      ...dedup.map((row) =>
+        db.$client
+          .prepare('INSERT INTO update_dedup(id, first_seen) VALUES (?,?)')
+          .bind(row.id, row.first_seen),
+      ),
       ...daily.map((row) =>
         db.$client
           .prepare('INSERT INTO daily(day, new_count) VALUES (?,?)')
@@ -502,7 +533,7 @@ it('A05 rebuilds from a quarantined pre-withdrawal backup using historical aggre
   expect(
     await (await restored.get('/api/stats/v1/summary/')).json(),
   ).toMatchObject({
-    total: 1,
+    total: mixed ? 2 : 1,
     today: 0,
     running_7d: 0,
     running_30d: 0,
@@ -516,6 +547,14 @@ it('A05 rebuilds from a quarantined pre-withdrawal backup using historical aggre
     db.$client.prepare('SELECT * FROM installations').get(),
   ).toBeUndefined()
   expect(db.$client.prepare('SELECT * FROM permits').get()).toBeUndefined()
+  if (mixed) {
+    await check(restored, start + DAY)
+    restored.at(DAY + 1)
+    await restored.publish()
+    expect(
+      await (await restored.get('/api/stats/v1/summary/')).json(),
+    ).toMatchObject({ total: 2, today: 0, running_30d: 1 })
+  }
 })
 
 it('A05 returns only a generic error on a storage fault and does not log requests or exceptions', async () => {

@@ -1,4 +1,6 @@
-# 自愿登记协议 v1
+# 自愿登记协议 v1（历史协议，供旧客户端过渡）
+
+> 新版本通过自动和手动检查更新统计实例，现行规则见 [更新检查统计协议](./update-check.md)。以下接口仅保留给仍在运行的旧客户端。
 
 LinkSense 客户端直连 `https://linksense.org/api/stats/v1/`。各 JSON 路径以斜杠结束，写入不跟随重定向。网站、看板、徽章和接收端共用一个 Next.js 服务。[集成用例](../../test/statistics/api.test.ts) 可在隔离环境核对实际请求、撤回和公开结果。
 
@@ -62,7 +64,7 @@ LinkSense 客户端直连 `https://linksense.org/api/stats/v1/`。各 JSON 路�
 | `/api/stats/v1/trends/` | `days` 按日给出新增、累计、当日最后运行采样及采样时间。缺失采样为 `null`，跨日用整日实际登记结算 |
 | `/api/stats/v1/distributions/` | 近 30 天各实例最新的 `edition`、`version`、`arch`、`os` 独立分布 |
 | `/api/stats/v1/downloads/` | `source`、`since`、`through`、`updated_at` 与日请求总数。未接入时日期为 `null`、`days` 为空。批次缺失或不完整为 `null` |
-| `/stats/badges/installations.svg`、`/stats/badges/running.svg` | `Registrations` 和 `Running · 30d`，故障时标注过期或不可用 |
+| `/stats/badges/installations.svg`、`/stats/badges/running.svg` | `Instances` 和 `Running · 30d`，故障时标注过期或不可用 |
 
 仅趋势和下载支持单个 `range` 参数，取值 `30d`（默认）、`90d`、`1y`（365 天）、`all`。固定类别只要有非零分组小于 5 就隐藏整个维度。稀有版本合计至少 5 时可归入 `other`，否则隐藏整个版本维度。禁止交叉筛选。此规则减少单次快照的直接反推，无法消除跨期差分风险。
 
@@ -75,4 +77,8 @@ LinkSense 客户端直连 `https://linksense.org/api/stats/v1/`。各 JSON 路�
 - 每日新增、历史运行采样和下载汇总长期保留。公开快照只存当前批次。应用不存访问日志、原始 IP、请求体、逐次心跳、账号、组织、任务、文件或模型数据。传输层仍能看到连接来源。定时刷新失败只记录通用错误。上线前还须核查反向代理、宿主、追踪、错误采集和外部日志导出策略。
 - 在线删除后，备份保留期内仍可能存在旧记录。上线前核实并披露实际备份窗口。禁止将恢复出的旧库直接绑定到开放服务。
 
-**恢复演练流程**。隔离旧库并停止公开读取和定时任务。对照恢复点核实撤回、失联与备份之后的新增差额。在全新、已迁移的隔离 SQLite 中只导入核实过的 `daily`、`samples`、`downloads` 历史汇总。无法证实授权的明细、所有许可、限流记录与旧快照都不恢复。重启实例清空旧的进程缓存，再验证无快照、旧提交和心跳被拒、重新发布后当前运行数和累计可对账。无法核对恢复点后数据时保持隔离并说明缺口。详见 [A05 演练](../../test/statistics/api.test.ts)。
+### 恢复演练
+
+1. 隔离旧库，停止读写与定时任务，核实恢复点之后的撤回、失联和新增差额。无法核对时保持隔离并说明缺口。
+2. 在已迁移的全新隔离 SQLite 中导入同一恢复点已核实的 `daily`、`samples`、`downloads` 和 `update_dedup`，从安全配置沿用原 `STATS_SIGNING_KEY`。只有确认备份来自启用更新检查统计前的旧库时，才可将 `update_dedup` 留空。不要恢复实例明细、许可、限流记录或旧快照。
+3. 重启清空进程缓存，验证无快照、旧提交和心跳被拒。重新发布后核对累计与运行数，验证已计数实例再次检查只恢复活跃记录，不增加累计。详见 [A05 演练](../../test/statistics/api.test.ts)。

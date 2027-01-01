@@ -89,7 +89,7 @@
           "title": "社区",
           "links": [
             {
-              "label": "社区部署统计",
+              "label": "社区部署概览",
               "href": "/#community-stats"
             },
             {

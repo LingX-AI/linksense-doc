@@ -34,7 +34,7 @@ export const settings = z
 
 type Settings = Partial<Record<keyof z.input<typeof settings>, string>>
 
-async function readBody(
+export async function readBody(
   request: Request,
 ): Promise<{ body: unknown } | { status: 400 | 413 | 415 }> {
   const type = request.headers
@@ -72,7 +72,7 @@ async function readBody(
   }
 }
 
-function error(
+export function error(
   status: number,
   error: string,
   headers?: Record<string, string>,

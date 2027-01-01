@@ -50,9 +50,20 @@ const stats = {
   arch: 'arm64',
   os: 'macos',
 }
+async function checkUpdate() {
+  const response = await request('/api/update/check/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, ...stats }),
+  })
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type'), /application\/json/)
+  assert.equal((await response.json()).version, 'v0.4.0')
+}
 let output = ''
 async function run(env, verify) {
-  const child = spawn(process.execPath, ['.next/standalone/server.js'], {
+  const args = ['--import', './test/statistics/standalone-release.mjs', '.next/standalone/server.js']
+  const child = spawn(process.execPath, args, {
     env: {
       HOSTNAME: host,
       PORT: String(port),
@@ -91,6 +102,7 @@ try {
   await run({}, async () => {
     assert.equal((await request(api + 'summary/')).status, 503)
     assert.equal((await send('POST', 'permits')).status, 503)
+    await checkUpdate()
     assert.equal((await request('/stats/badges/running.svg')).status, 503)
     assert.equal((await request('/zh/')).status, 200)
     for (const line of readFileSync('public/_redirects', 'utf8')
@@ -119,6 +131,10 @@ try {
       assert.match(response.headers.get('content-type'), /application\/json/)
       assert.deepEqual(Object.keys((await response.json()).data), [locale])
     }
+  })
+  await run({ ...config, STATS_REQUEST_LIMIT: '0' }, async () => {
+    assert.equal((await request(api + 'summary/')).status, 503)
+    await checkUpdate()
   })
   await run(config, async () => {
     for (const [query, locale, heading] of [
@@ -199,6 +215,35 @@ try {
     const s = await summary()
     assert.deepEqual([s.status, s.total, s.running_30d], ['ok', 1, 0])
     assert.equal((await send('PUT', 'heartbeat', stats)).status, 403)
+    for (const invalid of [
+      { id: 'not-a-uuid', ...stats },
+      { id: randomUUID(), ...stats, account: 'leak' },
+    ]) {
+      const response = await request('/api/update/check/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(invalid),
+      })
+      assert.equal(response.status, 400)
+      assert.match(response.headers.get('cache-control'), /no-store/)
+    }
+    assert.equal(
+      [404, 405].includes(
+        (await request('/api/update/check/', { method: 'GET' })).status,
+      ),
+      true,
+    )
+    await checkUpdate()
+    await checkUpdate()
+    const db = new Database(config.STATS_DATABASE_PATH, { readonly: true })
+    try {
+      const rows = db.prepare('SELECT id FROM installations').pluck().all()
+      assert.equal(rows.length, 1)
+      assert.match(rows[0], /^[0-9a-f]{64}$/)
+      assert.deepEqual(db.prepare('SELECT id FROM update_dedup').pluck().all(), rows)
+    } finally {
+      db.close()
+    }
   })
   for (const sensitive of [
     id,
@@ -208,7 +253,7 @@ try {
   ])
     assert.ok(!output.includes(sensitive))
   console.log(
-    'Standalone HTTP passed: redirects, search, disabled mode, assets, registration, restart, reports, badges, stale fallback and withdrawal.',
+    'Standalone HTTP passed for redirects, search, disabled mode, assets, registration, restart, reports, badges, stale fallback, withdrawal and update checks.',
   )
 } finally {
   rmSync(directory, { recursive: true, force: true })

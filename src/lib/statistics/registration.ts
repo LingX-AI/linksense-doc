@@ -29,8 +29,9 @@ function sign(key: string, value: string): string {
 }
 
 export function matches(actual: string, expected: string): boolean {
-  const encoder = new TextEncoder()
-  return timingSafeEqual(encoder.encode(actual), encoder.encode(expected))
+  const left = Buffer.from(actual)
+  const right = Buffer.from(expected)
+  return left.length === right.length && timingSafeEqual(left, right)
 }
 
 export function allowed(
@@ -40,9 +41,10 @@ export function allowed(
   address: string,
   limit: number,
   deleting: boolean,
+  scope = 'api',
 ): boolean {
   const start = now - (now % 60)
-  const bucket = sign(key, `rate:${start}:${deleting}:${address}`)
+  const bucket = sign(key, `rate:${scope}:${start}:${deleting}:${address}`)
   return (
     db
       .insert(limits)

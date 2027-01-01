@@ -45,6 +45,7 @@ it.each([
     )
     expect(html).toContain('<html lang="' + t.locale + '">')
     expect(html).toContain(t.title)
+    expect(html).not.toMatch(/版本检查|checked for updates/i)
     expect(html).toContain(t.loading)
     expect(html).toContain('href="' + (initial === 'zh' ? '/zh/' : '/') + '"')
     for (const name of ['method', 'api', 'privacy']) {
@@ -76,7 +77,7 @@ it.each(['zh', 'en'] as const)(
     const html = renderToStaticMarkup(<StatisticsPage guide="api" />)
     expect(html).toContain('href="/stats/?lang=' + initial + '"')
     expect(html).toContain(
-      'href="https://github.com/LingX-AI/linksense-doc/blob/main/docs/statistics/protocol.md"',
+      'href="https://github.com/LingX-AI/linksense-doc/blob/main/docs/statistics/update-check.md"',
     )
     for (const path of [
       '/api/stats/v1/summary/',
@@ -92,32 +93,30 @@ it.each(['zh', 'en'] as const)(
 )
 
 it.each(['zh', 'en'] as const)(
-  'D06 explains the setup choice, unattended reporting and withdrawal in %s',
+  'D06 explains automatic update checks, stopping and retention in %s',
   (initial) => {
     params.set('lang', initial)
     const html = renderToStaticMarkup(<StatisticsPage guide="privacy" />)
     for (const fact of initial === 'zh'
       ? [
-          '预选社区统计',
-          '提交时选择参与',
-          '无需管理员登录',
-          '24 小时',
-          '系统设置',
-          '撤回',
+          '自动检查更新',
+          '默认开启',
+          '系统更新',
+          '关闭“自动检查更新”',
+          '手动检查仍会计入统计',
           '90 天',
           '备份保留期',
         ]
       : [
-          'preselects community statistics',
-          'submitted form',
-          'without an administrator signed in',
-          '24 hours',
-          'system settings',
-          'withdraw',
+          'enabled by default',
+          'System update',
+          'Turning off automatic update checks',
+          'Manual checks still count',
           '90 days',
           'retention period',
         ]) {
       expect(html).toContain(fact)
     }
+    expect(html).not.toMatch(/统计选项|上报|statistics checkbox/i)
   },
 )

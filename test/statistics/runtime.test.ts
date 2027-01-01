@@ -25,9 +25,11 @@ it('D03 keeps the website available while storage is offline and publishes on th
         'STATS_DATABASE_PATH',
         join(process.cwd(), exposed, 'missing', 'meter.sqlite'),
       )
-      await expect(startStatistics()).rejects.toThrow(
-        'Invalid statistics configuration',
-      )
+      await startStatistics()
+      expect(log.mock.calls).toEqual([['Invalid statistics configuration']])
+      expect(vi.getTimerCount()).toBe(0)
+      expect(state.db).toBeUndefined()
+      log.mockClear()
     }
     vi.stubEnv('STATS_DATABASE_PATH', file)
     const read = () =>

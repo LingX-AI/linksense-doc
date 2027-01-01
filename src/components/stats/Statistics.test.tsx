@@ -76,7 +76,7 @@ it.each(['zh', 'en'] as const)(
     const html = renderToStaticMarkup(<StatisticsPage guide="api" />)
     expect(html).toContain('href="/stats/?lang=' + initial + '"')
     expect(html).toContain(
-      'href="https://github.com/LingX-AI/linksense-doc/blob/main/docs/statistics/protocol.md"',
+      'href="https://github.com/LingX-AI/linksense-doc/blob/main/docs/statistics/update-check.md"',
     )
     for (const path of [
       '/api/stats/v1/summary/',
@@ -92,28 +92,24 @@ it.each(['zh', 'en'] as const)(
 )
 
 it.each(['zh', 'en'] as const)(
-  'D06 explains the setup choice, unattended reporting and withdrawal in %s',
+  'D06 explains automatic update checks, stopping and retention in %s',
   (initial) => {
     params.set('lang', initial)
     const html = renderToStaticMarkup(<StatisticsPage guide="privacy" />)
     for (const fact of initial === 'zh'
       ? [
-          '预选社区统计',
-          '提交时选择参与',
-          '无需管理员登录',
-          '24 小时',
-          '系统设置',
-          '撤回',
+          '自动检查更新',
+          '不再单独显示统计选项',
+          '管理员设置页',
+          '关闭“自动检查更新”',
           '90 天',
           '备份保留期',
         ]
       : [
-          'preselects community statistics',
-          'submitted form',
-          'without an administrator signed in',
-          '24 hours',
-          'system settings',
-          'withdraw',
+          'enabled by default',
+          'no separate statistics checkbox',
+          'System update',
+          'Turning off automatic update checks',
           '90 days',
           'retention period',
         ]) {

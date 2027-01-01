@@ -65,4 +65,4 @@ pnpm preview
 
 [运行说明](devops.md)涵盖单容器启动、独立的 SQLite 持久卷与反向代理要求。构建时可用 `SITE_URL` 指定 canonical 域名，默认为 `https://linksense.org`。Next.js 读取 `public/_redirects` 处理旧文档、案例和安装地址。
 
-[自愿登记协议](docs/statistics/protocol.md)列出字段、保留期限、退出方式与统计误差。[验收记录](docs/statistics/acceptance.md)区分隔离测试与待核实的线上数据。
+部署规模通过自动检查更新汇总，[自动检查更新统计协议](docs/statistics/update-check.md)列出字段、去重、保留期限与隐私边界。旧版[自愿登记协议](docs/statistics/protocol.md)仅为旧客户端保留。[验收记录](docs/statistics/acceptance.md)区分隔离测试与待核实的线上数据。

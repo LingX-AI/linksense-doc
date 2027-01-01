@@ -8,15 +8,15 @@ const guides = {
     zh: [
       [
         '哪些部署参与统计？',
-        '仅统计已启用社区统计并完成登记的 LinkSense 实例。共享登记状态的多个副本只计一次。检查更新、下载管理器和拉取镜像都不会自动登记。',
+        '统计启用了自动检查更新并完成实例检查的 LinkSense 部署。同一实例多次检查只计一次。下载管理器和拉取镜像不计入实例数。',
       ],
       [
         '如何计算新增和累计？',
-        '首次有效登记在服务端接收当日增加一次。UTC 零点起算今日新增。保留回执的恢复、重新授权和重复请求不会增加累计，退出也不扣减历史汇总。清空本地状态后重新登记可能重复计数。',
+        '实例首次通过更新检查登记时，在服务端接收当日增加一次。UTC 零点起算今日新增。重复检查和同一实例在 90 天过期后再次上线不会重复增加累计；停用自动检查更新不扣减历史汇总。清空本地实例标识后可能重复计数。',
       ],
       [
         '“运行”代表什么？',
-        '登记和有效心跳均算一次联系。近 7 天或 30 天按最后一次联系距快照时间严格小于相应天数的实例去重。该指标只反映一段时间内运行过的实例，无法推算实时在线人数。每日趋势保留最后一次采样，缺少采样时折线断开。',
+        '自动或手动检查更新均算一次联系。近 7 天或 30 天按最后一次联系距快照时间严格小于相应天数的实例去重。该指标只反映一段时间内运行过的实例，无法推算实时在线人数。每日趋势保留最后一次采样，缺少采样时折线断开。',
       ],
       [
         '分布和下载如何解读？',
@@ -26,15 +26,15 @@ const guides = {
     en: [
       [
         'Which deployments count?',
-        'Only LinkSense deployments that enable statistics and complete registration count. Replicas sharing one registration count once. Checking for updates, downloading the installer and pulling an image do not register a deployment.',
+        'LinkSense deployments with automatic update checks enabled count after a check reaches the service. Repeated checks from one instance count once. Installer downloads and image pulls do not count as deployments.',
       ],
       [
         'How do totals work?',
-        'The first successful registration counts once on the day it reaches the service. Days begin at midnight UTC. Retries, renewals and restorations with a receipt leave the total unchanged. Withdrawals preserve past totals. Losing local state may lead to double counting.',
+        'The first recorded check from an instance counts once on that UTC day. Repeated checks and returns after 90-day expiry do not increase the cumulative total. Turning automatic checks off does not reduce past totals. Clearing local state can create a new instance ID and count twice.',
       ],
       [
         'What does running mean?',
-        'A deployment counts if its last registration or heartbeat was less than 7 or 30 days before the snapshot. This measures activity during that period. It cannot tell you how many people are online now. Daily trends show the last sample of each day. Missing samples leave gaps.',
+        'A deployment counts if its last update check was less than 7 or 30 days before the snapshot. This measures activity during that period and cannot tell you how many people are online now. Daily trends show the last sample of each day. Missing samples leave gaps.',
       ],
       [
         'How are breakdowns and downloads calculated?',
@@ -46,15 +46,15 @@ const guides = {
     zh: [
       [
         '如何选择是否参与',
-        '新安装时，若部署策略允许，初始化页面会预选社区统计。只有在提交时选择参与且管理员创建成功后，实例才会登记。登记后约每 24 小时上报一次，无需管理员登录。升级不改变原有选择。管理员可随时在系统设置中查看发送内容并撤回。访问此看板不会触发登记或上报。',
+        '新版本默认开启自动检查更新，初始化和管理员设置页不再单独显示统计选项。自动检查开启时，检查请求同时用于实例计数；管理员在“系统更新”页关闭“自动检查更新”后，不再发送自动检查。访问此看板不会触发登记或上报。',
       ],
       [
         '接收的信息',
-        '登记和心跳仅提供随机实例 UUID、版本、部署类型、运行架构和宿主系统。凭据和许可用于校验授权。服务端记录接收时间。请勿发送账号、组织、对话、文件或模型配置。',
+        '更新检查携带随机生成的实例 UUID、当前版本、部署类型、运行架构和运行系统，不包含账号、组织、对话、文件或模型配置。服务端仅保存实例 UUID 的带密钥摘要，不保存原始 UUID 或原始 IP。',
       ],
       [
         '保存与删除',
-        '在线库只保留每个部署的最新状态及必要的校验信息。撤回确认后删除明细，下一次快照移出运行数和分布。失联满 90 天后在首轮清理中删除。离线停发时远端清除可能尚未确认。无实例标识的历史汇总长期保留。',
+        '在线库只保留每个部署的首次与最近联系时间及版本、部署类型、运行架构和系统。失联满 90 天后在首轮清理中删除明细，去重摘要用于避免重复计入累计。无实例标识的历史汇总长期保留。',
       ],
       [
         '网络和备份',
@@ -63,16 +63,16 @@ const guides = {
     ],
     en: [
       [
-        'Participation is optional',
-        'On new installations where reporting is allowed, setup preselects community statistics. A deployment registers only if reporting is selected on the submitted form and the administrator account is created successfully. It then reports about every 24 hours, even without an administrator signed in. Upgrades keep existing choices. Administrators can review the data and withdraw in system settings. Visiting this dashboard never triggers registration or reporting.',
+        'How participation works',
+        'Automatic update checks are enabled by default, with no separate statistics checkbox during setup or in system settings. Update check requests also supply deployment counts. Turning off automatic update checks on the System update page stops automatic requests. Visiting this dashboard never triggers a check or a count.',
       ],
       [
         'What the service receives',
-        'Registration and heartbeats carry a random deployment UUID, version, edition, runtime architecture and host OS. Credentials and permits verify authorization. The service records receipt times. Do not send accounts, organizations, chats, files or model settings.',
+        'Update checks carry a random deployment UUID, current version, edition, runtime architecture and operating system. They exclude accounts, organizations, chats, files and model settings. The service stores a keyed digest of the UUID and never stores the raw UUID or raw IP address.',
       ],
       [
-        'Retention and withdrawal',
-        'Only the latest state and necessary verification data are kept online. Confirmed withdrawal deletes the record and removes it from running counts and breakdowns at the next snapshot. Inactive records are removed at the first cleanup after 90 days. Offline withdrawal may leave deletion unconfirmed. Historical aggregates without deployment IDs are retained indefinitely.',
+        'Retention and stopping',
+        'Online records keep only first and last contact times plus version, edition, architecture and operating system. Records inactive for 90 days are deleted at the next cleanup and leave running counts and breakdowns. A deduplication digest prevents recounting the same instance; historical totals without instance IDs are retained indefinitely.',
       ],
       [
         'Network and backups',
@@ -133,7 +133,7 @@ export function Guide({ t, page }: { t: Labels; page: GuidePage }) {
       )}
       <a
         className="nav-link mt-3"
-        href={repository + '/blob/main/docs/statistics/protocol.md'}
+        href={repository + '/blob/main/docs/statistics/update-check.md'}
       >
         {chinese ? '查看完整统计协议' : 'Full protocol (Chinese)'}
         <ArrowUpRight size={16} />

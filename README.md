@@ -65,4 +65,4 @@ The plain text used by “Copy Markdown” is also exported from the same MDX at
 
 Use the [operations guide](devops.md) for the single container, persistent SQLite volume and proxy requirements. `SITE_URL` sets the canonical domain at build time and defaults to `https://linksense.org`. Next.js reads `public/_redirects` to resolve legacy documentation, case and installation links.
 
-The [registration protocol](docs/statistics/protocol.md) covers fields, retention, withdrawal and measurement limits. The [acceptance record](docs/statistics/acceptance.md) distinguishes isolated test results from outstanding live checks.
+Deployment counts come from automatic update checks; the [update-check protocol](docs/statistics/update-check.md) covers fields, deduplication, retention and privacy limits. The legacy [registration protocol](docs/statistics/protocol.md) remains for older clients. The [acceptance record](docs/statistics/acceptance.md) distinguishes isolated test results from outstanding live checks.

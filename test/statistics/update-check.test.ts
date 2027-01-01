@@ -382,6 +382,48 @@ it('maps upstream GitHub failures and oversized responses without leaking bodies
   expect(JSON.stringify(await unavailable.json())).not.toContain('secret')
 })
 
+it('gives GitHub three seconds before falling back to a cached release', async () => {
+  const timeout = vi.spyOn(AbortSignal, 'timeout')
+  try {
+    const fetch = vi.fn().mockResolvedValueOnce(github())
+    const api = setup({ fetch })
+    await api.send()
+    api.at(start + 301)
+    fetch.mockRejectedValueOnce(new DOMException('Timed out', 'TimeoutError'))
+    expect((await api.send()).status).toBe(200)
+    expect(timeout).toHaveBeenLastCalledWith(3_000)
+    expect(fetch.mock.calls[1]?.[1].signal).toBe(timeout.mock.results.at(-1)?.value)
+  } finally {
+    timeout.mockRestore()
+  }
+})
+
+it('starts cache lifetime and backoff when the upstream request finishes', async () => {
+  const fetch = vi.fn()
+  const api = setup({ fetch })
+  fetch.mockImplementationOnce(async () => {
+    api.at(start + 2)
+    return github()
+  })
+  expect((await api.send()).status).toBe(200)
+  api.at(start + 301)
+  expect((await api.send()).status).toBe(200)
+  expect(fetch).toHaveBeenCalledTimes(1)
+  fetch.mockImplementationOnce(async () => {
+    api.at(start + 305)
+    throw new Error('offline')
+  })
+  api.at(start + 302)
+  expect((await api.send()).status).toBe(200)
+  api.at(start + 334)
+  expect((await api.send()).status).toBe(200)
+  expect(fetch).toHaveBeenCalledTimes(2)
+  api.at(start + 335)
+  fetch.mockResolvedValueOnce(github())
+  expect((await api.send()).status).toBe(200)
+  expect(fetch).toHaveBeenCalledTimes(3)
+})
+
 it('backs off on outage and never returns a release older than ten minutes', async () => {
   const fetch = vi
     .fn()

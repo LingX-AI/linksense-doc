@@ -16,7 +16,7 @@ const GITHUB_API_VERSION = '2022-11-28'
 const GITHUB_RESPONSE_MAX_BYTES = 1_000_000
 const CACHE_TTL_SECONDS = 5 * 60
 const STALE_IF_ERROR_SECONDS = 5 * 60
-const REQUEST_TIMEOUT_MS = 5_000
+const REQUEST_TIMEOUT_MS = 3_000
 export const updateCheckPath = '/api/update/check/'
 
 const requestBody = z.strictObject({
@@ -118,10 +118,8 @@ async function fetchLatestRelease(
   return projected.data
 }
 
-async function latestRelease(
-  options: Options,
-  now: number,
-): Promise<UpdateRelease> {
+async function latestRelease(options: Options): Promise<UpdateRelease> {
+  const now = options.now()
   const fallback = (cause: unknown = new UpdateCheckError(503, 'unavailable')) => {
     const { release, expiresAt } = options.cache
     if (
@@ -147,12 +145,12 @@ async function latestRelease(
   const task = fetchLatestRelease(options.fetch ?? fetch)
     .then((value) => {
       options.cache.release = value
-      options.cache.expiresAt = now + CACHE_TTL_SECONDS
+      options.cache.expiresAt = options.now() + CACHE_TTL_SECONDS
       options.cache.retryAt = undefined
       return value
     })
     .catch((cause: unknown) => {
-      options.cache.retryAt = now + 30
+      options.cache.retryAt = options.now() + 30
       return fallback(cause)
     })
     .finally(() => {
@@ -284,7 +282,7 @@ async function handleUpdateCheckInner(
     }
   }
   try {
-    return Response.json(await latestRelease(options, now))
+    return Response.json(await latestRelease(options))
   } catch (cause) {
     if (cause instanceof UpdateCheckError) {
       return error(cause.status, cause.code)

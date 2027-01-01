@@ -91,6 +91,13 @@ try {
   await run({}, async () => {
     assert.equal((await request(api + 'summary/')).status, 503)
     assert.equal((await send('POST', 'permits')).status, 503)
+    const updateOnly = await request('/api/update/check/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: randomUUID(), ...stats }),
+    })
+    assert.ok([200, 429, 502, 503].includes(updateOnly.status), updateOnly.status)
+    assert.match(updateOnly.headers.get('content-type'), /application\/json/)
     assert.equal((await request('/stats/badges/running.svg')).status, 503)
     assert.equal((await request('/zh/')).status, 200)
     for (const line of readFileSync('public/_redirects', 'utf8')
@@ -199,6 +206,24 @@ try {
     const s = await summary()
     assert.deepEqual([s.status, s.total, s.running_30d], ['ok', 1, 0])
     assert.equal((await send('PUT', 'heartbeat', stats)).status, 403)
+    for (const invalid of [
+      { id: 'not-a-uuid', ...stats },
+      { id: randomUUID(), ...stats, account: 'leak' },
+    ]) {
+      const response = await request('/api/update/check/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(invalid),
+      })
+      assert.equal(response.status, 400)
+      assert.match(response.headers.get('cache-control'), /no-store/)
+    }
+    assert.equal(
+      [404, 405].includes(
+        (await request('/api/update/check/', { method: 'GET' })).status,
+      ),
+      true,
+    )
   })
   for (const sensitive of [
     id,

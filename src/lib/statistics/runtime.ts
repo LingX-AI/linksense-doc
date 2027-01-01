@@ -1,6 +1,11 @@
 import { isAbsolute, resolve, sep } from 'node:path'
 import { handle, settings, tick } from './api'
 import { openDatabase, type StatisticsDatabase } from './database'
+import {
+  createUpdateCheckCache,
+  handleUpdateCheck,
+  type UpdateCheckCache,
+} from '../update-check'
 
 const config = {
   SIGNING_KEY: process.env.STATS_SIGNING_KEY,
@@ -10,7 +15,11 @@ const config = {
   TRUST_PROXY: process.env.STATS_TRUST_PROXY,
 }
 const now = () => Math.floor(Date.now() / 1000)
-type Runtime = { db?: StatisticsDatabase; timer?: NodeJS.Timeout }
+type Runtime = {
+  db?: StatisticsDatabase
+  timer?: NodeJS.Timeout
+  updateCheckCache?: UpdateCheckCache
+}
 const shared = globalThis as typeof globalThis & {
   linkSenseStatistics?: Runtime
 }
@@ -47,4 +56,13 @@ export async function startStatistics(): Promise<void> {
 
 export function statisticsRequest(request: Request): Promise<Response> {
   return handle(request, runtime.db ?? null, config, now)
+}
+
+export function updateCheckRequest(request: Request): Promise<Response> {
+  runtime.updateCheckCache ??= createUpdateCheckCache()
+  return handleUpdateCheck(request, runtime.db ?? null, {
+    now,
+    cache: runtime.updateCheckCache,
+    config,
+  })
 }

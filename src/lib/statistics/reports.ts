@@ -243,7 +243,7 @@ export async function report(
   const size = rangeDays[range.data]
   const label =
     pathname === endpoints.installationsBadge
-      ? 'Registrations'
+      ? 'Instances'
       : pathname === endpoints.runningBadge
         ? 'Running · 30d'
         : null

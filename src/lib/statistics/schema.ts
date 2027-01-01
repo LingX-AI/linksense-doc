@@ -65,6 +65,11 @@ export const downloads = sqliteTable(
   (t) => [primaryKey({ columns: [t.day, t.platform] })],
 )
 
+export const updateDedup = sqliteTable('update_dedup', {
+  id: text().primaryKey(),
+  firstSeen: integer('first_seen').notNull(),
+})
+
 export const samples = sqliteTable('samples', {
   day: text().primaryKey(),
   sampledAt: integer('sampled_at').notNull(),

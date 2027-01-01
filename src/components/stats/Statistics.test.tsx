@@ -45,6 +45,7 @@ it.each([
     )
     expect(html).toContain('<html lang="' + t.locale + '">')
     expect(html).toContain(t.title)
+    expect(html).not.toMatch(/版本检查|checked for updates/i)
     expect(html).toContain(t.loading)
     expect(html).toContain('href="' + (initial === 'zh' ? '/zh/' : '/') + '"')
     for (const name of ['method', 'api', 'privacy']) {
@@ -99,8 +100,8 @@ it.each(['zh', 'en'] as const)(
     for (const fact of initial === 'zh'
       ? [
           '自动检查更新',
-          '不再单独显示统计选项',
-          '管理员设置页',
+          '默认开启',
+          '系统更新',
           '关闭“自动检查更新”',
           '手动检查仍会计入统计',
           '90 天',
@@ -108,7 +109,6 @@ it.each(['zh', 'en'] as const)(
         ]
       : [
           'enabled by default',
-          'no separate statistics checkbox',
           'System update',
           'Turning off automatic update checks',
           'Manual checks still count',
@@ -117,5 +117,6 @@ it.each(['zh', 'en'] as const)(
         ]) {
       expect(html).toContain(fact)
     }
+    expect(html).not.toMatch(/统计选项|上报|statistics checkbox/i)
   },
 )

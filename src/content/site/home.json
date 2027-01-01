@@ -851,8 +851,8 @@
       }
     },
     "stats": {
-      "title": "社区部署统计",
-      "scope": "统计已进行版本检查的 LinkSense 实例。",
+      "title": "社区部署概览",
+      "scope": "查看累计实例数和近 30 天的运行情况。",
       "dashboard": "查看公开看板",
       "total": "累计实例",
       "running": "近 30 天运行",
@@ -860,7 +860,7 @@
       "loading": "正在加载统计数据…",
       "unavailable": "统计服务暂不可用",
       "empty": "暂无数据",
-      "waiting": "等待首批社区实例参与",
+      "waiting": "暂无社区实例",
       "stale": "数据更新延迟",
       "updated": "更新于",
       "method": "统计说明",
@@ -1833,7 +1833,7 @@
     },
     "stats": {
       "title": "Community deployments",
-      "scope": "LinkSense deployments checked for updates.",
+      "scope": "See the total number of instances and how many ran in the last 30 days.",
       "dashboard": "View dashboard",
       "total": "Total instances",
       "running": "Running in the last 30 days",
@@ -1841,7 +1841,7 @@
       "loading": "Loading statistics…",
       "unavailable": "Statistics temporarily unavailable",
       "empty": "No data yet",
-      "waiting": "Waiting for the first registration",
+      "waiting": "No community deployments yet",
       "stale": "Updates delayed",
       "updated": "Updated",
       "method": "Methodology",

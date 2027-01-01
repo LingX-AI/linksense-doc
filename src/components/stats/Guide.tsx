@@ -46,7 +46,7 @@ const guides = {
     zh: [
       [
         '如何选择是否参与',
-        '新版本默认开启自动检查更新，初始化和管理员设置页不再单独显示统计选项。在“系统更新”页关闭“自动检查更新”后，自动请求停止，手动检查仍会计入统计。访问此看板不会触发登记或上报。',
+        '默认开启自动检查更新。在“系统更新”页关闭“自动检查更新”后，自动请求停止，手动检查仍会计入统计。浏览看板不会触发更新检查。',
       ],
       [
         '接收的信息',
@@ -64,7 +64,7 @@ const guides = {
     en: [
       [
         'How participation works',
-        'Automatic update checks are enabled by default, with no separate statistics checkbox during setup or in system settings. Turning off automatic update checks on the System update page stops automatic requests. Manual checks still count. Visiting this dashboard never triggers a check or a count.',
+        'Automatic update checks are enabled by default. Turning off automatic update checks on the System update page stops automatic requests. Manual checks still count. Visiting this dashboard never triggers an update check.',
       ],
       [
         'What the service receives',

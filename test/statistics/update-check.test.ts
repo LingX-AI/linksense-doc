@@ -72,7 +72,7 @@ function setup(
 ) {
   const db = overrides.db === undefined ? testDatabase() : overrides.db
   let now = overrides.now ?? start
-  const transport = overrides.fetch ?? vi.fn().mockResolvedValue(github())
+  const transport = overrides.fetch ?? vi.fn(async () => github())
   const cache = overrides.cache ?? createUpdateCheckCache()
   const env = { ...config, ...overrides.config }
   return {
@@ -223,6 +223,28 @@ it('caps first-time daily counts and keeps running counts within cumulative tota
   })
 })
 
+it('restores a known instance after cleanup even when the daily limit is full', async () => {
+  const api = setup({ config: { DAILY_LIMIT: '1' } })
+  await api.send()
+  const later = start + 91 * DAY
+  await tick(api.db!, later)
+  api.at(later)
+  await api.send({ ...info, id: otherInstanceId })
+  expect((await api.send()).status).toBe(200)
+  await tick(api.db!, later + 60)
+  const summary = await handle(
+    new Request('https://linksense.org/api/stats/v1/summary/'),
+    api.db,
+    config,
+    () => later + 60,
+  )
+  expect(await summary.json()).toMatchObject({
+    today: 1,
+    total: 2,
+    running_30d: 2,
+  })
+})
+
 it('rejects invalid paths, methods, bodies and content types without recording', async () => {
   const api = setup()
   const badRequests = [
@@ -258,10 +280,13 @@ it('rejects invalid paths, methods, bodies and content types without recording',
 
 it('still serves update checks when rate limited, storage is broken or config is incomplete', async () => {
   const api = setup({ config: { ...config, REQUEST_LIMIT: '1' } })
-  expect((await api.send()).status).toBe(200)
+  for (let i = 0; i < 5; i++) expect((await api.send()).status).toBe(200)
   const limited = await api.send({ ...info, id: otherInstanceId })
   expect(limited.status).toBe(200)
   expect(limited.headers.get('cache-control')).toBe('no-store')
+  expect(
+    api.db!.$client.prepare('SELECT count(*) FROM installations').pluck().get(),
+  ).toBe(1)
   // Isolated limiter bucket never touches legacy /api/stats/v1 rate limits.
   const legacyBucketRows = api.db!.$client
     .prepare('SELECT bucket FROM limits')

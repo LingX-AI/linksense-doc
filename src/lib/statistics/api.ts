@@ -22,16 +22,11 @@ const threshold = z
   .string()
   .regex(/^[1-9]\d{0,8}$/)
   .transform(Number)
-export const requestLimiter = z.object({
-  SIGNING_KEY: token,
-  REQUEST_LIMIT: threshold,
-  TRUST_PROXY: z.enum(['true', 'false']).default('false'),
-})
 export const settings = z
   .object({
     SIGNING_KEY: token,
     IMPORT_TOKEN: token,
-    REQUEST_LIMIT: requestLimiter.shape.REQUEST_LIMIT,
+    REQUEST_LIMIT: threshold,
     DAILY_LIMIT: threshold,
     TRUST_PROXY: z.enum(['true', 'false']).default('false'),
   })
@@ -85,34 +80,6 @@ export function error(
   return Response.json({ error }, { status, headers })
 }
 
-export function checkRequestLimit(
-  request: Request,
-  db: StatisticsDatabase,
-  limiter: z.infer<typeof requestLimiter>,
-  now: number,
-): Response | null {
-  const source =
-    limiter.TRUST_PROXY === 'true'
-      ? request.headers.get('x-real-ip')
-      : null
-  const address = source && isIP(source) ? source : 'shared'
-  if (
-    allowed(
-      db,
-      now,
-      limiter.SIGNING_KEY,
-      address,
-      limiter.REQUEST_LIMIT,
-      request.method === 'DELETE',
-    )
-  ) {
-    return null
-  }
-  return error(429, 'rate_limited', {
-    'Retry-After': String(60 - (now % 60)),
-  })
-}
-
 async function write(
   request: Request,
   db: StatisticsDatabase,
@@ -123,9 +90,26 @@ async function write(
   const route = request.method + ' ' + url.pathname
   const env = settings.safeParse(config)
   if (!env.success) return error(503, 'unavailable')
-  const { SIGNING_KEY, DAILY_LIMIT, IMPORT_TOKEN } = env.data
-  const limited = checkRequestLimit(request, db, env.data, clock())
-  if (limited) return limited
+  const { SIGNING_KEY, REQUEST_LIMIT, DAILY_LIMIT, IMPORT_TOKEN, TRUST_PROXY } =
+    env.data
+  const now = clock()
+  const source =
+    TRUST_PROXY === 'true' ? request.headers.get('x-real-ip') : null
+  const address = source && isIP(source) ? source : 'shared'
+  if (
+    !allowed(
+      db,
+      now,
+      SIGNING_KEY,
+      address,
+      REQUEST_LIMIT,
+      request.method === 'DELETE',
+    )
+  ) {
+    return error(429, 'rate_limited', {
+      'Retry-After': String(60 - (now % 60)),
+    })
+  }
   if (url.search) return error(400, 'invalid_query')
   const auth = request.headers.get('Authorization')
   const value = token.safeParse(

@@ -168,19 +168,11 @@ function recordInstallation(
     .digest('hex')
   db.transaction(
     (tx) => {
-      // New instances stop at the daily cap so running counts never exceed totals.
       const current = tx
         .select({ lastSeen: installations.lastSeen })
         .from(installations)
         .where(eq(installations.id, digest))
         .get()
-      if (
-        !current &&
-        (tx.select().from(daily).where(eq(daily.day, utcDay(now))).get()
-          ?.newCount ?? 0) >= dailyLimit
-      ) {
-        return
-      }
       // A 15-minute snapshot cadence does not need sub-minute last-seen writes.
       if (current && now - current.lastSeen < 60) return
       const seen = tx
@@ -188,6 +180,13 @@ function recordInstallation(
         .from(updateDedup)
         .where(eq(updateDedup.id, digest))
         .get()
+      if (
+        !seen &&
+        (tx.select().from(daily).where(eq(daily.day, utcDay(now))).get()
+          ?.newCount ?? 0) >= dailyLimit
+      ) {
+        return
+      }
       if (!current) {
         tx.insert(installations)
           .values({
@@ -252,53 +251,33 @@ async function handleUpdateCheckInner(
   }
   if (url.search) return error(400, 'invalid_query')
   const now = options.now()
-  const env = settings.safeParse(options.config)
-  // Only validate body and URL before counting; update checks never return rate-limit errors.
-  let canRecord = Boolean(db && env.success)
   const body = await readBody(request)
   if ('status' in body) return error(body.status, 'invalid_request')
   const parsed = requestBody.safeParse(body.body)
   if (!parsed.success) return error(400, 'invalid_request')
+  const env = settings.safeParse(options.config)
   if (db && env.success) {
     try {
-      // Shared-IP mode cannot attribute per-instance traffic safely, so skip IP gating.
+      const { TRUST_PROXY, SIGNING_KEY, REQUEST_LIMIT, DAILY_LIMIT } = env.data
       const source =
-        env.data.TRUST_PROXY === 'true'
+        TRUST_PROXY === 'true'
           ? request.headers.get('x-real-ip')
           : null
-      if (source && isIP(source)) {
-        canRecord = allowed(
-          db,
-          now,
-          env.data.SIGNING_KEY,
-          source,
-          env.data.REQUEST_LIMIT * 5,
-          false,
-          'update',
-        )
+      // Limit counting only when the proxy identifies the source.
+      if (
+        !source ||
+        !isIP(source) ||
+        allowed(db, now, SIGNING_KEY, source, REQUEST_LIMIT * 5, false, 'update')
+      ) {
+        recordInstallation(db, now, parsed.data, SIGNING_KEY, DAILY_LIMIT)
       }
-    } catch {
-      canRecord = false
-    }
-  }
-  if (db && env.success && canRecord) {
-    try {
-      recordInstallation(
-        db,
-        now,
-        parsed.data,
-        env.data.SIGNING_KEY,
-        env.data.DAILY_LIMIT,
-      )
     } catch {
       // Keep the update response available when recording cannot complete.
       console.error('Update check recording unavailable')
     }
   }
   try {
-    return Response.json(await latestRelease(options, now), {
-      headers: { 'Cache-Control': 'no-store' },
-    })
+    return Response.json(await latestRelease(options, now))
   } catch (cause) {
     if (cause instanceof UpdateCheckError) {
       return error(cause.status, cause.code)
